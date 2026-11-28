@@ -22,6 +22,7 @@ const EXPLORE_LINKS = [
   { href: "/updates", label: "SHSAT & SAT Updates" },
   { href: "/resources", label: "Free Resources" },
   { href: "/about", label: "About" },
+  { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
   { href: "/referral", label: "Referral" },
 ]

@@ -1,0 +1,32 @@
+import Link from "next/link"
+import { CalendarDays, ChevronRight, MapPin } from "lucide-react"
+import { type CareerOpening, careerPath } from "@/lib/careers"
+
+export function OpeningCard({ opening }: { opening: CareerOpening }) {
+  const headingId = `opening-${opening.slug}`
+  return (
+    <article aria-labelledby={headingId} className="flex flex-col gap-4 border border-line bg-white p-6">
+      <p className="text-xs font-bold uppercase tracking-wider text-subtle">
+        {opening.employmentType} · {opening.format}
+      </p>
+      <h3 id={headingId} className="text-2xl font-extrabold leading-tight text-navy">
+        {opening.shortTitle}
+      </h3>
+      <p className="leading-relaxed text-subtle">{opening.summary}</p>
+      <ul className="flex flex-col gap-2 text-sm text-navy">
+        <li className="flex items-start gap-2">
+          <MapPin size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+          {opening.location}
+        </li>
+        <li className="flex items-start gap-2">
+          <CalendarDays size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+          {opening.schedule}
+        </li>
+      </ul>
+      <Link href={careerPath(opening.slug)} className="button button-navy-outline mt-auto self-start">
+        View role details<span className="sr-only">: {opening.shortTitle}</span>
+        <ChevronRight size={16} aria-hidden="true" />
+      </Link>
+    </article>
+  )
+}

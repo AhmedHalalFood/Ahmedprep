@@ -1,0 +1,104 @@
+import type { Metadata } from "next"
+import Link from "next/link"
+import { notFound } from "next/navigation"
+import { ChevronLeft } from "lucide-react"
+import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
+import { CAREERS_PATH, CAREERS_SEASON, CAREER_OPENINGS, careerPath, getCareerOpening } from "@/lib/careers"
+import { ApplicationsNotice } from "@/components/careers/applications-notice"
+import { Breadcrumbs } from "@/components/landing/primitives"
+
+export const dynamicParams = false
+
+export function generateStaticParams() {
+  return CAREER_OPENINGS.map(({ slug }) => ({ slug }))
+}
+
+type Props = { params: Promise<{ slug: string }> }
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const opening = getCareerOpening((await params).slug)
+  if (!opening) return {}
+  const url = absoluteUrl(careerPath(opening.slug))
+  return {
+    title: `${opening.title} | Careers at AhmedPrep`,
+    description: `${CAREERS_SEASON} ${opening.summary}`,
+    alternates: { canonical: url },
+    openGraph: { ...baseOpenGraph, url },
+  }
+}
+
+function ListBlock({ id, title, items }: { id: string; title: string; items: string[] }) {
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-3">
+      <h2 id={id} className="text-2xl font-extrabold text-navy">
+        {title}
+      </h2>
+      <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed text-subtle">
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export default async function CareerOpeningPage({ params }: Props) {
+  const opening = getCareerOpening((await params).slug)
+  if (!opening) notFound()
+
+  const facts = [
+    ["Position type", opening.employmentType],
+    ["Format", opening.format],
+    ["Location", opening.location],
+    ["Schedule", opening.schedule],
+    ["Season", "February–March 2027"],
+    ["Class size", "Up to 12 students"],
+  ]
+
+  return (
+    <>
+      <Breadcrumbs
+        items={[
+          { label: "Careers", href: CAREERS_PATH },
+          { label: opening.shortTitle, href: careerPath(opening.slug) },
+        ]}
+      />
+      <div className="bg-site-canvas py-12 md:py-16">
+        <div className="container grid gap-10 lg:grid-cols-[1fr_22rem] lg:items-start">
+          <article aria-labelledby="opening-title" className="flex flex-col gap-8">
+            <header className="flex flex-col gap-4">
+              <p className="eyebrow blue">
+                {opening.employmentType} · {opening.format}
+              </p>
+              <h1 id="opening-title" className="text-balance text-4xl font-extrabold leading-tight tracking-tight text-navy md:text-5xl">
+                {opening.title}
+              </h1>
+              <p className="text-pretty text-lg leading-relaxed text-subtle">{opening.summary}</p>
+              <p className="text-pretty leading-relaxed text-subtle">{CAREERS_SEASON}</p>
+            </header>
+            <ListBlock id="responsibilities" title="Responsibilities" items={opening.responsibilities} />
+            <ListBlock id="qualifications" title="Qualifications" items={opening.qualifications} />
+            <p className="text-sm text-subtle">Exact teaching dates are subject to final approval.</p>
+          </article>
+          <aside aria-label="Role summary" className="flex flex-col gap-5 border border-line bg-white p-6 lg:sticky lg:top-6">
+            <dl className="flex flex-col gap-4">
+              {facts.map(([term, detail]) => (
+                <div key={term} className="flex flex-col gap-1 border-b border-line pb-3 last:border-0 last:pb-0">
+                  <dt className="text-xs font-bold uppercase tracking-wider text-subtle">{term}</dt>
+                  <dd className="font-semibold text-navy">{detail}</dd>
+                </div>
+              ))}
+            </dl>
+            <ApplicationsNotice />
+          </aside>
+        </div>
+        <div className="container mt-10">
+          <Link href={CAREERS_PATH} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand hover:underline">
+            <ChevronLeft size={16} aria-hidden="true" />
+            All openings
+          </Link>
+        </div>
+      </div>
+    </>
+  )
+}
