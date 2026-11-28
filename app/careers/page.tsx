@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
-import { ASSIGNMENT_NOTE, CAREERS_PATH, CAREERS_SEASON, CAREER_OPENINGS } from "@/lib/careers"
+import { CAREERS_PATH, CAREERS_SEASON, CAREER_OPENINGS } from "@/lib/careers"
 import { ApplicationsNotice } from "@/components/careers/applications-notice"
 import { OpeningCard } from "@/components/careers/opening-card"
 import { Breadcrumbs, Section } from "@/components/landing/primitives"
@@ -26,7 +26,8 @@ export default function CareersPage() {
             Teach small classes. Make a measurable difference.
           </p>
           <p className="text-pretty leading-relaxed text-white/85">
-            {CAREERS_SEASON} {ASSIGNMENT_NOTE} Classes of up to 12 students in Astoria, Queens and online.
+            AhmedPrep is seeking two qualified substitute instructors for February–March 2027. Teach small classes of up
+            to 12 students in Astoria, Queens, or live online.
           </p>
         </div>
       </section>
