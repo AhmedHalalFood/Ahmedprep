@@ -29,6 +29,18 @@
 
 **Calendar follow-ups:** Summer SHSAT July 1 kickoff is **one instructional meeting** and requires facility and instructor confirmation. Holiday closures/replacements and Fall 2027 SHSAT exam-date updates require calendar review. Winter/Spring suggested makeup dates are provisional and must be labeled as such. No paid Friday sessions.
 
+**Winter 2027 weekday makeups and instructional coverage — PROPOSED (not approved; no instructor hired or confirmed; not permanent positions):**
+- Proposed makeups, all `approved: false` until instructor availability and final operations are confirmed:
+  - Digital SAT weekday: Mon Mar 15, 6:30–9:30 PM ET, live online (replaces the Tue Mar 9 closure).
+  - SHSAT weekday: Tue Mar 16 and Thu Mar 18, 5:30–8:30 PM ET, in person (replace the Jan 18 and Feb 15 closures).
+- Founder assignments (unchanged): the founder continues personally teaching both Winter weekend cohorts (SHSAT and Digital SAT).
+- Proposed additional-instructor assignments: scheduled weekday instructional coverage Feb 8 – Mar 11, 2027, plus the makeups below.
+  - AhmedPrep SHSAT Instructor (Instructor A, proposed): in-person weekday SHSAT classes — 9 regular sessions plus the Mar 16 and Mar 18 makeups — 11 sessions, 33 instructional hours.
+  - AhmedPrep Digital SAT Instructor (Instructor B, proposed): live-online weekday Digital SAT classes — 9 regular sessions plus the Mar 15 makeup — 10 sessions, 30 instructional hours.
+  - Instructor identities, availability, compensation and hiring arrangements are not confirmed.
+- On Mar 15, 16 and 18 the in-person SHSAT and live-online Digital SAT weekday classes meet at overlapping times. This is authorized only because they are independently staffed (proposed Instructors A and B) with separate delivery. Instructor and room are not modeled in `Cohort`, so `tests/curriculum-2027.test.mjs` exempts exactly these three cohort/date pairs; every other overlap still fails.
+- Conditional Eid makeup: if Wed Mar 10 must be canceled, propose Thu Mar 25, 5:30–8:30 PM ET, in person, for SHSAT weekday. It is not an active instructional session and is added only after the Mar 10 closure is confirmed and the owner separately authorizes activation.
+
 ## Tuition tiers and deadlines
 - Winter: **founding-family $1,080** for first **five fully paid students per class**, payment by **December 12, 2026, 11:59 PM ET**, while available. Winter regular $1,440; no Winter early-payment tier.
 - Spring (72h): regular $1,440; 10% early full-pay $1,296.

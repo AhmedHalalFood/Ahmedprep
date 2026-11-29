@@ -96,8 +96,8 @@ const COHORTS: readonly Cohort[] = [
       { iso: "2027-02-15", reason: "Presidents' Day closure" },
     ],
     makeups: [
-      { iso: "2027-01-16", time: EVENING_MAKEUP, replaces: "2027-01-18", approved: false },
-      { iso: "2027-02-13", time: EVENING_MAKEUP, replaces: "2027-02-15", approved: false },
+      { iso: "2027-03-16", time: EVENING_MAKEUP, replaces: "2027-01-18", approved: false },
+      { iso: "2027-03-18", time: EVENING_MAKEUP, replaces: "2027-02-15", approved: false },
     ],
   },
   {
@@ -105,7 +105,7 @@ const COHORTS: readonly Cohort[] = [
     days: "Tuesday and Thursday", time: "6:30–9:30 PM", dates: "January 12 – April 1", sessions: 24, hours: 72,
     weekdays: [2, 4], firstIso: "2027-01-12", regularEndIso: "2027-04-01",
     closures: [{ iso: "2027-03-09", reason: "Holiday closure (calendar verification pending)" }],
-    makeups: [{ iso: "2027-03-06", time: WINTER_ONLINE_SAT_MAKEUP, replaces: "2027-03-09", approved: false }],
+    makeups: [{ iso: "2027-03-15", time: WINTER_ONLINE_SAT_MAKEUP, replaces: "2027-03-09", approved: false }],
   },
   {
     id: "winter-shsat-weekend", term: "winter", program: "SHSAT", label: "Weekend",

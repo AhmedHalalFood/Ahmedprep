@@ -120,11 +120,63 @@ test("proposed makeups stay unapproved and cohort meetings do not overlap", () =
     assert.equal(minutes, c.hours * 60, c.id)
     for (const x of s) all.push({ id: c.id, iso: x.iso, r: range(x.time) })
   }
+  // Owner-authorized exception (PR #117 Ramadan decision): the in-person Winter SHSAT weekday class (proposed
+  // Instructor A) and the live-online Winter Digital SAT weekday class (proposed Instructor B) are independently
+  // staffed, so they may meet at the same time on these makeup dates. Cohort does not model instructor or room, so
+  // only these exact cohort/date pairs are exempt; any other overlap, including founder-taught weekend classes, fails.
+  // See docs/approved-2027-scheduling-reference.md.
+  const AUTHORIZED_CONCURRENT = new Map([
+    ["winter-dsat-weekday|winter-shsat-weekday", ["2027-03-15", "2027-03-16", "2027-03-18"]],
+  ])
+  const exempted = []
   for (const a of all) for (const b of all) {
-    if (a.id < b.id && a.iso === b.iso) assert.ok(a.r[1] <= b.r[0] || b.r[1] <= a.r[0], `${a.id} / ${b.id} overlap on ${a.iso}`)
+    if (!(a.id < b.id && a.iso === b.iso)) continue
+    if (a.r[1] <= b.r[0] || b.r[1] <= a.r[0]) continue
+    const key = `${a.id}|${b.id}`
+    if (AUTHORIZED_CONCURRENT.get(key)?.includes(a.iso)) {
+      exempted.push(`${key}|${a.iso}`)
+      continue
+    }
+    assert.fail(`${a.id} / ${b.id} overlap on ${a.iso}`)
+  }
+  const authorized = [...AUTHORIZED_CONCURRENT].flatMap(([key, dates]) => dates.map((iso) => `${key}|${iso}`))
+  assert.deepEqual(exempted.sort(), authorized.sort(), "each authorized concurrent session must still exist; remove stale exceptions")
+  for (const [key, dates] of AUTHORIZED_CONCURRENT) {
+    const pair = key.split("|").map((id) => ALL_COHORTS.find((c) => c.id === id))
+    for (const iso of dates) assert.ok(pair.some((c) => c.makeups.some((m) => m.iso === iso)), `${key} ${iso} exemption must be a makeup date`)
   }
   assert.match(read("app/curriculum-2027/[cohort]/page.tsx"), /Proposed makeup — not yet approved/)
   assert.match(read("app/curriculum-2027/[cohort]/page.tsx"), /Approved required final instructional session/)
+})
+
+test("Winter weekday Ramadan makeups keep 24 three-hour sessions and the March 25 Eid reserve inactive", () => {
+  const expected = {
+    "winter-shsat-weekday": { first: "2027-01-11", last: "2027-03-31", time: "5:30–8:30 PM", makeups: { "2027-03-16": "2027-01-18", "2027-03-18": "2027-02-15" } },
+    "winter-dsat-weekday": { first: "2027-01-12", last: "2027-04-01", time: "6:30–9:30 PM", makeups: { "2027-03-15": "2027-03-09" } },
+  }
+  const day = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay()
+  for (const [id, e] of Object.entries(expected)) {
+    const c = ALL_COHORTS.find((x) => x.id === id)
+    const isos = sessionCalendar(c).map((x) => x.iso)
+    assert.equal(c.sessions, 24, id)
+    assert.equal(c.hours, 72, id)
+    assert.equal(isos.length, 24, id)
+    assert.equal(new Set(isos).size, 24, `${id} has duplicate dates`)
+    assert.ok(isos.every((iso) => day(iso) !== 5), `${id} has a Friday session`)
+    assert.equal([...isos].sort()[0], e.first, id)
+    assert.equal([...isos].sort().at(-1), e.last, id)
+    assert.ok(c.closures.every((x) => !isos.includes(x.iso)), `${id} meets on a closure`)
+    assert.deepEqual(Object.fromEntries(c.makeups.map((m) => [m.iso, m.replaces])), e.makeups, id)
+    for (const m of c.makeups) {
+      assert.ok(m.iso > m.replaces, `${id} makeup ${m.iso} must follow ${m.replaces}`)
+      assert.equal(m.time, e.time, `${id} makeup ${m.iso} must be three hours at the regular time`)
+      assert.equal(m.approved, false, id)
+      assert.ok(![0, 5, 6].includes(day(m.iso)), `${id} makeup ${m.iso} must be Mon–Thu`)
+    }
+  }
+  const shsat = sessionCalendar(ALL_COHORTS.find((x) => x.id === "winter-shsat-weekday")).map((x) => x.iso)
+  assert.ok(shsat.includes("2027-03-10"), "March 10 stays scheduled until the Eid closure is confirmed")
+  assert.ok(!shsat.includes("2027-03-25"), "March 25 is a conditional reserve, not an active session")
 })
 
 test("curriculum pages are drafts, not indexed, not in navigation or sitemap, and claim no GradeCam integration", () => {
