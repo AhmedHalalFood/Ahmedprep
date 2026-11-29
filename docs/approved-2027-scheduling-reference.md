@@ -64,7 +64,7 @@
 - Baseline diagnostic, frequent timed quizzes and review, original practice with teacher-verified answer keys, mocks, error logs, attendance, and **parent reports every four instructional weeks**.
 - End-of-cohort parent consultation and final report; four Fall SHSAT mocks proposed and require verified schedule and materials before advertising as delivered.
 - Original materials are not the official adaptive SHSAT or official College Board Bluebook. No guaranteed score or admission claims.
-- Founder Tariq Ahmed personally teaches advertised classes, subject to verified instructor/absence coverage plan.
+- Founder Tariq Ahmed leads AhmedPrep’s academic programs and personally teaches the Winter weekend SHSAT and Digital SAT cohorts. Winter weekday instruction Feb 8 – Mar 11, 2027 is planned for qualified AhmedPrep SHSAT and Digital SAT Instructors (planned; not yet hired or confirmed). Public copy must not describe these assignments as confirmed or permanent.
 
 ## Digital platform: approved goal, not live service
 - Protected student homework, quizzes, mock examinations, answer explanations, grading, progress reporting, optional authorized parent view. Draft blueprint in `docs/student-learning-portal-plan.md`.
@@ -74,6 +74,6 @@
 
 ## Program retirement and publication governance
 - After a course finishes, remove active public ads/cards/enrollment options and reject expired submissions while preserving authorized historical academic records. Public educational program pages remain.
-- The plan flags an open decision between **exact session-end** and **following midnight in New York time** as the expiry instant. Current PR #112 implemented following-midnight; **confirm before release**. Protect concurrent inquiries and test date boundaries.
+- **Approved expiry rule (owner-confirmed):** a completed 2027 cohort's public cards, promotions and enrollment options expire at midnight America/New_York immediately following its final instructional date (`isCohortActive` in `lib/program-retirement.ts`; `/api/enrollment-2027` returns 410 afterwards). Protect concurrent inquiries and test date boundaries.
 - One-off December 2026 SAT Final Intensive draft redirects after Dec 3, 2026 at 9 PM ET; verify deployed routes and API expiry separately.
 - No production merge or deployment based solely on this file. Requires successful Vercel deployment check, mobile/desktop inspection, form/API tests, capacity/email persistence checks, security assessment when appropriate, and **explicit owner final go-live approval**. No database migration or billing activation without individual authorization.

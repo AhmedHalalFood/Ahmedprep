@@ -70,3 +70,16 @@ test("Mobile CALL | TEXT | REQUEST ENROLLMENT bar is rendered on every page and 
   for (const label of [">\n        Call\n", ">\n        Text\n", "Request Enrollment"]) assert.ok(bar.includes(label), label)
   assert.ok(!bar.includes("Reserve a Seat"), "inquiry-only action must not say Reserve a Seat")
 })
+
+test("public copy does not claim the founder teaches every class", () => {
+  const files = ["app/about/page.tsx", "app/digital-sat-prep/page.tsx", "app/enroll-2027/page.tsx", "app/programs-2027/page.tsx",
+    "app/resources/[slug]/page.tsx", "app/shsat-practice-tests/page.tsx", "app/shsat-prep/page.tsx",
+    "components/landing/programs-preview.tsx", "components/landing/why-families.tsx", "components/landing/winter-2027-promo.tsx"]
+  for (const f of files) {
+    const src = read(f)
+    assert.doesNotMatch(src, /personally taught by|Every (SHSAT |Winter SHSAT and Digital SAT )?class (is )?personally|I personally teach AhmedPrep|founder-taught/i, f)
+    assert.doesNotMatch(src, /Instructors? (teach|teaches|teaching)\b/, `${f}: instructor assignments must be described as planned`)
+  }
+  assert.match(read("components/landing/winter-2027-promo.tsx"), /qualified AhmedPrep SHSAT and Digital SAT Instructors are planned to teach/)
+  assert.match(read("components/landing/winter-2027-promo.tsx"), /personally teaches the Winter weekend SHSAT and Digital SAT cohorts/)
+})

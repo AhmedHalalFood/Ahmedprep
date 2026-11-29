@@ -154,7 +154,7 @@ export default async function Enroll2027Page({ searchParams }: Props) {
               Enroll in SHSAT or Digital SAT Prep
             </h1>
             <p className="text-pretty text-sm leading-relaxed text-subtle sm:text-base">
-              Choose a 2027 class personally taught by founder Tariq Ahmed. Small groups in Astoria; Winter and Spring weekday Digital SAT classes meet live on Zoom.
+              Choose a 2027 class. Founder Tariq Ahmed leads AhmedPrep’s academic programs and personally teaches the Winter weekend SHSAT and Digital SAT cohorts; qualified AhmedPrep SHSAT and Digital SAT Instructors are planned to teach the Winter weekday classes in February–March 2027. Small groups in Astoria; Winter and Spring weekday Digital SAT classes meet live on Zoom.
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold text-navy">
               <span>Winter · Spring · Summer · Fall</span>

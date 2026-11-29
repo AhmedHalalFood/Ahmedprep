@@ -162,7 +162,7 @@ export default function ShsatPracticeTestsPage() {
             <p className="text-xs font-extrabold uppercase tracking-wider text-brand">Winter 2027 · Enrollment open</p>
             <h2 id="winter-shsat-invitation-title" className="mt-1 text-xl font-extrabold text-navy">Ready for more structured SHSAT preparation?</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink">
-              Small-group SHSAT classes in Astoria, personally taught by AhmedPrep&apos;s founder. 12 weeks, 72 instructional hours, maximum 12 students per class.
+              Small-group SHSAT classes in Astoria, led by AhmedPrep&apos;s founder. 12 weeks, 72 instructional hours, maximum 12 students per class.
             </p>
           </div>
           <div className="flex shrink-0 flex-col gap-2 sm:flex-row md:flex-col lg:flex-row">

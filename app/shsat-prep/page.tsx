@@ -46,7 +46,7 @@ export const metadata: Metadata = {
 const benefits = [
   "A free, timed SHSAT-style diagnostic",
   `Small in-person classes, maximum ${MAX_CLASS_SIZE} students`,
-  "Every SHSAT class personally taught by founder Tariq Ahmed",
+  "Founder-led SHSAT program; Winter weekend classes taught by Tariq Ahmed",
   "Math and ELA in every three-hour class",
   "Timed quizzes, mock exams, and progress updates",
 ]
@@ -61,8 +61,8 @@ const approach = [
     body: `Every SHSAT cohort is capped at ${MAX_CLASS_SIZE} students. That keeps classes focused and lets every student get direct feedback on their work.`,
   },
   {
-    title: "Personally taught by the founder",
-    body: "Tariq Ahmed personally teaches SHSAT classes, with 12+ years of teaching and test-prep experience.",
+    title: "Led by the founder",
+    body: "Tariq Ahmed, with 12+ years of teaching and test-prep experience, leads AhmedPrep’s academic programs and personally teaches the Winter weekend SHSAT cohort; qualified AhmedPrep SHSAT Instructors are planned to teach the Winter weekday classes in February–March 2027.",
   },
 ]
 

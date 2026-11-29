@@ -93,7 +93,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
                   Turn SAT practice into a structured study plan
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink">
-                  In-person Digital SAT preparation in Astoria, Queens, personally taught by AhmedPrep&apos;s founder.
+                  In-person Digital SAT preparation in Astoria, Queens, led by AhmedPrep&apos;s founder.
                   Small groups of up to 12 students, with Math and Reading &amp; Writing practice.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
@@ -131,7 +131,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
                   Build SHSAT Math skills with small-group instruction
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink">
-                  In-person SHSAT preparation in Astoria, personally taught by AhmedPrep&apos;s founder.
+                  In-person SHSAT preparation in Astoria, led by AhmedPrep&apos;s founder.
                   12 weeks, 72 instructional hours, maximum 12 students per class.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">

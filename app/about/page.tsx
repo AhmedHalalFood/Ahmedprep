@@ -30,7 +30,7 @@ export default function AboutPage() {
               Tariq Ahmed
             </h1>
             <p className="founder-role">Founder &amp; Lead Instructor</p>
-            <p className="mt-3 max-w-xl rounded-lg border border-[#D8E4EF] bg-[#F5F9FC] px-4 py-3 text-sm font-bold leading-relaxed text-navy">I personally teach AhmedPrep’s SHSAT and Digital SAT classes, so families work directly with the person who founded the program.</p>
+            <p className="mt-3 max-w-xl rounded-lg border border-[#D8E4EF] bg-[#F5F9FC] px-4 py-3 text-sm font-bold leading-relaxed text-navy">I lead AhmedPrep’s academic programs and personally teach the Winter weekend SHSAT and Digital SAT cohorts. For February–March 2027, qualified AhmedPrep SHSAT and Digital SAT Instructors are planned to teach the Winter weekday classes using the same curriculum.</p>
             <p className="founder-text">
               AhmedPrep provides New York students with focused, individualized instruction built around their starting point, goals, and
               progress. From our classroom in Astoria, Queens, we prepare students for the SHSAT and the Digital SAT with a simple approach:

@@ -4,7 +4,7 @@ import { MAX_CLASS_SIZE } from "@/lib/cohorts-2027"
 
 const REASONS = [
   { icon: Users, title: `Maximum ${MAX_CLASS_SIZE} students`, body: "Small classes and individual attention." },
-  { icon: GraduationCap, title: "Personally founder-taught", body: "SHSAT and Digital SAT classes taught by Tariq Ahmed." },
+  { icon: GraduationCap, title: "Founder-led programs", body: "Winter weekend classes taught by Tariq Ahmed; qualified AhmedPrep SHSAT and Digital SAT Instructors are planned for Feb–Mar 2027 weekday classes." },
   { icon: ClipboardCheck, title: "Diagnostic-based learning", body: "Instruction focused on each student's needs." },
   { icon: ChartNoAxesColumn, title: "Progress you can follow", body: "Structured practice and parent updates." },
 ] as const
