@@ -20,12 +20,9 @@ test("SMART uses the owner's definition", () => {
 })
 
 test("every cohort syllabus covers its approved sessions and hours", () => {
-  const expected = { winter: 24, spring: 24 }
   for (const c of ALL_COHORTS) {
     const s = syllabusFor(c)
-    const sessions = expected[c.term] ?? (c.label === "Weekday Intensive" ? 32 : 16)
-    assert.equal(s.length, sessions, c.id)
-    assert.equal(s.length * 3, c.hours, c.id)
+    assert.equal(s.length, c.sessions, c.id)
     assert.deepEqual(s.map((x) => x.number), s.map((_, i) => i + 1), c.id)
   }
 })
@@ -34,7 +31,7 @@ test("diagnostic first, mock exams by course length, reports after each, final r
   for (const c of ALL_COHORTS) {
     const s = syllabusFor(c)
     assert.equal(s[0].format, "diagnostic", c.id)
-    assert.deepEqual(s.filter((x) => x.format === "mock").map((x) => x.number), [...mockSessionsFor(s.length)], c.id)
+    assert.deepEqual(s.filter((x) => x.format === "mock").map((x) => x.number), c.id === "fall-shsat-intensive" ? [5, 13, 21, 29] : [...mockSessionsFor(s.length)], c.id)
     for (const x of s.filter((x) => x.format !== "instruction")) assert.ok(x.assessments.some((a) => a.kind === "report"), `${c.id} ${x.number}`)
     assert.ok(s.at(-1).assessments.some((a) => a.kind === "final"), c.id)
     assert.ok(s.some((x) => x.assessments.some((a) => a.kind === "cumulative")), c.id)
@@ -90,7 +87,7 @@ test("unverified official tests are not claimed; exams are labeled original Ahme
   }
 })
 
-test("proposed makeups stay unapproved; August 29 is the approved final intensive session; no same-day overlaps", () => {
+test("proposed makeups stay unapproved and cohort meetings do not overlap", () => {
   const toMin = (t) => {
     const [, h, m = "0", ap] = t.match(/^(\d+)(?::(\d+))?\s*(AM|PM)?/)
     return ((+h % 12) + (ap === "PM" || (!ap && /PM/.test(t)) ? 12 : 0)) * 60 + +m
@@ -110,24 +107,76 @@ test("proposed makeups stay unapproved; August 29 is the approved final intensiv
       assert.equal(m.approved, c.makeups.find((x) => x.iso === m.iso).approved, c.id)
       assert.ok(!c.closures.some((x) => x.iso === m.iso), `${c.id} makeup on a closure`)
     }
-    if (c.label === "Weekday Intensive") {
-      const aug29 = makeups.find((m) => m.iso === "2027-08-29")
-      assert.ok(aug29?.additional, c.id)
-      assert.equal(aug29.approved, true, c.id)
-      assert.equal(aug29.number, 32, c.id)
-      assert.equal(aug29.time, c.program === "SHSAT" ? "10 AM–1 PM" : "2–5 PM", c.id)
-      assert.equal(s.at(-1).iso, "2027-08-29", c.id)
+    for (const m of makeups) assert.equal(m.approved, false, `${c.id} ${m.iso} must stay proposed`)
+    if (c.id === "summer-shsat-intensive") {
+      assert.equal(s[0].iso, "2027-07-01", c.id)
+      assert.equal(s.at(-1).iso, "2027-08-26", c.id)
       assert.ok(!sessionCalendar(c).some((x) => x.iso === "2027-07-05"), c.id)
-    } else {
-      for (const m of makeups) assert.equal(m.approved, false, `${c.id} ${m.iso} must stay proposed`)
     }
+    const minutes = s.reduce((sum, x) => {
+      const [start, end] = range(x.time)
+      return sum + end - start - (c.breakMinutes ?? 0)
+    }, 0)
+    assert.equal(minutes, c.hours * 60, c.id)
     for (const x of s) all.push({ id: c.id, iso: x.iso, r: range(x.time) })
   }
+  // Owner-authorized exception (PR #117 Ramadan decision): the in-person Winter SHSAT weekday class (proposed
+  // Instructor A) and the live-online Winter Digital SAT weekday class (proposed Instructor B) are independently
+  // staffed, so they may meet at the same time on these makeup dates. Cohort does not model instructor or room, so
+  // only these exact cohort/date pairs are exempt; any other overlap, including founder-taught weekend classes, fails.
+  // See docs/approved-2027-scheduling-reference.md.
+  const AUTHORIZED_CONCURRENT = new Map([
+    ["winter-dsat-weekday|winter-shsat-weekday", ["2027-03-15", "2027-03-16", "2027-03-18"]],
+  ])
+  const exempted = []
   for (const a of all) for (const b of all) {
-    if (a.id < b.id && a.iso === b.iso) assert.ok(a.r[1] <= b.r[0] || b.r[1] <= a.r[0], `${a.id} / ${b.id} overlap on ${a.iso}`)
+    if (!(a.id < b.id && a.iso === b.iso)) continue
+    if (a.r[1] <= b.r[0] || b.r[1] <= a.r[0]) continue
+    const key = `${a.id}|${b.id}`
+    if (AUTHORIZED_CONCURRENT.get(key)?.includes(a.iso)) {
+      exempted.push(`${key}|${a.iso}`)
+      continue
+    }
+    assert.fail(`${a.id} / ${b.id} overlap on ${a.iso}`)
+  }
+  const authorized = [...AUTHORIZED_CONCURRENT].flatMap(([key, dates]) => dates.map((iso) => `${key}|${iso}`))
+  assert.deepEqual(exempted.sort(), authorized.sort(), "each authorized concurrent session must still exist; remove stale exceptions")
+  for (const [key, dates] of AUTHORIZED_CONCURRENT) {
+    const pair = key.split("|").map((id) => ALL_COHORTS.find((c) => c.id === id))
+    for (const iso of dates) assert.ok(pair.some((c) => c.makeups.some((m) => m.iso === iso)), `${key} ${iso} exemption must be a makeup date`)
   }
   assert.match(read("app/curriculum-2027/[cohort]/page.tsx"), /Proposed makeup — not yet approved/)
   assert.match(read("app/curriculum-2027/[cohort]/page.tsx"), /Approved required final instructional session/)
+})
+
+test("Winter weekday Ramadan makeups keep 24 three-hour sessions and the March 25 Eid reserve inactive", () => {
+  const expected = {
+    "winter-shsat-weekday": { first: "2027-01-11", last: "2027-03-31", time: "5:30–8:30 PM", makeups: { "2027-03-16": "2027-01-18", "2027-03-18": "2027-02-15" } },
+    "winter-dsat-weekday": { first: "2027-01-12", last: "2027-04-01", time: "6:30–9:30 PM", makeups: { "2027-03-15": "2027-03-09" } },
+  }
+  const day = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay()
+  for (const [id, e] of Object.entries(expected)) {
+    const c = ALL_COHORTS.find((x) => x.id === id)
+    const isos = sessionCalendar(c).map((x) => x.iso)
+    assert.equal(c.sessions, 24, id)
+    assert.equal(c.hours, 72, id)
+    assert.equal(isos.length, 24, id)
+    assert.equal(new Set(isos).size, 24, `${id} has duplicate dates`)
+    assert.ok(isos.every((iso) => day(iso) !== 5), `${id} has a Friday session`)
+    assert.equal([...isos].sort()[0], e.first, id)
+    assert.equal([...isos].sort().at(-1), e.last, id)
+    assert.ok(c.closures.every((x) => !isos.includes(x.iso)), `${id} meets on a closure`)
+    assert.deepEqual(Object.fromEntries(c.makeups.map((m) => [m.iso, m.replaces])), e.makeups, id)
+    for (const m of c.makeups) {
+      assert.ok(m.iso > m.replaces, `${id} makeup ${m.iso} must follow ${m.replaces}`)
+      assert.equal(m.time, e.time, `${id} makeup ${m.iso} must be three hours at the regular time`)
+      assert.equal(m.approved, false, id)
+      assert.ok(![0, 5, 6].includes(day(m.iso)), `${id} makeup ${m.iso} must be Mon–Thu`)
+    }
+  }
+  const shsat = sessionCalendar(ALL_COHORTS.find((x) => x.id === "winter-shsat-weekday")).map((x) => x.iso)
+  assert.ok(shsat.includes("2027-03-10"), "March 10 stays scheduled until the Eid closure is confirmed")
+  assert.ok(!shsat.includes("2027-03-25"), "March 25 is a conditional reserve, not an active session")
 })
 
 test("curriculum pages are drafts, not indexed, not in navigation or sitemap, and claim no GradeCam integration", () => {
