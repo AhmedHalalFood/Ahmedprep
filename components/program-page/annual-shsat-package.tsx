@@ -57,10 +57,16 @@ export function AnnualShsatPackage({ compact = false }: { compact?: boolean }) {
   )
   if (!compact) return packageContent
   return (
-    <details className="group rounded-xl border border-line bg-[#FBF8F0] px-4 py-3 sm:px-5">
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-navy marker:hidden">
-        <span>Optional: Complete SHSAT annual package <span className="font-normal text-subtle">· 336 hours · View pricing and conditions</span></span>
-        <span aria-hidden="true" className="shrink-0 text-xl text-brand group-open:rotate-45">+</span>
+    <details className="group rounded-xl border-2 border-gold bg-[#FBF8F0] shadow-sm">
+      <summary className="flex cursor-pointer list-none flex-col gap-3 px-4 py-4 marker:hidden sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:px-6">
+        <span className="flex min-w-0 flex-col gap-1">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-brand">Explore the optional 2027 annual pathway</span>
+          <span className="text-lg font-extrabold leading-snug text-navy sm:text-xl">Complete SHSAT Annual Package</span>
+          <span className="text-sm font-medium text-ink">336 instructional hours across Winter, Spring, Summer and Fall. Annual pricing options available for review.</span>
+        </span>
+        <span className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-sm font-extrabold text-white transition-colors group-hover:bg-brand">
+          View Package &amp; Pricing <ArrowRight size={16} aria-hidden="true" className="group-open:rotate-90" />
+        </span>
       </summary>
       {packageContent}
     </details>
