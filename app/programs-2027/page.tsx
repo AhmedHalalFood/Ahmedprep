@@ -269,9 +269,15 @@ export default async function Programs2027Page({ searchParams }: { searchParams:
               <p className="mt-3 text-sm leading-relaxed text-subtle">The last session before summer break is June 27, 2027; there are no free Sunday sessions in July or August 2027, and Fall 2027 restart dates have not been announced.</p>
             </article>
           </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-line bg-paper px-4 py-3 text-sm font-semibold text-ink">
-            <span className="inline-flex items-center gap-2"><CalendarDays size={17} aria-hidden="true" className="text-brand" /> Summer break begins August 30, 2027.</span>
-            <span className="inline-flex items-center gap-2"><Laptop size={17} aria-hidden="true" className="text-brand" /> Digital SAT students bring their own laptops.</span>
+          <div aria-label="Important 2027 program reminders" className="grid gap-3 sm:grid-cols-2">
+            <div className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold leading-relaxed text-navy">
+              <CalendarDays size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
+              <span><strong className="block text-xs uppercase tracking-wide text-brand">Summer schedule reminder</strong>Summer break begins August 30, 2027.</span>
+            </div>
+            <div className="flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold leading-relaxed text-navy">
+              <Laptop size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
+              <span><strong className="block text-xs uppercase tracking-wide text-brand">Digital SAT equipment</strong>Digital SAT students bring their own laptops.</span>
+            </div>
           </div>
           <p className="flex items-start gap-2 text-sm leading-relaxed text-subtle">
             <Info size={17} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
