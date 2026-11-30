@@ -10,7 +10,7 @@ export function OpeningCard({ opening }: { opening: CareerOpening }) {
         {ASSIGNMENT_TYPE} · {opening.employmentType} · {opening.format}
       </p>
       <h3 id={headingId} className="text-2xl font-extrabold leading-tight text-navy">
-        {opening.shortTitle}
+        {opening.title}
       </h3>
       <p className="leading-relaxed text-subtle">{opening.summary}</p>
       <ul className="flex flex-col gap-2 text-sm text-navy">
@@ -20,7 +20,10 @@ export function OpeningCard({ opening }: { opening: CareerOpening }) {
         </li>
         <li className="flex items-start gap-2">
           <CalendarDays size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
-          {opening.schedule}
+          <span>
+            {opening.schedule}
+            <span className="block text-subtle">{opening.teachingWindow}</span>
+          </span>
         </li>
         <li className="flex items-start gap-2">
           <Clock size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
@@ -28,7 +31,7 @@ export function OpeningCard({ opening }: { opening: CareerOpening }) {
         </li>
       </ul>
       <Link href={careerPath(opening.slug)} className="button button-navy-outline mt-auto self-start">
-        View role details<span className="sr-only">: {opening.shortTitle}</span>
+        View role details<span className="sr-only">: {opening.title}</span>
         <ChevronRight size={16} aria-hidden="true" />
       </Link>
     </article>

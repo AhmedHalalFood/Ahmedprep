@@ -4,7 +4,6 @@ import { notFound } from "next/navigation"
 import { ChevronLeft } from "lucide-react"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
 import {
-  ASSIGNMENT_NOTE,
   ASSIGNMENT_TYPE,
   CAREERS_PATH,
   CAREERS_SEASON,
@@ -14,6 +13,7 @@ import {
   getCareerOpening,
 } from "@/lib/careers"
 import { ApplicationsNotice } from "@/components/careers/applications-notice"
+import { HiringProcess, TeachingDates } from "@/components/careers/careers-sections"
 import { Breadcrumbs } from "@/components/landing/primitives"
 
 export const dynamicParams = false
@@ -76,11 +76,11 @@ export default async function CareerOpeningPage({ params }: Props) {
   if (!opening) notFound()
 
   const facts = [
-    ["Assignment", `${ASSIGNMENT_TYPE}, ${opening.employmentType.toLowerCase()}`],
+    ["Role", `${ASSIGNMENT_TYPE}, ${opening.employmentType.toLowerCase()}`],
     ["Format", opening.format],
     ["Location", opening.location],
     ["Schedule", opening.schedule],
-    ["Season", "February–March 2027"],
+    ["Teaching window", opening.teachingWindow],
     ["Class size", "Up to 12 students"],
   ]
 
@@ -89,12 +89,12 @@ export default async function CareerOpeningPage({ params }: Props) {
       <Breadcrumbs
         items={[
           { label: "Careers", href: CAREERS_PATH },
-          { label: opening.shortTitle, href: careerPath(opening.slug) },
+          { label: opening.title, href: careerPath(opening.slug) },
         ]}
       />
       <div className="bg-site-canvas py-12 md:py-16">
         <div className="container grid gap-10 lg:grid-cols-[1fr_22rem] lg:items-start">
-          <article aria-labelledby="opening-title" className="flex flex-col gap-8">
+          <article aria-labelledby="opening-title" className="flex flex-col gap-10">
             <header className="flex flex-col gap-4">
               <p className="eyebrow blue">
                 {ASSIGNMENT_TYPE} · {opening.employmentType} · {opening.format}
@@ -103,14 +103,17 @@ export default async function CareerOpeningPage({ params }: Props) {
                 {opening.title}
               </h1>
               <p className="text-pretty text-lg leading-relaxed text-subtle">{opening.summary}</p>
-              <p className="text-pretty leading-relaxed text-subtle">
-                {CAREERS_SEASON} {ASSIGNMENT_NOTE}
-              </p>
             </header>
+            <TeachingDates opening={opening} />
             <ClassStructure segments={opening.classStructure} />
             <ListBlock id="responsibilities" title="Responsibilities" items={opening.responsibilities} />
             <ListBlock id="qualifications" title="Qualifications" items={opening.qualifications} />
-            <p className="text-sm text-subtle">Exact teaching dates are subject to final approval.</p>
+            <section aria-labelledby="hiring-process" className="flex flex-col gap-3">
+              <h2 id="hiring-process" className="text-2xl font-extrabold text-navy">
+                How hiring works
+              </h2>
+              <HiringProcess />
+            </section>
           </article>
           <aside aria-label="Role summary" className="flex flex-col gap-4 border border-line bg-white p-5 lg:sticky lg:top-6">
             <dl className="flex flex-col gap-3">
@@ -124,10 +127,16 @@ export default async function CareerOpeningPage({ params }: Props) {
             <ApplicationsNotice />
           </aside>
         </div>
-        <div className="container mt-10">
+        <div className="container mt-10 flex flex-wrap gap-x-6 gap-y-2">
           <Link href={CAREERS_PATH} className="inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand hover:underline">
             <ChevronLeft size={16} aria-hidden="true" />
             All openings
+          </Link>
+          <Link
+            href={`${CAREERS_PATH}#careers-faq`}
+            className="inline-flex min-h-11 items-center font-semibold text-brand hover:underline"
+          >
+            Instructor FAQ
           </Link>
         </div>
       </div>

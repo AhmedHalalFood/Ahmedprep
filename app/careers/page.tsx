@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
 import { CAREERS_PATH, CAREERS_SEASON, CAREER_OPENINGS } from "@/lib/careers"
 import { ApplicationsNotice } from "@/components/careers/applications-notice"
+import { CareersFaq, HiringProcess, TeachingExperience } from "@/components/careers/careers-sections"
 import { OpeningCard } from "@/components/careers/opening-card"
 import { Breadcrumbs, Section } from "@/components/landing/primitives"
 
@@ -26,12 +27,12 @@ export default function CareersPage() {
             Teach small classes. Make a measurable difference.
           </p>
           <p className="text-pretty leading-relaxed text-white/85">
-            AhmedPrep is seeking two qualified substitute instructors for February–March 2027. Teach small classes of up
-            to 12 students in Astoria, Queens, or live online.
+            AhmedPrep is seeking two qualified seasonal instructors for Winter 2027. Teach small classes of up to 12
+            students in Astoria, Queens, or live online.
           </p>
         </div>
       </section>
-      <Section id="openings" eyebrow="Current openings" title="Temporary substitute teaching roles">
+      <Section id="openings" tone="warm" eyebrow="Current openings" title="Seasonal teaching roles">
         <div className="flex flex-col gap-8">
           <ApplicationsNotice />
           <div className="grid gap-6 md:grid-cols-2">
@@ -39,8 +40,18 @@ export default function CareersPage() {
               <OpeningCard key={opening.slug} opening={opening} />
             ))}
           </div>
-          <p className="text-sm text-subtle">Exact teaching dates are subject to final approval.</p>
         </div>
+      </Section>
+      <Section id="teaching-experience" eyebrow="Teaching at AhmedPrep" title="What the teaching experience is like">
+        <TeachingExperience />
+      </Section>
+      <Section id="hiring-process" tone="warm" eyebrow="Hiring process" title="How hiring works">
+        <div className="max-w-3xl">
+          <HiringProcess />
+        </div>
+      </Section>
+      <Section id="careers-faq" eyebrow="Instructor questions" title="Frequently asked questions">
+        <CareersFaq />
       </Section>
     </>
   )

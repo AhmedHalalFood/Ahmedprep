@@ -2,29 +2,54 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { APPLICATIONS_NOTICE, ASSIGNMENT_NOTE, CAREERS_SEASON, CAREER_OPENINGS } from "../lib/careers.ts"
+import {
+  APPLICATIONS_NOTICE,
+  ASSIGNMENT_TYPE,
+  CAREERS_FAQ,
+  CAREERS_SEASON,
+  CAREER_OPENINGS,
+  HIRING_STEPS,
+  MAKEUP_APPROVAL_NOTE,
+  TEACHING_EXPERIENCE,
+  makeupDatesFor,
+} from "../lib/careers.ts"
+import { findCohort } from "../lib/cohorts-2027.ts"
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
 const careerSources = () =>
-  ["lib/careers.ts", "app/careers/page.tsx", "app/careers/[slug]/page.tsx", "components/careers/opening-card.tsx", "components/careers/applications-notice.tsx"]
+  [
+    "lib/careers.ts",
+    "app/careers/page.tsx",
+    "app/careers/[slug]/page.tsx",
+    "components/careers/opening-card.tsx",
+    "components/careers/applications-notice.tsx",
+    "components/careers/careers-sections.tsx",
+  ]
     .map(read)
     .join("\n")
 
-test("Careers uses the approved season description and applications notice", () => {
-  assert.equal(CAREERS_SEASON, "Seasonal teaching opportunities, February–March 2027.")
+test("Careers uses the approved season description and preserves the applications notice", () => {
+  assert.equal(CAREERS_SEASON, "Seasonal teaching opportunities for Winter 2027.")
   assert.equal(APPLICATIONS_NOTICE, "Online applications opening soon.")
+  assert.match(read("app/careers/page.tsx"), /<ApplicationsNotice \/>/)
+  assert.match(read("app/careers/[slug]/page.tsx"), /<ApplicationsNotice \/>/)
 })
 
-test("Careers lists exactly the SHSAT and Digital SAT instructor roles as part-time", () => {
+test("Careers lists exactly the two part-time roles under their professional titles", () => {
   assert.deepEqual(CAREER_OPENINGS.map((o) => o.slug), ["shsat-instructor", "digital-sat-instructor"])
+  assert.deepEqual(CAREER_OPENINGS.map((o) => o.title), ["Part-Time SHSAT Instructor", "Part-Time Digital SAT Instructor"])
   for (const opening of CAREER_OPENINGS) assert.equal(opening.employmentType, "Part-time")
+  assert.doesNotMatch(careerSources(), /shortTitle/)
 })
 
-test("Both openings are temporary substitute assignments with the required three-hour structure", () => {
-  assert.equal(ASSIGNMENT_NOTE, "Both openings are temporary substitute teaching assignments for February–March 2027.")
+test("Public Careers copy uses seasonal wording, not substitute wording", () => {
+  assert.equal(ASSIGNMENT_TYPE, "Seasonal")
+  assert.doesNotMatch(careerSources(), /substitute/i)
+})
+
+test("Both roles keep the required three-hour structure", () => {
   for (const opening of CAREER_OPENINGS) {
     assert.deepEqual(opening.classStructure.map((s) => s.minutes), [75, 75, 30])
-    assert.equal(opening.classStructure.reduce((sum, s) => sum + s.minutes, 0), 180)
     assert.equal(opening.classStructure[0].subject, "Math")
     assert.equal(opening.classStructure[2].subject, "Guided practice")
   }
@@ -35,21 +60,69 @@ test("Both openings are temporary substitute assignments with the required three
   assert.ok(dsat.qualifications.includes("Familiarity with College Board Bluebook, Desmos, and the adaptive Digital SAT structure"))
 })
 
+test("Teaching windows match the approved Winter 2027 weekday calendar", () => {
+  const [shsat, dsat] = CAREER_OPENINGS
+  assert.equal(shsat.teachingWindow, "February–March 31, 2027")
+  assert.equal(dsat.teachingWindow, "February–April 1, 2027")
+  assert.equal(findCohort(shsat.cohortId).regularEndIso, "2027-03-31")
+  assert.equal(findCohort(dsat.cohortId).regularEndIso, "2027-04-01")
+  for (const opening of CAREER_OPENINGS) {
+    const cohort = findCohort(opening.cohortId)
+    assert.equal(cohort.term, "winter")
+    assert.equal(cohort.label, "Weekday")
+    assert.ok(opening.schedule.endsWith(cohort.time), `${opening.slug} schedule matches the cohort time`)
+  }
+})
+
+test("Provisional makeup dates come from the calendar and are labeled subject to approval", () => {
+  const [shsat, dsat] = CAREER_OPENINGS
+  assert.deepEqual(makeupDatesFor(shsat).map((m) => m.label), ["Tuesday, March 16, 2027", "Thursday, March 18, 2027"])
+  assert.deepEqual(makeupDatesFor(dsat).map((m) => m.label), ["Monday, March 15, 2027"])
+  for (const opening of CAREER_OPENINGS) for (const m of makeupDatesFor(opening)) assert.equal(m.approved, false)
+  assert.equal(MAKEUP_APPROVAL_NOTE, "Subject to approval")
+  assert.match(read("components/careers/careers-sections.tsx"), /Provisional makeup dates/)
+})
+
+test("Role pages state the teaching dates once, without the repeated season sentence", () => {
+  const rolePage = read("app/careers/[slug]/page.tsx")
+  assert.doesNotMatch(rolePage, /ASSIGNMENT_NOTE|"Season"|\{CAREERS_SEASON\} \{/)
+  assert.doesNotMatch(careerSources(), /February–March 2027/)
+})
+
+test("Careers explains the teaching experience, hiring process, and common questions", () => {
+  assert.ok(TEACHING_EXPERIENCE.length >= 3)
+  assert.deepEqual(HIRING_STEPS.map((s) => s.title), ["Apply online", "Introductory conversation", "Sample lesson", "Onboarding"])
+  assert.ok(CAREERS_FAQ.length >= 4)
+  const page = read("app/careers/page.tsx")
+  for (const id of ["teaching-experience", "hiring-process", "careers-faq"]) assert.match(page, new RegExp(`id="${id}"`))
+})
+
 test("Careers hero uses the approved heading and supporting line", () => {
   const page = read("app/careers/page.tsx")
   assert.match(page, />\s*Join the AhmedPrep Teaching Team\s*<\/h1>/)
   assert.match(page, /Teach small classes\. Make a measurable difference\./)
 })
 
-test("Careers publishes no pay and no worker classification", () => {
+test("Careers publishes no pay, benefits, or worker classification", () => {
   const src = careerSources()
-  assert.doesNotMatch(src, /\$\s?\d|per hour|\/hr|hourly/i)
-  assert.doesNotMatch(src, /\bemployee\b|contractor|W-2|1099/i)
+  assert.doesNotMatch(src, /\$\s?\d|per hour|\/hr|hourly|salary|stipend/i)
+  assert.doesNotMatch(src, /\bemployee\b|contractor|W-2|1099|benefits|insurance|paid time off/i)
 })
 
 test("Careers has no application form, upload, or email sending", () => {
   const src = careerSources()
   assert.doesNotMatch(src, /<form|type="file"|fetch\(|"use server"|createEmailClient|resend|mailto:/i)
+})
+
+test("Careers notice accent uses a scoped gold rule that outranks the global border color", () => {
+  assert.match(read("components/careers/applications-notice.tsx"), /careers-notice border-l-4/)
+  assert.match(read("app/globals.css"), /\.careers-notice \{\n  border-left-color: var\(--gold\);\n\}/)
+})
+
+test("The sticky enrollment shortcut is hidden on Careers pages while Call and Text remain", () => {
+  const bar = read("components/mobile-cta-bar.tsx")
+  assert.match(bar, /const onCareersPage = pathname === "\/careers" \|\| Boolean\(pathname\?\.startsWith\("\/careers\/"\)\)/)
+  assert.match(bar, /const showEnrollmentShortcut = !onCareersPage && /)
 })
 
 test("Careers appears right after About in the main navigation and in the footer", () => {

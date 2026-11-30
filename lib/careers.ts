@@ -1,19 +1,23 @@
+import { findCohort, formatLongDate } from "@/lib/cohorts-2027"
+
 export const CAREERS_PATH = "/careers"
-export const CAREERS_SEASON = "Seasonal teaching opportunities, February–March 2027."
+export const CAREERS_SEASON = "Seasonal teaching opportunities for Winter 2027."
 export const APPLICATIONS_NOTICE = "Online applications opening soon."
-export const ASSIGNMENT_TYPE = "Temporary substitute"
-export const ASSIGNMENT_NOTE = "Both openings are temporary substitute teaching assignments for February–March 2027."
+export const ASSIGNMENT_TYPE = "Seasonal"
+export const MAKEUP_APPROVAL_NOTE = "Subject to approval"
 
 export type ClassSegment = { minutes: number; subject: string }
 
 export type CareerOpening = {
   slug: string
   title: string
-  shortTitle: string
+  /** Winter 2027 cohort this instructor teaches; makeup dates are read from the enrollment calendar. */
+  cohortId: string
   employmentType: "Part-time"
   format: string
   location: string
   schedule: string
+  teachingWindow: string
   summary: string
   classStructure: ClassSegment[]
   responsibilities: string[]
@@ -25,13 +29,14 @@ export const CAREER_OPENINGS: CareerOpening[] = [
   {
     slug: "shsat-instructor",
     title: "Part-Time SHSAT Instructor",
-    shortTitle: "SHSAT Instructor",
+    cohortId: "winter-shsat-weekday",
     employmentType: "Part-time",
     format: "In person",
     location: "Astoria, Queens",
     schedule: "Mondays and Wednesdays, 5:30–8:30 PM",
+    teachingWindow: "February–March 31, 2027",
     summary:
-      "Temporary substitute assignment teaching SHSAT Math, ELA, and guided practice to small classes of up to 12 students at our Astoria classroom.",
+      "Seasonal role teaching SHSAT Math, ELA, and guided practice to small classes of up to 12 students at our Astoria classroom.",
     classStructure: [
       { minutes: 75, subject: "Math" },
       { minutes: 75, subject: "ELA" },
@@ -54,13 +59,14 @@ export const CAREER_OPENINGS: CareerOpening[] = [
   {
     slug: "digital-sat-instructor",
     title: "Part-Time Digital SAT Instructor",
-    shortTitle: "Digital SAT Instructor",
+    cohortId: "winter-dsat-weekday",
     employmentType: "Part-time",
     format: "Live online",
     location: "Online via Zoom",
     schedule: "Tuesdays and Thursdays, 6:30–9:30 PM",
+    teachingWindow: "February–April 1, 2027",
     summary:
-      "Temporary substitute assignment teaching Digital SAT Math, Reading and Writing, and guided practice to small live online classes of up to 12 students.",
+      "Seasonal role teaching Digital SAT Math, Reading and Writing, and guided practice to small live online classes of up to 12 students.",
     classStructure: [
       { minutes: 75, subject: "Math" },
       { minutes: 75, subject: "Reading and Writing" },
@@ -79,6 +85,69 @@ export const CAREER_OPENINGS: CareerOpening[] = [
       "Comfort leading an engaging class on Zoom",
       "Reliable availability for the full schedule",
     ],
+  },
+]
+
+export type MakeupDate = { label: string; time: string; approved: boolean }
+
+export function makeupDatesFor(opening: CareerOpening): MakeupDate[] {
+  const cohort = findCohort(opening.cohortId)
+  if (!cohort) return []
+  return cohort.makeups.map(({ iso, time, approved }) => ({ label: formatLongDate(iso), time, approved }))
+}
+
+export const TEACHING_EXPERIENCE = [
+  {
+    title: "Small classes",
+    body: "Every class is capped at 12 students, so you can know each student's strengths and give real feedback during the session.",
+  },
+  {
+    title: "Prepared curriculum",
+    body: "Lessons, practice sets, and homework are prepared by AhmedPrep. Your focus is clear teaching and student progress, not lesson writing.",
+  },
+  {
+    title: "A consistent structure",
+    body: "Each three-hour session follows the same sequence: 75 minutes of Math, 75 minutes of verbal skills, and 30 minutes of guided practice.",
+  },
+  {
+    title: "Founder-led program",
+    body: "AhmedPrep's founder leads the program and sets the classroom standards, so you always know who to go to with questions about a lesson or a student.",
+  },
+]
+
+export const HIRING_STEPS = [
+  { title: "Apply online", body: "Submit a short application once online applications open." },
+  { title: "Introductory conversation", body: "A conversation about your teaching background, subject knowledge, and availability." },
+  { title: "Sample lesson", body: "Teach a short portion of a prepared AhmedPrep lesson so we can see your classroom style." },
+  { title: "Onboarding", body: "Review the curriculum, class routines, and student roster before your first session." },
+]
+
+export const HIRING_PROCESS_NOTE = "Each step will be confirmed when online applications open."
+
+export const CAREERS_FAQ = [
+  {
+    q: "When can I apply?",
+    a: "Online applications are opening soon. Both openings are listed on this page, and the application will be added here when it is available.",
+  },
+  {
+    q: "When does teaching take place?",
+    a: "The SHSAT role runs February–March 31, 2027 on Mondays and Wednesdays from 5:30–8:30 PM in Astoria. The Digital SAT role runs February–April 1, 2027 on Tuesdays and Thursdays from 6:30–9:30 PM on Zoom.",
+  },
+  {
+    q: "What are the makeup dates?",
+    a: "Each role lists provisional makeup dates that preserve instruction lost to holiday closures. These dates are subject to approval and will be confirmed before teaching begins.",
+  },
+  {
+    q: "Do I need to write my own lessons?",
+    a: "No. AhmedPrep provides the curriculum, lesson materials, and practice sets. Instructors deliver prepared lessons and follow AhmedPrep's classroom standards.",
+  },
+  {
+    q: "How large are the classes?",
+    a: "Classes have up to 12 students, whether in person in Astoria, Queens or live online.",
+  },
+  {
+    q: "Where can I find compensation details?",
+    a: "Compensation details will be shared when online applications open.",
   },
 ]
 

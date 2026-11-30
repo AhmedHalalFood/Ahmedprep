@@ -30,7 +30,8 @@ export function MobileCtaBar({ showIntensive }: { showIntensive: boolean }) {
     return () => observer.disconnect()
   }, [pathname])
 
-  const showEnrollmentShortcut = !(pathname === "/enroll-2027" && formVisible)
+  const onCareersPage = pathname === "/careers" || Boolean(pathname?.startsWith("/careers/"))
+  const showEnrollmentShortcut = !onCareersPage && !(pathname === "/enroll-2027" && formVisible)
 
   return (
     <nav
