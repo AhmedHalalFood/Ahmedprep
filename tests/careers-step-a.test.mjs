@@ -12,8 +12,9 @@ import {
   MAKEUP_APPROVAL_NOTE,
   TEACHING_EXPERIENCE,
   makeupDatesFor,
+  teachingWindowFor,
 } from "../lib/careers.ts"
-import { findCohort } from "../lib/cohorts-2027.ts"
+import { cohortSpan, findCohort, formatDate } from "../lib/cohorts-2027.ts"
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
 const careerSources = () =>
@@ -68,6 +69,8 @@ test("Teaching windows match the approved Winter 2027 weekday calendar", () => {
   assert.equal(findCohort(dsat.cohortId).regularEndIso, "2027-04-01")
   for (const opening of CAREER_OPENINGS) {
     const cohort = findCohort(opening.cohortId)
+    assert.equal(opening.teachingWindow, `February–${formatDate(cohortSpan(cohort).endIso)}`, `${opening.slug} window ends on the cohort's last session`)
+    assert.equal(opening.teachingWindow, teachingWindowFor(opening.cohortId))
     assert.equal(cohort.term, "winter")
     assert.equal(cohort.label, "Weekday")
     assert.ok(opening.schedule.endsWith(cohort.time), `${opening.slug} schedule matches the cohort time`)

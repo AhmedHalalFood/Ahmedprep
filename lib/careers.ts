@@ -1,4 +1,13 @@
-import { findCohort, formatLongDate } from "@/lib/cohorts-2027"
+import { cohortSpan, findCohort, formatDate, formatLongDate } from "@/lib/cohorts-2027"
+
+/** Seasonal instructor assignments begin in February; the end date always follows the approved cohort calendar. */
+export const TEACHING_WINDOW_START = "February"
+
+export function teachingWindowFor(cohortId: string) {
+  const cohort = findCohort(cohortId)
+  if (!cohort) throw new Error(`Unknown Winter 2027 cohort for Careers: ${cohortId}`)
+  return `${TEACHING_WINDOW_START}–${formatDate(cohortSpan(cohort).endIso)}`
+}
 
 export const CAREERS_PATH = "/careers"
 export const CAREERS_SEASON = "Seasonal teaching opportunities for Winter 2027."
@@ -34,7 +43,7 @@ export const CAREER_OPENINGS: CareerOpening[] = [
     format: "In person",
     location: "Astoria, Queens",
     schedule: "Mondays and Wednesdays, 5:30–8:30 PM",
-    teachingWindow: "February–March 31, 2027",
+    teachingWindow: teachingWindowFor("winter-shsat-weekday"),
     summary:
       "Seasonal role teaching SHSAT Math, ELA, and guided practice to small classes of up to 12 students at our Astoria classroom.",
     classStructure: [
@@ -64,7 +73,7 @@ export const CAREER_OPENINGS: CareerOpening[] = [
     format: "Live online",
     location: "Online via Zoom",
     schedule: "Tuesdays and Thursdays, 6:30–9:30 PM",
-    teachingWindow: "February–April 1, 2027",
+    teachingWindow: teachingWindowFor("winter-dsat-weekday"),
     summary:
       "Seasonal role teaching Digital SAT Math, Reading and Writing, and guided practice to small live online classes of up to 12 students.",
     classStructure: [
@@ -131,7 +140,7 @@ export const CAREERS_FAQ = [
   },
   {
     q: "When does teaching take place?",
-    a: "The SHSAT role runs February–March 31, 2027 on Mondays and Wednesdays from 5:30–8:30 PM in Astoria. The Digital SAT role runs February–April 1, 2027 on Tuesdays and Thursdays from 6:30–9:30 PM on Zoom.",
+    a: `The SHSAT role runs ${teachingWindowFor("winter-shsat-weekday")} on Mondays and Wednesdays from 5:30–8:30 PM in Astoria. The Digital SAT role runs ${teachingWindowFor("winter-dsat-weekday")} on Tuesdays and Thursdays from 6:30–9:30 PM on Zoom.`,
   },
   {
     q: "What are the makeup dates?",
