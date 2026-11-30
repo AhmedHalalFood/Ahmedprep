@@ -33,7 +33,7 @@ export type CareerOpening = {
   qualifications: string[]
 }
 
-// Worker classification and compensation are intentionally not published until the owner approves them.
+// Worker classification and earnings terms are intentionally not published on Careers pages.
 export const CAREER_OPENINGS: CareerOpening[] = [
   {
     slug: "shsat-instructor",
@@ -153,10 +153,6 @@ export const CAREERS_FAQ = [
   {
     q: "How large are the classes?",
     a: "Classes have up to 12 students, whether in person in Astoria, Queens or live online.",
-  },
-  {
-    q: "Where can I find compensation details?",
-    a: "Compensation details will be shared when online applications open.",
   },
 ]
 

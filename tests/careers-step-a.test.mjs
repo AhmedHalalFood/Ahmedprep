@@ -108,7 +108,8 @@ test("Careers hero uses the approved heading and supporting line", () => {
 
 test("Careers publishes no pay, benefits, or worker classification", () => {
   const src = careerSources()
-  assert.doesNotMatch(src, /\$\s?\d|per hour|\/hr|hourly|salary|stipend/i)
+  assert.doesNotMatch(src, /\$\s?\d|per hour|\/hr|hourly|salary|stipend|compensation|pay range|per session|session rate|\bwages?\b/i)
+  assert.ok(!CAREERS_FAQ.some((item) => /compensation|pay|salary|rate/i.test(`${item.q} ${item.a}`)))
   assert.doesNotMatch(src, /\bemployee\b|contractor|W-2|1099|benefits|insurance|paid time off/i)
 })
 
