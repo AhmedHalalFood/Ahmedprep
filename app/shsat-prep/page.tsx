@@ -4,7 +4,7 @@ import { activeCohorts, activeTermIds } from "@/lib/program-retirement"
 import "./refinement.css"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { DiagnosticSection } from "@/components/landing/diagnostic-section"
 import { Faq, type FaqItem } from "@/components/landing/faq"
 import { LocationSection } from "@/components/landing/location-section"
@@ -221,10 +221,16 @@ export default async function ShsatPrepPage() {
             ))}
           </div>
 
-          <details className="group rounded-lg border border-line bg-white">
-            <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 font-bold text-navy hover:text-brand">
-              <span>View full SHSAT format and program details</span>
-              <span aria-hidden="true" className="text-lg group-open:rotate-180">⌄</span>
+          <details className="group overflow-hidden rounded-xl border-2 border-gold bg-white shadow-sm">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 bg-[#FFF8E6] px-5 py-4 text-navy transition-colors hover:bg-[#FFF0C8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand sm:px-6 marker:hidden">
+              <span className="flex min-w-0 flex-col gap-1">
+                <span className="text-base font-extrabold leading-snug sm:text-lg">See SHSAT Test Details &amp; Rules</span>
+                <span className="text-sm font-medium text-ink">Click to expand: official format, navigation rules and program details</span>
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-navy px-3 py-2 text-sm font-bold text-white group-open:bg-brand">
+                <span className="hidden sm:inline">View Details</span>
+                <ChevronDown size={20} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+              </span>
             </summary>
             <div className="border-t border-line px-4 py-4">
               <p className="text-sm leading-relaxed text-ink">
