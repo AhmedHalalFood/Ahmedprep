@@ -19,7 +19,7 @@ const organizationSchema = {
   logo: `${SITE_URL}/ahmedprep-logo-512.png`,
   image: `${SITE_URL}/ahmedprep-hero.jpg`,
   description:
-    'In-person SHSAT and Digital SAT preparation in Astoria, Queens for students from across New York City and Long Island, led by Tariq Ahmed.',
+    'In-person SHSAT preparation in Astoria, Queens, plus live online and in-person Digital SAT classes for students in NYC and beyond, led by Tariq Ahmed.',
   telephone: BUSINESS.phoneE164,
   email: BUSINESS.email,
   hasMap: MAPS_URL,
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     template: '%s | AhmedPrep',
   },
   description:
-    'In-person SHSAT and Digital SAT prep in Astoria, Queens for students from across NYC and Long Island. Book a free diagnostic with AhmedPrep.',
+    'In-person SHSAT prep in Astoria, Queens, with live online and in-person Digital SAT classes. Small groups and free diagnostics at AhmedPrep.',
   keywords: [
     'SHSAT prep Queens',
     'SHSAT tutoring Astoria',
