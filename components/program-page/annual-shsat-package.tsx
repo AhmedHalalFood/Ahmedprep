@@ -34,12 +34,12 @@ export function AnnualShsatPackage({ compact = false }: { compact?: boolean }) {
             <div className="rounded-lg border-2 border-navy bg-white p-3">
               <p className="text-xs font-semibold text-subtle">Founding-family annual · 25% off</p>
               <p className="mt-1 text-xl font-extrabold text-navy">{dollars(plan.founding)}</p>
-              <p className="text-xs text-subtle">Proposed for the first {plan.foundingSeats} qualifying annual enrollments</p>
+              <p className="text-xs text-subtle">Available to the first {plan.foundingSeats} qualifying annual enrollments</p>
             </div>
           </div>
           <p className="mt-3 text-sm leading-relaxed text-ink">
             <Check size={16} className="mr-1 inline text-brand" aria-hidden="true" />
-            Proposed annual full-payment deadline: January 8, 2027, at 11:59 PM ET, subject to a completed written enrollment agreement. No installment plans or stacked discounts.
+            Annual full-payment deadline: January 8, 2027, at 11:59 PM ET, subject to a completed written enrollment agreement. No installment plans or stacked discounts.
             Annual placement, withdrawal, refund, instructor coverage, and exam-date-adjustment terms must be finalized in writing before any payment is requested.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
@@ -50,7 +50,7 @@ export function AnnualShsatPackage({ compact = false }: { compact?: boolean }) {
               Compare individual cohorts
             </Link>
           </div>
-          <p className="mt-2 text-xs text-subtle">Annual pricing is approved for planning; the written contract and enrollment terms are pending. This is an inquiry only. No payment is collected online or requested before the agreement is finalized.</p>
+          <p className="mt-2 text-xs text-subtle">Annual package pricing and discounts are approved. The written contract and enrollment terms are still being finalized. This is an inquiry only. No payment is collected online or requested before the agreement is finalized.</p>
         </div>
       </div>
     </section>
