@@ -189,38 +189,69 @@ export default async function ShsatPrepPage() {
         id="overview"
         eyebrow="SHSAT program overview"
         title="How the SHSAT works"
-        intro="The Specialized High Schools Admissions Test (SHSAT) is taken by NYC 8th graders, and first-time 9th graders, applying to eight of the nine Specialized High Schools. Admission to those schools is based on the SHSAT score and each student's ranked school choices."
+        intro="A quick look at the digital SHSAT for NYC eighth graders and eligible first-time ninth graders applying to eight Specialized High Schools."
       >
-        <div className="grid gap-8 lg:grid-cols-2">
-          <div className="flex flex-col gap-4">
-            <h3 className="text-xl font-extrabold text-navy">The Fall 2026 computer-adaptive format</h3>
-            <ul className="flex list-disc flex-col gap-2 pl-5 leading-relaxed text-ink marker:text-brand">
-              <li>Taken on NYCPS-provided computers, except for limited approved paper accommodations.</li>
-              <li>50 English Language Arts questions and 50 Math questions.</li>
-              <li>180 minutes of standard testing time; students choose which subject to begin with.</li>
-              <li>Multiple-choice, fill-in-the-blank, and technology-enhanced items. No calculators.</li>
-              <li>Every question must be answered before advancing. Math and standalone ELA questions cannot be revisited.</li>
-            </ul>
-            <p className="leading-relaxed text-subtle">
-              Confirm current details on the official{" "}
-              <a href={NYCPS_SHSAT_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-navy underline underline-offset-4">
-                NYC Public Schools SHSAT page
-              </a>
-              , or read{" "}
-              <Link href="/resources/digital-shsat-2026" className="font-bold text-navy underline underline-offset-4">
-                how the Fall 2026 SHSAT works
-              </Link>
-              .
-            </p>
-          </div>
-          <ul className="flex flex-col gap-px border border-line bg-line">
-            {approach.map((item) => (
-              <li key={item.title} className="bg-warm p-6">
-                <h3 className="text-lg font-extrabold text-navy">{item.title}</h3>
-                <p className="mt-2 leading-relaxed text-subtle">{item.body}</p>
-              </li>
+        <div className="flex flex-col gap-5">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              { value: "100", label: "Total questions" },
+              { value: "180", label: "Minutes" },
+              { value: "50 + 50", label: "ELA + Math" },
+              { value: "Digital", label: "Adaptive format" },
+            ].map((fact) => (
+              <div key={fact.label} className="rounded-lg border border-line bg-white px-3 py-4 text-center">
+                <p className="text-xl font-extrabold leading-tight text-navy sm:text-2xl">{fact.value}</p>
+                <p className="mt-1 text-xs font-semibold text-subtle sm:text-sm">{fact.label}</p>
+              </div>
             ))}
-          </ul>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            {approach.map((item) => (
+              <div key={item.title} className="rounded-lg border border-line bg-warm p-4">
+                <h3 className="text-sm font-extrabold leading-snug text-navy">{item.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-subtle">
+                  {item.title === "Begin with a diagnostic"
+                    ? "Start with a timed assessment of Math and ELA."
+                    : item.title.startsWith("Small groups")
+                      ? `Personal attention and direct feedback, maximum ${MAX_CLASS_SIZE} students.`
+                      : "Experienced, founder-led SHSAT instruction."}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <details className="group rounded-lg border border-line bg-white">
+            <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 font-bold text-navy hover:text-brand">
+              <span>View full SHSAT format and program details</span>
+              <span aria-hidden="true" className="text-lg group-open:rotate-180">⌄</span>
+            </summary>
+            <div className="border-t border-line px-4 py-4">
+              <p className="text-sm leading-relaxed text-ink">
+                Admission is based on SHSAT scores and students&apos; ranked school choices. The details below describe
+                the Fall 2026 computer-adaptive format; confirm the Fall 2027 requirements when NYC Public Schools publishes them.
+              </p>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink marker:text-brand">
+                <li>Students test on NYCPS-provided computers, except for limited approved paper accommodations.</li>
+                <li>50 English Language Arts questions and 50 Math questions, with 180 minutes of standard testing time.</li>
+                <li>Students choose which subject to begin with. Questions include multiple-choice, fill-in-the-blank, and technology-enhanced items; no calculators.</li>
+                <li>Every question must be answered before advancing. Math and standalone ELA questions cannot be revisited.</li>
+              </ul>
+              <p className="mt-3 text-sm leading-relaxed text-ink">
+                <a href={NYCPS_SHSAT_URL} target="_blank" rel="noopener noreferrer" className="font-bold text-navy underline underline-offset-4">Official NYC Public Schools SHSAT guidance</a>
+                {" · "}
+                <Link href="/resources/digital-shsat-2026" className="font-bold text-navy underline underline-offset-4">Fall 2026 format explained</Link>
+              </p>
+              <div className="mt-4 grid gap-3 border-t border-line pt-4 sm:grid-cols-3">
+                {approach.map((item) => (
+                  <div key={item.title}>
+                    <h4 className="text-sm font-extrabold text-navy">{item.title}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-subtle">{item.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
         </div>
       </Section>
 
