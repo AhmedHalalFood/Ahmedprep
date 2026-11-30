@@ -4,7 +4,7 @@ import { activeCohorts, activeTermIds } from "@/lib/program-retirement"
 import "./refinement.css"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
 import Link from "next/link"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, Check, ChevronDown } from "lucide-react"
 import { DiagnosticSection } from "@/components/landing/diagnostic-section"
 import { Faq, type FaqItem } from "@/components/landing/faq"
 import { LocationSection } from "@/components/landing/location-section"
@@ -191,40 +191,38 @@ export default async function ShsatPrepPage() {
         title="How the SHSAT works"
         intro="A quick look at the digital SHSAT for NYC eighth graders and eligible first-time ninth graders applying to eight Specialized High Schools."
       >
-        <div className="flex flex-col gap-5">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="overflow-hidden rounded-xl border border-line bg-white shadow-sm">
+          <div className="grid grid-cols-2 divide-x divide-y divide-line sm:grid-cols-4 sm:divide-y-0">
             {[
-              { value: "100", label: "Total questions" },
+              { value: "100", label: "Questions" },
               { value: "180", label: "Minutes" },
               { value: "50 + 50", label: "ELA + Math" },
-              { value: "Digital", label: "Adaptive format" },
+              { value: "Digital", label: "Adaptive test" },
             ].map((fact) => (
-              <div key={fact.label} className="rounded-lg border border-line bg-white px-3 py-4 text-center">
+              <div key={fact.label} className="px-3 py-4 text-center">
                 <p className="text-xl font-extrabold leading-tight text-navy sm:text-2xl">{fact.value}</p>
                 <p className="mt-1 text-xs font-semibold text-subtle sm:text-sm">{fact.label}</p>
               </div>
             ))}
           </div>
-
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-x-5 gap-y-2 border-t border-line bg-warm px-4 py-3 sm:grid-cols-3 sm:px-5">
             {approach.map((item) => (
-              <div key={item.title} className="rounded-lg border border-line bg-warm p-4">
-                <h3 className="text-sm font-extrabold leading-snug text-navy">{item.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-subtle">
-                  {item.title === "Begin with a diagnostic"
-                    ? "Start with a timed assessment of Math and ELA."
-                    : item.title.startsWith("Small groups")
-                      ? `Personal attention and direct feedback, maximum ${MAX_CLASS_SIZE} students.`
-                      : "Experienced, founder-led SHSAT instruction."}
-                </p>
+              <div key={item.title} className="flex items-start gap-2 text-sm leading-snug text-navy">
+                <Check size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
+                <span className="font-semibold">{item.title}</span>
               </div>
             ))}
           </div>
-
-          <details className="group rounded-lg border border-line bg-white">
-            <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 font-bold text-navy hover:text-brand">
-              <span>View full SHSAT format and program details</span>
-              <span aria-hidden="true" className="text-lg group-open:rotate-180">⌄</span>
+          <details className="group border-t border-gold/60">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 bg-[#FFF8E6] px-4 py-3 text-navy transition-colors hover:bg-[#FFF0C8] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-brand sm:px-5 marker:hidden">
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="text-sm font-extrabold sm:text-base">See Full SHSAT Test Details &amp; Rules</span>
+                <span className="text-xs font-medium text-ink sm:text-sm">Official format, navigation rules and program details</span>
+              </span>
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-navy px-3 py-2 text-xs font-bold text-white group-open:bg-brand sm:text-sm">
+                <span>View Details</span>
+                <ChevronDown size={16} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+              </span>
             </summary>
             <div className="border-t border-line px-4 py-4">
               <p className="text-sm leading-relaxed text-ink">
