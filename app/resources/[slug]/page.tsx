@@ -76,6 +76,12 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
                 Updated <time dateTime={updated}>{formatDate(updated)}</time>
               </p>
             )}
+            {resource.slug === "2026-shsat-dates-registration-deadline" && (
+              <aside className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-ink" aria-label="Historical SHSAT dates notice">
+                <strong className="text-navy">Historical 2026 SHSAT calendar.</strong> The registration and test dates below are for 2026 and have passed. For current preparation and upcoming classes, see our{" "}
+                <Link href="/shsat-prep" className="font-bold text-brand underline underline-offset-4 hover:underline">2027 SHSAT preparation</Link>. Confirm official future registration dates with NYC Public Schools.
+              </aside>
+            )}
             {resource.intro ? (
               resource.intro.map((p) => (
                 <p key={p.slice(0, 40)} className="text-pretty text-lg leading-relaxed text-subtle">
@@ -93,7 +99,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
                   Turn SAT practice into a structured study plan
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink">
-                  In-person Digital SAT preparation in Astoria, Queens, led by AhmedPrep&apos;s founder.
+                  Live online weekday and in-person Astoria weekend Digital SAT preparation.
                   Small groups of up to 12 students, with Math and Reading &amp; Writing practice.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
