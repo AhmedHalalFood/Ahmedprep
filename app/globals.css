@@ -221,6 +221,14 @@ h3 {
   background: #f0ca63;
 }
 
+/* Unlayered on purpose: the unlayered `a { color: inherit }` reset outranks layered Tailwind text utilities,
+   which made this link inherit white from its navy header (1.6:1). Dark navy is 8.8:1 on #F3C746 and 10.6:1 on #FFDC73. */
+.resources-cta,
+.resources-cta:hover,
+.resources-cta:focus-visible {
+  color: #082c50;
+}
+
 .button-navy-outline {
   border: 2px solid var(--navy);
   background: #fff;

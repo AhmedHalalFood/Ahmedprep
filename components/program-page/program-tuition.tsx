@@ -86,12 +86,10 @@ export function ProgramTuition({ program, note }: { program: ProgramId; note?: s
                       </div>
                       <dl className="flex flex-col border-t border-line">
                         {options.map((o) => (
-                          <div key={o.id} className="flex flex-col gap-0.5 border-b border-line py-3">
-                            <div className="flex items-baseline justify-between gap-4">
-                              <dt className="text-sm font-bold text-navy">{o.label}</dt>
-                              <dd className="text-lg font-extrabold text-navy">{dollars(o.amount)}</dd>
-                            </div>
-                            <dd className="text-xs leading-relaxed text-subtle">{o.condition}</dd>
+                          <div key={o.id} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 gap-y-0.5 border-b border-line py-3">
+                            <dt className="text-sm font-bold text-navy">{o.label}</dt>
+                            <dd className="text-lg font-extrabold text-navy">{dollars(o.amount)}</dd>
+                            <dd className="col-span-2 text-xs leading-relaxed text-subtle">{o.condition}</dd>
                           </div>
                         ))}
                       </dl>

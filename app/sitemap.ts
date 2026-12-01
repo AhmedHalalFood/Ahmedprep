@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next"
 
-// Recompute sitemap so expired short-term intensive URLs are removed automatically.
-export const dynamic = "force-dynamic"
+// Prerender with hourly ISR so expired short-term intensive URLs still drop out automatically.
+// force-dynamic left /sitemap.xml without a deployable route on Vercel (production 404), unlike the
+// prerendered robots.txt and updates/feed.xml routes.
+export const revalidate = 3600
 import { SITE_URL } from "@/lib/business"
 import { RESOURCES } from "@/lib/resources"
 import { SAT_INTENSIVE_PATH, isSatIntensiveEnrollmentOpen } from "@/lib/sat-final-intensive"
