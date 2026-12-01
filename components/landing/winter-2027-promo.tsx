@@ -65,7 +65,7 @@ export function Winter2027Promo() {
             <h1 id="winter-2027-promo-title" className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-cream sm:text-4xl lg:text-[2.7rem]">
               {shsatOpen && satOpen ? "Winter SHSAT & Digital SAT Prep" : shsatOpen ? "Winter SHSAT Prep" : "Winter Digital SAT Prep"}
             </h1>
-            <BrandMotto tone="dark" size="lg" className="py-2 sm:py-3" />
+            <BrandMotto tone="dark" size="lg" className="py-3 sm:py-5" />
             <p className="text-pretty text-sm leading-relaxed text-cream/85 sm:text-base">
               AhmedPrep founder Tariq Ahmed leads our academic programs and personally teaches the Winter weekend SHSAT and Digital SAT cohorts; qualified AhmedPrep SHSAT and Digital SAT Instructors are planned to teach the Winter weekday classes in February–March 2027. Small groups meet in Astoria, with live online Winter weekday Digital SAT.
             </p>
