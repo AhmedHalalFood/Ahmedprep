@@ -10,6 +10,7 @@ import { ShsatIntensiveBar } from "@/components/shsat-intensive-bar"
 import { TopContactBar } from "@/components/top-contact-bar"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
+import { BRAND_MOTTO } from "@/lib/brand"
 import { ADDRESS_FULL, ADDRESS_LINE_1, MAPS_URL } from "@/lib/business"
 import { intensiveSitewidePromoActive } from "@/lib/intensive-promo"
 
@@ -54,6 +55,7 @@ export async function Header() {
               <span className="header-location-street">{ADDRESS_LINE_1}</span>
             </span>
           </a>
+          <p className="header-motto">{BRAND_MOTTO}</p>
         </div>
         <div className="utility-nav">
           <ReviewLink location="header" className="header-review-link">

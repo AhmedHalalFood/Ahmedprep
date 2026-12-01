@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import { ArrowUpRight, Check } from "lucide-react"
 import { CallTextLinks } from "@/components/call-text-links"
+import { BrandMotto } from "@/components/brand-motto"
 import { TrackedLink } from "@/components/tracked-link"
 import type { EventName } from "@/lib/analytics"
 
@@ -42,6 +43,7 @@ export function ProgramHero({
           >
             {title}
           </h1>
+          <BrandMotto />
           {serviceArea ? (
             <p className="max-w-xl text-pretty text-base font-bold leading-relaxed text-navy">{serviceArea}</p>
           ) : null}

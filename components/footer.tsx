@@ -2,6 +2,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ChevronRight, Mail, MapPin, Phone, Star } from "lucide-react"
 import { ReviewLink } from "@/components/review-link"
+import { BrandMotto } from "@/components/brand-motto"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
 import { ADDRESS_LINE_1, ADDRESS_LINE_2, BUSINESS, MAPS_URL, NOT_AFFILIATED_NOTE } from "@/lib/business"
@@ -66,6 +67,7 @@ export function Footer() {
                 <small>ASTORIA • QUEENS</small>
               </span>
             </Link>
+            <BrandMotto size="sm" />
             <address className="flex flex-col not-italic">
               <span className="font-extrabold text-footer-navy">{BUSINESS.name}</span>
               <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className={`${contactClass} py-1.5`}>

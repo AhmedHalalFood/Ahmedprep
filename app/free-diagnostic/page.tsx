@@ -1,3 +1,4 @@
+import { BrandMotto } from "@/components/brand-motto"
 import type { Metadata } from "next"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
 import { DiagnosticForm } from "@/components/diagnostic-form"
@@ -23,6 +24,7 @@ export default function FreeDiagnosticPage() {
             <h1 id="free-diagnostic-title" className="text-balance text-4xl font-extrabold leading-tight tracking-tight text-navy md:text-5xl">
               Book a free diagnostic
             </h1>
+            <BrandMotto />
             <p className="text-pretty text-lg leading-relaxed text-subtle">
               Your student takes a timed SHSAT or Digital SAT assessment at our Astoria location. We then review the results with you and
               recommend a clear plan. There is no cost or obligation.

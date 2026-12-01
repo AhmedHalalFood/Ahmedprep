@@ -13,6 +13,8 @@
   --sage-soft: #edf7f0;
   --gold: #e8ba3f;
   --gold-deep: #8a6812;
+  /* Deep burgundy red for the brand motto on light backgrounds (9.6:1 on white). */
+  --burgundy: #8f1d2c;
   /* Slightly lifted gold so small text on the blue intensive band clears 4.5:1 contrast. */
   --gold-on-blue: #f0c656;
   --ink: #132d4b;
@@ -260,6 +262,26 @@ h3 {
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* Header motto appears only where the top bar has room beside the logo, location, and actions. */
+.header-motto {
+  display: none;
+}
+
+@media (min-width: 1240px) {
+  .header-motto {
+    display: block;
+    max-width: 12.5rem;
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+    color: var(--burgundy);
+    font-family: var(--font-playfair), Georgia, serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.3;
+  }
 }
 
 .brand-group {
@@ -1913,6 +1935,7 @@ select {
   --color-border: var(--line);
   --color-ring: var(--gold);
   --color-navy: var(--navy);
+  --color-burgundy: var(--burgundy);
   --color-academic: var(--academic);
   --color-slate: var(--slate);
   --color-brand: var(--blue);

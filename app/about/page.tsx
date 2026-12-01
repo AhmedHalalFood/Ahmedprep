@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { BrandMotto } from "@/components/brand-motto"
+import { BRAND_MISSION } from "@/lib/brand"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
 import { DiagnosticSection } from "@/components/landing/diagnostic-section"
 import { GoogleReviews } from "@/components/landing/google-reviews"
@@ -36,6 +38,10 @@ export default function AboutPage() {
               progress. From our classroom in Astoria, Queens, we prepare students for the SHSAT and the Digital SAT with a simple approach:
               diagnose carefully, plan realistically, teach directly, and measure progress.
             </p>
+            <div className="mt-6 flex max-w-xl flex-col gap-2 border-t border-line pt-5">
+              <BrandMotto />
+              <p className="text-pretty text-sm leading-relaxed text-subtle">{BRAND_MISSION}</p>
+            </div>
           </div>
           <dl className="credentials" aria-label="Credentials">
             {credentials.map(([dt, dd]) => (

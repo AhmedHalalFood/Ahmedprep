@@ -1,3 +1,4 @@
+import { BrandMotto } from "@/components/brand-motto"
 import type { Metadata } from "next"
 import { connection } from "next/server"
 import { redirect } from "next/navigation"
@@ -153,6 +154,7 @@ export default async function Enroll2027Page({ searchParams }: Props) {
             <h1 id="enroll-heading" className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-navy sm:text-4xl">
               Enroll in SHSAT or Digital SAT Prep
             </h1>
+            <BrandMotto />
             <p className="text-pretty text-sm leading-relaxed text-subtle sm:text-base">
               Choose a 2027 class. Founder Tariq Ahmed leads AhmedPrep’s academic programs and personally teaches the Winter weekend SHSAT and Digital SAT cohorts; qualified AhmedPrep SHSAT and Digital SAT Instructors are planned to teach the Winter weekday classes in February–March 2027. Small groups in Astoria; Winter and Spring weekday Digital SAT classes meet live on Zoom.
             </p>
