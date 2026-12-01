@@ -1,3 +1,4 @@
+import { BrandMotto } from "@/components/brand-motto"
 import type { Metadata } from "next"
 import { connection } from "next/server"
 import { redirect } from "next/navigation"
@@ -52,6 +53,7 @@ export default async function Programs2027Page({ searchParams }: { searchParams:
           <h1 id="programs-2027-title" className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-navy sm:text-4xl">
             2027 SHSAT and Digital SAT classes
           </h1>
+          <BrandMotto />
           <p className="max-w-3xl text-pretty text-lg leading-relaxed text-subtle">
             Choose when to start, SHSAT or Digital SAT, and a schedule to see one class&apos;s dates and tuition. Small groups in Astoria, maximum {MAX_CLASS_SIZE}{" "}
             students. All SHSAT preparation cohorts are in person at our Astoria classroom. Winter and Spring weekday Digital SAT classes are live online via Zoom; weekend and intensive cohorts meet in person in Astoria. Founder Tariq Ahmed leads AhmedPrep’s academic programs and personally teaches the Winter weekend SHSAT and Digital SAT cohorts; qualified AhmedPrep SHSAT and Digital SAT Instructors are planned to teach the Winter weekday classes in February–March 2027. All times are Eastern Time.

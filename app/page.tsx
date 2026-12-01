@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { connection } from "next/server"
 import { isTermActive } from "@/lib/program-retirement"
 import { ArrowUpRight } from "lucide-react"
+import { BrandValue } from "@/components/landing/brand-value"
 import { ProgramsPreview } from "@/components/landing/programs-preview"
 import { Winter2027Promo } from "@/components/landing/winter-2027-promo"
 import { ToolsResources } from "@/components/landing/tools-resources"
@@ -35,6 +36,8 @@ export default async function Home() {
   return (
     <>
       {isTermActive("winter") && <Winter2027Promo />}
+
+      <BrandValue showMotto={!isTermActive("winter")} />
 
       <ProgramsPreview />
 
