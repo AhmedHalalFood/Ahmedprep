@@ -21,7 +21,7 @@ export function ToolsResources() {
               <h2 id="resources-heading" className="text-lg font-extrabold leading-tight sm:text-xl">Practice and prepare with confidence</h2>
             </div>
             <TrackedLink href="/resources" event={EVENTS.toolOpen} eventProps={{ location: "home_resources_preview", cta: "explore_all" }}
-              className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#F3C746] px-4 py-2 text-sm font-bold text-[#082C50] transition-colors hover:bg-[#FFDC73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              className="resources-cta inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#F3C746] px-4 py-2 text-sm font-bold text-[#082C50] transition-colors hover:bg-[#FFDC73] focus-visible:bg-[#FFDC73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               Explore all free resources <ArrowRight size={17} aria-hidden="true" />
             </TrackedLink>
           </div>
