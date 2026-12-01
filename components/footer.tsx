@@ -67,7 +67,7 @@ export function Footer() {
                 <small>ASTORIA • QUEENS</small>
               </span>
             </Link>
-            <BrandMotto size="sm" />
+            <BrandMotto size="sm" stacked />
             <address className="flex flex-col not-italic">
               <span className="font-extrabold text-footer-navy">{BUSINESS.name}</span>
               <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className={`${contactClass} py-1.5`}>

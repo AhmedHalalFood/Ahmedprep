@@ -1,6 +1,8 @@
 import { HOURLY_RATE, MAX_CLASS_SIZE } from "@/lib/cohorts-2027"
 
-export const BRAND_MOTTO = "World-Class Prep at an Affordable Price."
+export const BRAND_MOTTO_LINES = ["World-Class Prep", "at an Affordable Price."] as const
+
+export const BRAND_MOTTO = BRAND_MOTTO_LINES.join(" ")
 
 export const BRAND_MISSION = `Affordability is part of our educational mission. Regular tuition is $${HOURLY_RATE} per instructional hour, in small cohorts of no more than ${MAX_CLASS_SIZE} students, so more New York families can access rigorous, diagnostic-based SHSAT and Digital SAT preparation.`
 

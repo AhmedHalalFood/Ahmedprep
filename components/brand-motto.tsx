@@ -1,25 +1,28 @@
-import { BRAND_MOTTO } from "@/lib/brand"
+import { BRAND_MOTTO_LINES } from "@/lib/brand"
 
 const SIZES = {
   sm: "text-base",
   md: "text-lg md:text-xl",
-  lg: "text-xl sm:text-2xl lg:text-[1.7rem]",
+  lg: "text-xl sm:text-2xl",
 } as const
 
 export function BrandMotto({
   tone = "light",
   size = "md",
+  stacked = false,
   className = "",
 }: {
   tone?: "light" | "dark"
   size?: keyof typeof SIZES
+  stacked?: boolean
   className?: string
 }) {
   const color = tone === "dark" ? "text-gold" : "text-burgundy"
+  const [lead, rest] = BRAND_MOTTO_LINES
+  const line = stacked ? "block whitespace-nowrap" : "whitespace-nowrap"
   return (
-    <p className={`flex items-center gap-3 font-serif font-semibold italic leading-snug tracking-tight ${color} ${SIZES[size]} ${className}`}>
-      <span aria-hidden="true" className="h-0.5 w-8 shrink-0 bg-gold" />
-      <span className="text-balance">{BRAND_MOTTO}</span>
+    <p className={`font-serif font-semibold leading-snug tracking-tight ${color} ${SIZES[size]} ${className}`}>
+      <span className={line}>{lead}</span> <span className={line}>{rest}</span>
     </p>
   )
 }

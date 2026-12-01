@@ -38,7 +38,7 @@ export default function AboutPage() {
               progress. From our classroom in Astoria, Queens, we prepare students for the SHSAT and the Digital SAT with a simple approach:
               diagnose carefully, plan realistically, teach directly, and measure progress.
             </p>
-            <div className="mt-6 flex max-w-xl flex-col gap-2 border-t border-line pt-5">
+            <div className="mt-6 flex max-w-xl flex-col gap-2">
               <BrandMotto />
               <p className="text-pretty text-sm leading-relaxed text-subtle">{BRAND_MISSION}</p>
             </div>
