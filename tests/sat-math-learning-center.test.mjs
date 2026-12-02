@@ -71,3 +71,14 @@ test("the nine Desmos lessons include the supported testing calculator and compl
   assert.ok(desmosLessons.every(({ example, input, output, mistake, shortcut }) =>
     example && input.length && input.every(Boolean) && output && mistake && shortcut))
 })
+
+test("the approved December 7 edition opens at midnight Eastern and grades the reviewed answer key", () => {
+  const edition = satMathEditions.find(({ date }) => date === "2026-12-07")
+  assert.ok(edition)
+  assert.equal(isReadyEdition(edition), true)
+  assert.equal(getPublishedDigitalSATEditionList([edition], new Date("2026-12-07T04:59:59.999Z")).length, 0)
+  assert.deepEqual(getPublishedDigitalSATEditionList([edition], new Date("2026-12-07T05:00:00.000Z")), [edition])
+  const key = ["12", 2, 2, 2, "480", "-3", 1, "1596/5015", 1, 2]
+  const answers = Object.fromEntries(edition.questions.map((question, index) => [question.id, key[index]]))
+  assert.equal(scoreDigitalSATAttempt(edition, answers).score.correct, 10)
+})

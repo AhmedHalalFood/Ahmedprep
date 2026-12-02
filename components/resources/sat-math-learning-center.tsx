@@ -3,7 +3,7 @@ import Link from "next/link"
 import { connection } from "next/server"
 import { ArrowUpRight } from "lucide-react"
 import { DigitalSATWeeklyQuiz } from "@/components/weekly-practice/digital-sat-weekly-quiz"
-import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, SAT_MATH_DOMAINS, SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
+import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, isReadyEdition, SAT_MATH_DOMAINS, SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
 import { desmosLessons, SAT_DESMOS_URL } from "@/lib/sat-math-desmos-lessons"
 import { satMathEditions } from "@/lib/sat-math-editions"
 
@@ -18,6 +18,10 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
   const { edition } = await searchParams
   const editions = getPublishedDigitalSATEditionList(satMathEditions)
   const selected = edition === undefined ? editions[0] : editions.find(({ date }) => date === edition)
+
+  const firstRelease = edition === undefined && !selected
+    ? satMathEditions.filter(isReadyEdition).sort((a, b) => a.date.localeCompare(b.date))[0]
+    : undefined
 
   return (
     <article className="bg-site-canvas pb-10">
@@ -50,7 +54,9 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
             </div>
           ) : (
             <p className="mt-4 rounded-lg border-l-4 border-gold bg-warm p-3 text-sm font-semibold text-navy">
-              {edition === undefined ? "The first edition is awaiting academic approval." : "This edition is unavailable."}
+              {firstRelease ? (
+                <>The first edition opens <time dateTime={firstRelease.date}>{formatDigitalSATEditionDate(firstRelease.date)}</time> at midnight Eastern Time.</>
+              ) : edition === undefined ? "The first edition is awaiting academic approval." : "This edition is unavailable."}
             </p>
           )}
           <details className="mt-4 rounded-lg border border-line px-3 open:pb-3">
