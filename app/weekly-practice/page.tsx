@@ -3,6 +3,8 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { Breadcrumbs, JsonLd } from "@/components/landing/primitives"
 import { FeaturedPractice, PracticeHero, PracticeNav, ShsatQuizCard } from "@/components/weekly-practice/practice-blocks"
+import { DIGITAL_SAT_QUIZ_PATH } from "@/lib/digital-sat-weekly-quiz"
+import { getPublishedDigitalSATEditions } from "@/lib/digital-sat-weekly-quiz-editions"
 import { absoluteUrl, baseOpenGraph, webPageSchema } from "@/lib/seo"
 import {
   WEEKLY_PRACTICE_DIGITAL_SAT_PATH,
@@ -37,6 +39,7 @@ function ArchiveLink({ href, label, count }: { href: string; label: string; coun
 export default function WeeklyPracticePage() {
   const digitalSat = getPracticeSplit("Digital SAT")
   const shsat = getPracticeSplit("SHSAT")
+  const hasDigitalSATQuiz = getPublishedDigitalSATEditions().length > 0
 
   return (
     <>
@@ -59,6 +62,11 @@ export default function WeeklyPracticePage() {
               This Week&apos;s Digital SAT Question
             </h2>
           </header>
+          {hasDigitalSATQuiz && (
+            <Link href={DIGITAL_SAT_QUIZ_PATH} className="text-link self-start">
+              Take the full weekly Digital SAT quiz <ArrowUpRight size={15} aria-hidden="true" />
+            </Link>
+          )}
           {digitalSat.featured ? (
             <FeaturedPractice q={digitalSat.featured} location="weekly_practice" />
           ) : (
