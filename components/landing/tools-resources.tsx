@@ -20,15 +20,15 @@ export function ToolsResources() {
               <h2 id="resources-heading" className="text-lg font-extrabold leading-tight sm:text-xl">Free Student Resources</h2>
             </div>
             <TrackedLink href="/resources" event={EVENTS.toolOpen} eventProps={{ location: "home_resources_preview", cta: "explore_all" }}
-              className="resources-cta inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#F3C746] px-4 py-2 text-sm font-bold text-[#082C50] transition-colors hover:bg-[#FFDC73] focus-visible:bg-[#FFDC73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+              className="resources-cta inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#F3C746] px-4 py-2 text-sm font-bold text-[#082C50] transition-colors hover:bg-[#FFDC73] focus-visible:bg-[#FFDC73] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               View all resources <ArrowRight size={17} aria-hidden="true" />
             </TrackedLink>
           </div>
           <ul className="grid grid-cols-1 divide-y divide-[#DCE5ED] px-2 py-1 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
             {ITEMS.map(({ title, href, event, Icon }) => (
-              <li key={href} className="min-w-0">
+              <li key={href} className="min-w-0 lg:border-r lg:border-[#DCE5ED] lg:last:border-r-0">
                 <TrackedLink href={href} event={event} eventProps={{ location: "home_resources_preview" }}
-                  className="group flex min-h-11 items-center gap-2 rounded-md px-2 py-2 transition-colors hover:bg-[#EDF5FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy lg:border-r lg:border-[#DCE5ED] lg:last:border-r-0">
+                  className="group flex min-h-11 items-center gap-2 rounded-md px-2 py-2 transition-colors hover:bg-[#EDF5FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E6F1FC] text-[#126AA4]"><Icon size={18} aria-hidden="true" /></span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-extrabold leading-snug text-navy">{title}</span>
