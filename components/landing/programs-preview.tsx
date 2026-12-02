@@ -12,8 +12,8 @@ const SEASONS = [
     id: "winter" as const,
     title: "Winter 2027",
     detail: "12 weeks · 72 hours",
-    shsat: "Weekday & weekend · In person",
-    sat: "Weekday Zoom · Weekend in person",
+    shsat: "Weekdays & weekends",
+    sat: "Weekdays & weekends",
     icon: Snowflake,
     tone: "border-[#B7D5E7] bg-[#E8F2FA] text-[#174D7C]",
   },
@@ -21,8 +21,8 @@ const SEASONS = [
     id: "spring" as const,
     title: "Spring 2027",
     detail: "12 weeks · 72 hours",
-    shsat: "Weekday & weekend · In person",
-    sat: "Weekday Zoom · Weekend in person",
+    shsat: "Weekdays & weekends",
+    sat: "Weekdays & weekends",
     icon: Leaf,
     tone: "border-[#A9D5C5] bg-[#E6F4ED] text-[#086347]",
   },
@@ -30,8 +30,8 @@ const SEASONS = [
     id: "summer" as const,
     title: "Summer 2027",
     detail: "8 weeks",
-    shsat: "Weekday intensive · In person",
-    sat: "Weekend intensive · In person",
+    shsat: "Weekdays",
+    sat: "Weekends",
     icon: Sun,
     tone: "border-[#F0D991] bg-[#FFF4D6] text-[#865500]",
   },
@@ -39,8 +39,8 @@ const SEASONS = [
     id: "fall" as const,
     title: "Fall 2027",
     detail: "8 weeks",
-    shsat: "Final intensive · In person",
-    sat: "Weekend intensive · In person",
+    shsat: "Final intensive",
+    sat: "Weekends",
     icon: Sunset,
     tone: "border-[#D3C6E6] bg-[#F4F0FA] text-[#593E83]",
   },
@@ -105,7 +105,8 @@ export function ProgramsPreview() {
         {isTermActive("winter") && <WinterCurriculumCards />}
 
         <div className="mt-5 border-t border-line pt-5">
-          <h3 className="mb-3 text-xl font-extrabold text-navy md:text-2xl">2027 Academic Calendar</h3>
+          <h3 className="mb-1 text-xl font-extrabold text-navy md:text-2xl">2027 Academic Calendar</h3>
+          <p className="mb-3 text-xs leading-relaxed text-subtle">All classes in Astoria, except Winter and Spring weekday Digital SAT (live on Zoom).</p>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {SEASONS.filter((season) => active.includes(season.id)).map(({ id, title, detail, shsat, sat, icon: Icon, tone }) => (
             <TrackedLink
@@ -113,33 +114,26 @@ export function ProgramsPreview() {
               href={programsHref({ season: id })}
               event={EVENTS.programCtaClick}
               eventProps={{ location: "home_programs_preview", cta: `season_${id}` }}
-              className={`group flex h-full min-w-0 flex-col gap-2 rounded-xl border p-3 transition-colors hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${tone}`}
+              className={`group flex h-full min-w-0 flex-col gap-1.5 rounded-lg border p-3 transition-colors hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${tone}`}
             >
-              <div className="flex min-h-7 items-center gap-2">
+              <div className="flex items-center gap-2">
                 <Icon size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
-                <h3 className="text-base font-extrabold">{title}</h3>
+                <h4 className="text-base font-extrabold">{title}</h4>
               </div>
-              <p className="text-xs font-semibold">{currentTerms.find((term) => term.id === id)?.cohorts.length ?? 0} class options{id === "winter" && " · Enrollment open"}</p>
-              <p className="text-sm font-extrabold text-navy">{detail}</p>
-              <div className="grid gap-2 border-t border-current/15 pt-2 text-xs leading-relaxed">
-                <div>
-                  <p className="font-extrabold text-navy">SHSAT{(id === "summer" || id === "fall") && " · 96 hours"}</p>
-                  <p>{shsat}</p>
-                </div>
-                <div>
-                  <p className="font-extrabold text-navy">Digital SAT{(id === "summer" || id === "fall") && " · 72 hours"}</p>
-                  <p>{sat}</p>
-                </div>
+              <p className="text-xs font-semibold text-navy">{detail} · {currentTerms.find((term) => term.id === id)?.cohorts.length ?? 0} options</p>
+              <div className="grid gap-1 border-t border-current/15 pt-2 text-xs leading-relaxed text-navy">
+                <p><strong>SHSAT:</strong> {shsat}{(id === "summer" || id === "fall") && " · 96 hrs"}</p>
+                <p><strong>Digital SAT:</strong> {sat}{(id === "summer" || id === "fall") && " · 72 hrs"}</p>
               </div>
-              <span className="inline-flex items-center gap-1 mt-auto pt-2 text-xs font-extrabold underline underline-offset-4">
-                View class options <ArrowRight size={14} aria-hidden="true" />
+              <span className="inline-flex items-center gap-1 mt-auto pt-1 text-xs font-extrabold underline underline-offset-4">
+                View schedules <ArrowRight size={14} aria-hidden="true" />
               </span>
             </TrackedLink>
           ))}
           </div>
         </div>
 
-        {isAnnualShsatOfferActive() && <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gold/50 bg-cream px-4 py-3 text-sm text-navy">
+        {isAnnualShsatOfferActive() && <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-gold/50 bg-cream px-3 py-2 text-sm text-navy">
           <div className="space-y-1"><p className="font-extrabold">Complete SHSAT 2027</p><p>4 stages · 336 hours · In person in Astoria</p><p className="text-xs">Regular $6,720 · Planned packages from $5,040, subject to signed agreement.</p></div>
           <a href="/shsat-prep#annual-shsat-package" className="font-bold underline underline-offset-4 hover:text-brand">View annual SHSAT package</a>
         </div>}
