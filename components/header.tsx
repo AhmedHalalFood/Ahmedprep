@@ -75,14 +75,14 @@ export async function Header() {
         </div>
         <MobileNav showIntensive={showIntensive} />
       </div>
-      <ShowOnHome>
-        <SatIntensiveAnnouncementBar />
-      </ShowOnHome>
       <div className="site-nav-bar">
         <div className="container nav-inner">
           <MainNav showIntensive={showIntensive} />
         </div>
       </div>
+      <ShowOnHome>
+        <SatIntensiveAnnouncementBar />
+      </ShowOnHome>
     </header>
   )
 }
