@@ -40,7 +40,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-4">
           <section id="quiz" className="scroll-mt-6 space-y-3">
-            {showDemo ? <><h2 className="text-xl font-extrabold text-navy">Preview demonstration</h2><p className="text-sm">Owner testing only. Uses the first draft set; the release calendar is unchanged.</p><WeeklySatQuiz key="demo" questions={pilotQuestions}/></> : selected ? <><h2 className="text-xl font-extrabold text-navy">Week {selected.week} · {selected.releaseDate}</h2><WeeklySatQuiz key={selected.week} questions={selected.questions}/></> : <p role="status" className="rounded-lg border border-line bg-white p-4">{week ? "This set is not available." : "The first scheduled challenge is not yet released."}</p>}
+            {showDemo ? <><h2 className="text-xl font-extrabold text-navy">Preview demonstration</h2><p className="text-sm">Owner testing only. Uses the first draft set; the release calendar is unchanged.</p><WeeklySatQuiz key="demo" questions={pilotQuestions}/></> : selected ? <><h2 className="text-xl font-extrabold text-navy">Week {selected.week} · {selected.releaseDate}</h2><WeeklySatQuiz key={selected.week} questions={selected.questions}/></> : <p role="status" className="rounded-lg border border-line bg-white p-4">{week ? "This set is not available." : "The first challenge is undergoing academic review."}</p>}
           </section>
           <section className="space-y-3" aria-labelledby="desmos-title">
             <h2 id="desmos-title" className="text-xl font-extrabold text-navy">Desmos Strategy Academy</h2>
@@ -53,7 +53,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ w
         <aside className="space-y-3">
           <div className="rounded-lg border border-line bg-white p-4">
             <h2 className="font-extrabold text-navy">Weekly releases</h2>
-            {next ? <p className="mt-2 text-sm">Next: <time dateTime={next.releaseDate}>{next.releaseDate}</time><br/>Monday, midnight ET</p> : <p className="mt-2 text-sm">All prepared sets are available.</p>}
+            {next ? <p className="mt-2 text-sm">Next: <time dateTime={next.releaseDate}>{next.releaseDate}</time><br/>Monday, midnight ET</p> : <p className="mt-2 text-sm">No additional approved releases are scheduled.</p>}
           </div>
           <nav aria-label="Weekly challenge archive" className="rounded-lg border border-line bg-white p-4">
             <h2 className="font-extrabold text-navy">Challenge archive</h2>
