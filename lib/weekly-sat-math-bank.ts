@@ -219,15 +219,15 @@ export const additionalWeeks: { week: number; questions: SatQuestion[] }[] = [
       },
       {
         "domain": "Problem-Solving and Data Analysis",
-        "prompt": "A survey estimates 48% support with margin of error 4 percentage points. Which conclusion is supported by that interval?",
-        "answer": "Support could be 51%.",
+        "prompt": "A survey estimates that 48% of students prefer morning classes, with a margin of error of 4 percentage points. Which value lies within the resulting interval?",
+        "answer": "51%",
         "solution": "The interval is 44% to 52%; 51% lies inside.",
         "tip": "Margin of error is in percentage points.",
         "options": [
-          "Support must exceed 50%.",
-          "Support could be 51%.",
-          "Support cannot be 45%.",
-          "Support is exactly 48%."
+          "43%",
+          "51%",
+          "53%",
+          "56%"
         ]
       },
       {
