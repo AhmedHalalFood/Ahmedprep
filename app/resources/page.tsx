@@ -28,7 +28,7 @@ type CategoryLink = { label: string; href: string; note?: string }
 const CATEGORIES: { id: string; title: string; links: CategoryLink[] }[] = [
   { id: "practice-tests", title: "SHSAT Resources", links: [
     { label: "SHSAT practice tests", href: "/shsat-practice-tests" },
-    { label: "Weekly SHSAT practice", href: "/weekly-practice" },
+    { label: "Weekly SHSAT challenge", href: "/weekly-shsat-challenge" },
     { label: "SHSAT Math practice", href: "/resources/shsat-math-practice" },
     { label: "SHSAT ELA practice", href: "/resources/shsat-ela-practice" },
     { label: "SHSAT readiness quiz", href: toolPath("shsat-readiness-quiz") },
@@ -149,7 +149,7 @@ export default function ResourcesPage() {
           ))}
         </ul>
         <Link href="/weekly-practice" className="text-link mt-8">
-          AhmedPrep Weekly Practice <ArrowUpRight size={15} aria-hidden="true" />
+          SHSAT &amp; Digital SAT shared practice <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
         <Link href="/shsat-practice-tests" className="text-link mt-3">
           Free SHSAT practice tests: official NYCPS digital tests and AhmedPrep practice <ArrowUpRight size={15} aria-hidden="true" />
