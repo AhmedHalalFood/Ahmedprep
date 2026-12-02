@@ -1,6 +1,24 @@
 export const WEEKLY_PRACTICE_PATH = "/weekly-practice"
+export const SHSAT_QUIZ_PATH = "/weekly-shsat-challenge"
 
 export type WeeklyPracticeTest = "SHSAT" | "Digital SAT"
+
+export const PRACTICE_SECTIONS = {
+  SHSAT: {
+    path: `${WEEKLY_PRACTICE_PATH}/shsat`,
+    title: "SHSAT Weekly Practice",
+    navLabel: "SHSAT",
+    programHref: "/shsat-prep",
+    programLabel: "Explore the AhmedPrep SHSAT program",
+  },
+  "Digital SAT": {
+    path: `${WEEKLY_PRACTICE_PATH}/digital-sat`,
+    title: "Digital SAT Weekly Practice",
+    navLabel: "Digital SAT",
+    programHref: "/digital-sat-prep",
+    programLabel: "Explore the AhmedPrep Digital SAT program",
+  },
+} as const satisfies Record<WeeklyPracticeTest, unknown>
 
 export type PracticeChallenge = {
   question: string
@@ -32,6 +50,8 @@ export type WeeklyPracticeQuestion = {
   image?: { src: string; alt: string; width: number; height: number }
   /** YYYY-MM-DD. A question goes live on this date (New York time) and stays current until a newer one publishes. */
   publishedDate: string
+  /** Archived questions stay in the archive list but are never featured as the current question. */
+  archived?: boolean
   relatedSundayClass: string
   ctaUrl: string
 }
@@ -41,6 +61,41 @@ export type WeeklyPracticeQuestion = {
  * Entries with a future date are hidden until that date, so questions can be scheduled ahead.
  */
 export const WEEKLY_PRACTICE: WeeklyPracticeQuestion[] = [
+  {
+    testType: "Digital SAT",
+    topic: "Reading and Writing: transitions",
+    label: "Digital SAT • Reading & Writing: Transitions",
+    heading: "Digital SAT Reading & Writing Challenge",
+    stem: "For decades, many astronomers assumed that Pluto, small and far from the Sun, was a geologically dead world whose icy surface had not changed in billions of years. ______ images from NASA’s New Horizons spacecraft revealed a vast plain of nitrogen ice with no visible impact craters, evidence that the surface is still being renewed.",
+    question: "Which choice completes the text with the most logical transition?",
+    choices: ["For example,", "Therefore,", "However,", "Similarly,"],
+    correctAnswer: "However,",
+    explanation: [
+      "The first sentence describes what astronomers expected: an old, unchanging, “dead” surface. The second sentence describes what New Horizons actually found: a crater-free plain that is still being renewed. The new evidence pushes back against the old assumption, so the relationship between the sentences is contrast.",
+      "Choice C, “However,” signals contrast, so it correctly connects the expectation to the surprising discovery.",
+      "Choice A, “For example,” would introduce evidence that supports the first sentence, but the images do not show a dead world. Choice B, “Therefore,” would mean the discovery was a result of the assumption. Choice D, “Similarly,” would mean the second sentence agrees with the first. None of these match the relationship in the text.",
+    ],
+    strategy:
+      "Before reading the answer choices, label the relationship between the two sentences in one word: contrast, cause and effect, example or addition. Phrases such as “assumed,” “expected,” “once believed” or “for decades” often set up a claim that the next sentence will overturn. On test day, transition questions are some of the fastest points in the Reading and Writing module, so use this labeling step to answer them quickly and bank time for longer passages.",
+    strategyPrompt: "Ask yourself: “Does the second sentence agree with, result from, illustrate or push back against the first?”",
+    strategyExample: {
+      expected: "Pluto’s surface should be old and unchanged.",
+      instead: "New Horizons found a young, crater-free plain.",
+      conclusion: "Expectation versus reality is contrast, which leads directly to Choice C.",
+    },
+    challenge: {
+      question: "Which transition signals a result rather than a contrast?",
+      choices: ["Nevertheless", "Thus", "On the other hand", "Even so"],
+      correctAnswer: "Thus",
+    },
+    teaser: {
+      heading: "Digital SAT Reading & Writing Challenge",
+      text: "Which transition correctly links an old assumption about Pluto to a surprising new discovery?",
+    },
+    publishedDate: "2026-12-02",
+    relatedSundayClass: "Free Digital SAT Reading & Writing class: transitions and logic",
+    ctaUrl: "/free-sunday-classes?class=digital_sat#rsvp",
+  },
   {
     testType: "SHSAT",
     topic: "Reading Comprehension",
@@ -76,6 +131,7 @@ export const WEEKLY_PRACTICE: WeeklyPracticeQuestion[] = [
       text: "Can you identify what “although” is doing in this sentence?",
     },
     publishedDate: "2026-10-13",
+    archived: true,
     relatedSundayClass: "Free SHSAT class: reading strategies and common reading traps",
     ctaUrl: "/free-sunday-classes?class=shsat#rsvp",
   },
@@ -168,8 +224,15 @@ export function getPublishedPractice(now = new Date()) {
   return WEEKLY_PRACTICE.filter((q) => q.publishedDate <= today).sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))
 }
 
-export function getCurrentPractice(now = new Date()) {
-  return getPublishedPractice(now)[0]
+/** Newest published question that has not been archived, optionally limited to one test. */
+export function getCurrentPractice(now = new Date(), testType?: WeeklyPracticeTest) {
+  return getPublishedPractice(now).find((q) => !q.archived && (!testType || q.testType === testType))
+}
+
+/** Every published question for a test except the featured one, newest first. */
+export function getPracticeArchive(testType: WeeklyPracticeTest, now = new Date()) {
+  const featured = getCurrentPractice(now, testType)
+  return getPublishedPractice(now).filter((q) => q.testType === testType && q !== featured)
 }
 
 export function formatPracticeDate(isoDate: string) {

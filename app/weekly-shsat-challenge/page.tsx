@@ -25,7 +25,7 @@ export default function WeeklySHSATChallengePage() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Weekly Practice", href: "/weekly-practice" }, { label: "Weekly SHSAT Challenge", href: "/weekly-shsat-challenge" }]} />
+      <Breadcrumbs items={[{ label: "Weekly Practice", href: "/weekly-practice" }, { label: "SHSAT", href: "/weekly-practice/shsat" }, { label: "Weekly SHSAT Challenge", href: "/weekly-shsat-challenge" }]} />
       <section className="bg-site-canvas py-8 md:py-12">
         <div className="container max-w-3xl space-y-6">
           <header className="space-y-3">

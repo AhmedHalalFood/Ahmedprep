@@ -10,7 +10,7 @@ import { SAT_INTENSIVE_PATH, isSatIntensiveEnrollmentOpen } from "@/lib/sat-fina
 import { INTENSIVE_PATH, isIntensivePromoActive } from "@/lib/shsat-intensive"
 import { FREE_TOOLS, toolPath } from "@/lib/tools"
 import { UPDATES, latestUpdateModified } from "@/lib/updates"
-import { WEEKLY_PRACTICE_PATH, getCurrentPractice } from "@/lib/weekly-practice"
+import { PRACTICE_SECTIONS, WEEKLY_PRACTICE_PATH, getCurrentPractice, getPublishedPractice } from "@/lib/weekly-practice"
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { path: string; priority: number }[] = [
@@ -42,6 +42,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.7,
     },
+    ...(["SHSAT", "Digital SAT"] as const).map((test) => {
+      const latest = getPublishedPractice().find((q) => q.testType === test)
+      return {
+        url: `${SITE_URL}${PRACTICE_SECTIONS[test].path}`,
+        ...(latest && { lastModified: latest.publishedDate }),
+        changeFrequency: "weekly" as const,
+        priority: 0.7,
+      }
+    }),
     { url: `${SITE_URL}/updates`, lastModified: latestUpdateModified(), changeFrequency: "weekly" as const, priority: 0.8 },
     ...UPDATES.map((u) => ({
       url: `${SITE_URL}/updates/${u.slug}`,
