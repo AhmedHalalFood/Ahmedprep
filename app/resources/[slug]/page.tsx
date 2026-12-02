@@ -96,11 +96,10 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
               <section aria-labelledby="sat-winter-enrollment-title" className="mt-8 rounded-xl border border-gold/50 bg-warm p-5 sm:p-6">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-brand">Winter 2027 · Digital SAT classes</p>
                 <h2 id="sat-winter-enrollment-title" className="mt-1 text-xl font-extrabold text-navy">
-                  Turn SAT practice into a structured study plan
+                  Digital SAT Mastery · Aim for 1600
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-ink">
-                  Live online weekday and in-person Astoria weekend Digital SAT preparation.
-                  Small groups of up to 12 students, with Math and Reading &amp; Writing practice.
+                  All eight SAT domains, Bluebook practice, Desmos strategies and targeted error review. Weekday Zoom or Astoria weekends · Max 12 students.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <TrackedLink
@@ -121,6 +120,13 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
                   </TrackedLink>
                 </div>
               </section>
+            )}
+            {resource.category === "Digital SAT" && (
+              <nav aria-label="Digital SAT practice tools" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 rounded-lg border border-line p-3 text-sm font-bold text-brand">
+                <Link href="https://satsuite.collegeboard.org/practice/practice-tests/bluebook" className="underline">Official Bluebook practice</Link>
+                <Link href="https://www.desmos.com/testing/collegeboard/graphing" className="underline">SAT Desmos calculator</Link>
+                <Link href="/resources#digital-sat" className="underline">All Digital SAT guides</Link>
+              </nav>
             )}
             {resource.slug === "shsat-math-practice" && (
               <section aria-labelledby="weekly-shsat-challenge-promo" className="mt-6 rounded-xl border-2 border-gold bg-[#FFF9E9] p-5 sm:p-6">
