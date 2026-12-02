@@ -49,8 +49,8 @@ export function Footer() {
   return (
     <>
       <footer className="site-footer bg-footer text-sm">
-        <div className="container grid gap-8 py-10 md:grid-cols-2 lg:grid-cols-[1.1fr_1.5fr_1fr] lg:gap-0 lg:py-12">
-          <div className="flex flex-col gap-4 lg:pr-10">
+        <div className="container grid gap-5 py-6 md:grid-cols-2 lg:grid-cols-[1.1fr_1.5fr_1fr] lg:gap-0 lg:py-7">
+          <div className="flex flex-col gap-2 lg:pr-6">
             <Link href="/" className="brand self-start" aria-label="AhmedPrep home">
               <Image
                 src="/ahmedprep-logo-256.png"
@@ -69,7 +69,6 @@ export function Footer() {
             </Link>
             <BrandMotto size="sm" stacked />
             <address className="flex flex-col not-italic">
-              <span className="font-extrabold text-footer-navy">{BUSINESS.name}</span>
               <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className={`${contactClass} py-1.5`}>
                 <MapPin size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
                 <span className="leading-relaxed">
@@ -95,7 +94,7 @@ export function Footer() {
             </address>
           </div>
 
-          <nav aria-labelledby="footer-programs" className="flex flex-col gap-3 lg:border-l lg:border-footer-divider lg:px-10">
+          <nav aria-labelledby="footer-programs" className="flex flex-col gap-3 lg:border-l lg:border-footer-divider lg:px-6">
             <ColumnHeading id="footer-programs">Programs</ColumnHeading>
             <ul className="grid gap-x-8 sm:grid-cols-2">
               {visibleLinks.map((link) => (
@@ -109,7 +108,7 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-labelledby="footer-explore" className="flex flex-col gap-3 lg:border-l lg:border-footer-divider lg:pl-10">
+          <nav aria-labelledby="footer-explore" className="flex flex-col gap-3 lg:border-l lg:border-footer-divider lg:pl-6">
             <ColumnHeading id="footer-explore">Explore</ColumnHeading>
             <ul className="flex flex-col">
               {EXPLORE_LINKS.map((link) => (
@@ -130,7 +129,7 @@ export function Footer() {
           </nav>
         </div>
         <div className="border-t border-footer-divider">
-          <div className="container flex flex-col gap-1 py-4 text-xs text-subtle md:flex-row md:justify-between md:gap-6">
+          <div className="container flex flex-col gap-1 py-3 text-xs text-subtle md:flex-row md:justify-between md:gap-6">
             <span className="shrink-0">© {new Date().getFullYear()} AhmedPrep. All rights reserved.</span>
             <span className="text-pretty md:text-right">{NOT_AFFILIATED_NOTE}</span>
           </div>
