@@ -1,7 +1,7 @@
 import { ArrowRight, Leaf, Snowflake, Sun, Sunset } from "lucide-react"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
-import { MAX_CLASS_SIZE, TERMS_2027, cohortInquiryHref, cohortSchedule, priceFor, dollars, winterFoundingOfferActive } from "@/lib/cohorts-2027"
+import { TERMS_2027, cohortInquiryHref, cohortSchedule, priceFor, dollars, winterFoundingOfferActive } from "@/lib/cohorts-2027"
 import { activeTerms } from "@/lib/program-retirement"
 import { activeTermIds, isAnnualShsatOfferActive, isTermActive } from "@/lib/program-retirement"
 import { programsHref } from "@/lib/program-finder"
@@ -54,15 +54,15 @@ export function ProgramsPreview() {
   if (!active.length) return null
   return (
     <section id="programs-pricing" aria-labelledby="programs-pricing-title" className="scroll-mt-4 border-b border-line bg-site-canvas py-5 md:py-6">
-      <div className="container rounded-2xl border border-line border-t-4 border-t-gold bg-white p-5 shadow-sm sm:p-6 md:p-7">
-        <div className="mb-5 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+      <div className="container rounded-xl border border-line bg-white p-4 sm:p-5 md:p-6">
+        <div className="mb-3 flex flex-col justify-between gap-3 md:flex-row md:items-center">
           <div className="space-y-2">
-            <p className="eyebrow blue">{winterClasses.length ? "Winter enrollment first · 2027 calendar below" : "Explore available 2027 classes"}</p>
+            <p className="eyebrow blue">{winterClasses.length ? "Winter 2027 enrollment" : "Explore available 2027 classes"}</p>
             <h2 id="programs-pricing-title" className="text-balance text-2xl font-extrabold leading-tight text-navy md:text-3xl">
-              {winterClasses.length ? "Choose your Winter class, then explore the year" : "Find a current SHSAT or Digital SAT class"}
+              {winterClasses.length ? "Choose your Winter class" : "Find a current SHSAT or Digital SAT class"}
             </h2>
             <p className="max-w-2xl text-sm leading-relaxed text-subtle">
-              All SHSAT preparation cohorts meet in person at our Astoria, Queens classroom. Winter and Spring weekday Digital SAT classes are live online via Zoom; all other Digital SAT classes meet in person in Astoria. Maximum {MAX_CLASS_SIZE} students per class. Founder Tariq Ahmed leads AhmedPrep’s academic programs and personally teaches the Winter weekend cohorts; qualified AhmedPrep SHSAT and Digital SAT Instructors are planned to teach the Winter weekday classes in February–March 2027.
+              All SHSAT classes meet in person in Astoria. Winter and Spring weekday Digital SAT classes meet live on Zoom; all other SAT classes meet in person.
             </p>
           </div>
           <TrackedLink
@@ -78,8 +78,8 @@ export function ProgramsPreview() {
           <div className="mt-5 border-t border-line pt-5">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-widest text-brand">Winter 2027 · Four separate classes</p>
-                <h3 className="mt-1 text-lg font-extrabold text-navy">Choose from all four Winter class options</h3>
+                <p className="text-xs font-extrabold uppercase tracking-widest text-brand">Class schedules</p>
+                <h3 className="mt-1 text-lg font-extrabold text-navy">Find the right schedule</h3>
               </div>
               <p className="text-xs font-semibold text-subtle">12 weeks · 24 meetings · 72 hours · Maximum 12 students each</p>
             </div>
@@ -103,7 +103,9 @@ export function ProgramsPreview() {
           </div>
         )}
 
-        <div className="mt-6 border-t border-line pt-5">
+        {isTermActive("winter") && <WinterCurriculumCards />}
+
+        <div className="mt-5 border-t border-line pt-5">
           <p className="mb-3 text-xs font-extrabold uppercase tracking-widest text-brand">Explore all 2027 seasons and their schedules</p>
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
           {SEASONS.filter((season) => active.includes(season.id)).map(({ id, title, detail, note, formats, icon: Icon, tone }) => (
@@ -112,13 +114,13 @@ export function ProgramsPreview() {
               href={programsHref({ season: id })}
               event={EVENTS.programCtaClick}
               eventProps={{ location: "home_programs_preview", cta: `season_${id}` }}
-              className={`group grid h-auto min-h-0 grid-rows-[auto_auto_auto] gap-2 rounded-xl border p-4 transition-all hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy md:h-full md:min-h-[200px] md:grid-rows-[auto_1fr_auto] ${tone}`}
+              className={`group flex h-full min-w-0 flex-col gap-2 rounded-xl border p-3 transition-colors hover:shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${tone}`}
             >
               <div className="flex min-h-7 items-center gap-2">
                 <Icon size={20} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
                 <h3 className="text-base font-extrabold">{title}</h3>
               </div>
-              <p className="text-xs font-bold opacity-90">{currentTerms.find((term) => term.id === id)?.cohorts.length ?? 0} approved class options</p>
+              <p className="text-xs font-bold opacity-90">{currentTerms.find((term) => term.id === id)?.cohorts.length ?? 0} class options</p>
               {id === "winter" && (
                 <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#85D6AE] bg-[#DCFCE7] px-3 py-1 text-xs font-extrabold uppercase tracking-wide text-[#11603A]">
                   <span className="h-2 w-2 shrink-0 rounded-full bg-[#159957]" aria-hidden="true" />
@@ -126,27 +128,27 @@ export function ProgramsPreview() {
                 </span>
               )}
               {id === "summer" ? (
-                <div className="self-start space-y-1.5 pt-3 text-xs leading-relaxed">
+                <div className="space-y-1 pt-1 text-xs leading-relaxed">
                   <p className="text-sm font-extrabold">{detail}</p>
                   <p className="text-sm font-bold">SHSAT &amp; Digital SAT Prep</p>
                   <p><strong>SHSAT weekdays:</strong> July 1–Aug 26 · Mon–Thu, 10 AM–1 PM · 96 hours</p>
                   <p><strong>Digital SAT weekends:</strong> July 3–Aug 28 · Sat/Sun, 10 AM–3 PM · 72 instructional hours (30-minute break)</p>
                 </div>
               ) : id === "fall" ? (
-                <div className="self-start space-y-1.5 pt-3 text-xs leading-relaxed">
+                <div className="space-y-1 pt-1 text-xs leading-relaxed">
                   <p className="text-sm font-extrabold">{detail}</p>
                   <p><strong>SHSAT Final Intensive:</strong> Sep 13–Nov 4 · Mon–Thu, 5:30–8:30 PM · 96 hours</p>
                   <p><strong>Digital SAT Weekend:</strong> Sep 11–Oct 31 · Sat/Sun, 10 AM–3 PM · 72 instructional hours (30-minute break)</p>
                 </div>
               ) : (
-                <div className="self-start space-y-1.5 pt-3">
+                <div className="space-y-1 pt-1">
                   <p className="text-sm font-extrabold">{detail}</p>
                   <p className="text-sm font-bold">SHSAT &amp; Digital SAT Prep</p>
                   <p className="text-xs font-medium leading-relaxed">{formats}</p>
                   <p className="text-xs leading-relaxed opacity-85">{note}</p>
                 </div>
               )}
-              <span className="inline-flex items-center gap-1 self-end pt-2 text-xs font-extrabold underline underline-offset-4">
+              <span className="inline-flex items-center gap-1 mt-auto pt-2 text-xs font-extrabold underline underline-offset-4">
                 View class options <ArrowRight size={14} aria-hidden="true" />
               </span>
             </TrackedLink>
@@ -159,7 +161,6 @@ export function ProgramsPreview() {
           <a href="/shsat-prep#annual-shsat-package" className="font-bold underline underline-offset-4 hover:text-brand">Explore annual SHSAT package</a>
         </div>}
 
-        {isTermActive("winter") && <WinterCurriculumCards />}
       </div>
     </section>
   )
