@@ -1,6 +1,18 @@
 export const WEEKLY_PRACTICE_PATH = "/weekly-practice"
+export const WEEKLY_PRACTICE_SHSAT_PATH = "/weekly-practice/shsat"
+export const WEEKLY_PRACTICE_DIGITAL_SAT_PATH = "/weekly-practice/digital-sat"
 
 export type WeeklyPracticeTest = "SHSAT" | "Digital SAT"
+
+export const PRACTICE_TESTS: WeeklyPracticeTest[] = ["SHSAT", "Digital SAT"]
+
+export function practicePathFor(testType: WeeklyPracticeTest) {
+  return testType === "SHSAT" ? WEEKLY_PRACTICE_SHSAT_PATH : WEEKLY_PRACTICE_DIGITAL_SAT_PATH
+}
+
+export function practiceSlugFor(testType: WeeklyPracticeTest) {
+  return testType === "SHSAT" ? "shsat" : "digital-sat"
+}
 
 export type PracticeChallenge = {
   question: string
@@ -32,6 +44,8 @@ export type WeeklyPracticeQuestion = {
   image?: { src: string; alt: string; width: number; height: number }
   /** YYYY-MM-DD. A question goes live on this date (New York time) and stays current until a newer one publishes. */
   publishedDate: string
+  /** Retired from the featured slot; stays visible in its test's archive. */
+  archived?: boolean
   relatedSundayClass: string
   ctaUrl: string
 }
@@ -41,6 +55,33 @@ export type WeeklyPracticeQuestion = {
  * Entries with a future date are hidden until that date, so questions can be scheduled ahead.
  */
 export const WEEKLY_PRACTICE: WeeklyPracticeQuestion[] = [
+  {
+    testType: "Digital SAT",
+    topic: "Reading and Writing: transitions",
+    label: "Digital SAT • Reading & Writing • Expression of Ideas • Transitions • Hard",
+    heading: "Digital SAT Reading & Writing Challenge",
+    stem: "For decades, historians attributed the decline of an ancient settlement primarily to prolonged drought. Recent archaeological evidence, however, suggests that the settlement maintained access to substantial water reserves during this period. ______ researchers have begun investigating political instability as an alternative explanation.",
+    question: "Which choice completes the text with the most logical transition?",
+    choices: ["Nevertheless,", "Similarly,", "Accordingly,", "For instance,"],
+    correctAnswer: "Accordingly,",
+    explanation: [
+      'The new evidence weakens the original drought theory. As a result, researchers are investigating another explanation. "Accordingly" correctly signals this cause-and-effect relationship.',
+    ],
+    strategy:
+      "Cover the answer choices and predict the relationship between the sentences before selecting a transition.",
+    challenge: {
+      question: "Which transition signals a result or conclusion?",
+      choices: ["Nevertheless", "Thus", "Meanwhile", "Likewise"],
+      correctAnswer: "Thus",
+    },
+    teaser: {
+      heading: "Digital SAT Reading & Writing Challenge",
+      text: "Which transition connects new evidence about an ancient settlement with the researchers’ next step? Try it, then reveal the answer and strategy.",
+    },
+    publishedDate: "2026-12-02",
+    relatedSundayClass: "Free Digital SAT Reading & Writing class: transitions and logic",
+    ctaUrl: "/free-sunday-classes?class=digital_sat#rsvp",
+  },
   {
     testType: "SHSAT",
     topic: "Reading Comprehension",
@@ -76,6 +117,7 @@ export const WEEKLY_PRACTICE: WeeklyPracticeQuestion[] = [
       text: "Can you identify what “although” is doing in this sentence?",
     },
     publishedDate: "2026-10-13",
+    archived: true,
     relatedSundayClass: "Free SHSAT class: reading strategies and common reading traps",
     ctaUrl: "/free-sunday-classes?class=shsat#rsvp",
   },
@@ -168,8 +210,24 @@ export function getPublishedPractice(now = new Date()) {
   return WEEKLY_PRACTICE.filter((q) => q.publishedDate <= today).sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))
 }
 
+/** Newest published, non-archived question across both tests (homepage teaser and sitemap). */
 export function getCurrentPractice(now = new Date()) {
-  return getPublishedPractice(now)[0]
+  return getPublishedPractice(now).find((q) => !q.archived)
+}
+
+/** Published questions for one test, newest first. */
+export function getPracticeForTest(testType: WeeklyPracticeTest, now = new Date()) {
+  return getPublishedPractice(now).filter((q) => q.testType === testType)
+}
+
+/**
+ * The featured question for a test is its newest published entry, unless that entry has been archived.
+ * Everything else for that test, including an archived newest entry, belongs to the archive.
+ */
+export function getPracticeSplit(testType: WeeklyPracticeTest, now = new Date()) {
+  const [newest, ...rest] = getPracticeForTest(testType, now)
+  if (!newest) return { featured: undefined, archive: [] as WeeklyPracticeQuestion[] }
+  return newest.archived ? { featured: undefined, archive: [newest, ...rest] } : { featured: newest, archive: rest }
 }
 
 export function formatPracticeDate(isoDate: string) {

@@ -68,7 +68,7 @@ const method = [
 const resources = [
   { href: "/resources/digital-sat-reading-writing", label: "Reading & Writing strategies", body: "How to approach each Reading and Writing question type." },
   { href: "/resources/digital-sat-math-practice", label: "Digital SAT Math practice", body: "Practice questions across the four Math content areas." },
-  { href: "/weekly-practice", label: "Weekly practice question", body: "A free Digital SAT question with a full explanation." },
+  { href: "/weekly-practice/digital-sat", label: "Weekly practice question", body: "A free Digital SAT question with a full explanation." },
   { href: "/tools", label: "Free tools", body: "Score planner and other free planning tools." },
 ]
 
