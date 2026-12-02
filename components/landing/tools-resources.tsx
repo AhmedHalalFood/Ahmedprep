@@ -6,6 +6,8 @@ import { toolPath } from "@/lib/tools"
 const ITEMS: { title: string; href: string; event: EventName; Icon: LucideIcon }[] = [
   { title: "SHSAT Practice Tests", href: "/shsat-practice-tests", event: EVENTS.toolOpen, Icon: FileText },
   { title: "SHSAT Readiness Quiz", href: toolPath("shsat-readiness-quiz"), event: EVENTS.toolOpen, Icon: Target },
+  { title: "SAT Math & Desmos", href: "/resources/digital-sat-math-practice", event: EVENTS.toolOpen, Icon: FileText },
+  { title: "SAT Reading & Writing", href: "/resources/digital-sat-reading-writing", event: EVENTS.toolOpen, Icon: Target },
   { title: "Digital SAT Score Planner", href: toolPath("digital-sat-score-planner"), event: EVENTS.toolOpen, Icon: TrendingUp },
   { title: "Free Sunday Zoom Classes", href: "/free-sunday-classes", event: EVENTS.sundayClassCtaClick, Icon: Video },
 ]
@@ -24,9 +26,9 @@ export function ToolsResources() {
               View all resources <ArrowRight size={17} aria-hidden="true" />
             </TrackedLink>
           </div>
-          <ul className="grid grid-cols-1 divide-y divide-[#DCE5ED] px-2 py-1 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4">
+          <ul className="grid grid-cols-1 divide-y divide-[#DCE5ED] px-2 py-1 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-3">
             {ITEMS.map(({ title, href, event, Icon }) => (
-              <li key={href} className="min-w-0 lg:border-r lg:border-[#DCE5ED] lg:last:border-r-0">
+              <li key={href} className="min-w-0 lg:border-r lg:border-[#DCE5ED] lg:[&:nth-child(3n)]:border-r-0">
                 <TrackedLink href={href} event={event} eventProps={{ location: "home_resources_preview" }}
                   className="group flex min-h-11 items-center gap-2 rounded-md px-2 py-2 transition-colors hover:bg-[#EDF5FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E6F1FC] text-[#126AA4]"><Icon size={18} aria-hidden="true" /></span>
