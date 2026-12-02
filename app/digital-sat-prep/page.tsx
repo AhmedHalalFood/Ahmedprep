@@ -21,6 +21,7 @@ import { ProgramCtas } from "@/components/program-page/program-ctas"
 import { ProgramTuition } from "@/components/program-page/program-tuition"
 import { OfficialExamSources } from "@/components/program-page/official-exam-sources"
 import { EVENTS } from "@/lib/analytics"
+import { toolPath } from "@/lib/tools"
 import { BUSINESS, SITE_URL } from "@/lib/business"
 import { MAX_CLASS_SIZE, cohortsFor, cohortInquiryHref, priceFor, dollars, winterFoundingOfferActive } from "@/lib/cohorts-2027"
 
@@ -68,8 +69,8 @@ const method = [
 const resources = [
   { href: "/resources/digital-sat-reading-writing", label: "Reading & Writing strategies", body: "How to approach each Reading and Writing question type." },
   { href: "/resources/digital-sat-math-practice", label: "Digital SAT Math practice", body: "Practice questions across the four Math content areas." },
-  { href: "/weekly-practice", label: "Weekly practice question", body: "A free Digital SAT question with a full explanation." },
-  { href: "/tools", label: "Free tools", body: "Score planner and other free planning tools." },
+  { href: "/weekly-sat-math-challenge", label: "Digital SAT Math Challenge", body: "Scheduled SAT-only quizzes, instant grading and worked solutions." },
+  { href: toolPath("digital-sat-score-planner"), label: "Digital SAT Score Planner", body: "Set Math and Reading & Writing score goals." },
 ]
 
 const faqs: FaqItem[] = [
