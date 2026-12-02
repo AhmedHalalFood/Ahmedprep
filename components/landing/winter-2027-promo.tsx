@@ -67,7 +67,7 @@ export function Winter2027Promo() {
             </h1>
             <BrandMotto tone="dark" size="lg" className="py-1" />
             <p className="text-pretty text-sm leading-relaxed text-cream/85 sm:text-base">
-              Mr. Ahmed, our founder, leads our academic programs and teaches both Winter weekend cohorts himself. Qualified instructors are planned for weekday classes in February–March 2027. Classes meet in Astoria, except weekday Digital SAT, which is live online.
+              Mr. Ahmed, our founder, leads our academic programs and teaches both Winter weekend cohorts himself. To accommodate Ramadan observance, qualified AhmedPrep instructors are planned to teach weekday classes during February and March 2027 under his academic guidance. Winter classes meet in person in Astoria, except weekday Digital SAT, which is live online.
             </p>
           </div>
           </div>
