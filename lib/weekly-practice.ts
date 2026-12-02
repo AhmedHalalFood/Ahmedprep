@@ -58,27 +58,17 @@ export const WEEKLY_PRACTICE: WeeklyPracticeQuestion[] = [
   {
     testType: "Digital SAT",
     topic: "Reading and Writing: transitions",
-    label: "Digital SAT • Reading & Writing",
+    label: "Digital SAT • Reading & Writing • Expression of Ideas • Transitions • Hard",
     heading: "Digital SAT Reading & Writing Challenge",
-    stem: "Urban rooftop gardens can lower a building’s indoor temperature by several degrees during summer heat waves. ______ these gardens often require reinforced roofs and regular irrigation, which can make them expensive for older buildings to install.",
+    stem: "For decades, historians attributed the decline of an ancient settlement primarily to prolonged drought. Recent archaeological evidence, however, suggests that the settlement maintained access to substantial water reserves during this period. ______ researchers have begun investigating political instability as an alternative explanation.",
     question: "Which choice completes the text with the most logical transition?",
-    choices: ["Therefore,", "However,", "In addition,", "For example,"],
-    correctAnswer: "However,",
+    choices: ["Nevertheless,", "Similarly,", "Accordingly,", "For instance,"],
+    correctAnswer: "Accordingly,",
     explanation: [
-      "Start by naming how the two sentences relate. The first sentence describes a benefit of rooftop gardens: they cool buildings during heat waves. The second sentence describes a drawback: they need reinforced roofs and irrigation, which makes them expensive for older buildings.",
-      "A benefit followed by a drawback is a contrast, so the blank needs a contrast transition. “However” signals exactly that shift, so Choice B is correct.",
-      "Choice A, “Therefore,” signals a result. The cost of reinforced roofs is not caused by the cooling benefit, so a cause-and-effect transition does not fit.",
-      "Choice C, “In addition,” adds a similar point in the same direction. It is the most common trap here: both sentences are facts about rooftop gardens, but the second one works against the first rather than adding another benefit.",
-      "Choice D, “For example,” introduces a specific instance of the previous idea. Reinforced roofs and irrigation are not an example of lowering indoor temperatures.",
+      'The new evidence weakens the original drought theory. As a result, researchers are investigating another explanation. "Accordingly" correctly signals this cause-and-effect relationship.',
     ],
     strategy:
-      "On Digital SAT transition questions, cover the answer choices and label the relationship between the two sentences in one word first: contrast, result, addition, or example. Then choose the only transition that matches your label. Eliminate any choice that would still sound acceptable if you ignored the meaning — those are the traps.",
-    strategyPrompt: "Ask yourself: “Does the second sentence continue the first idea, or push against it?”",
-    strategyExample: {
-      expected: "Rooftop gardens cool buildings, so they sound like an easy win.",
-      instead: "They are expensive for older buildings to install.",
-      conclusion: "The idea pushes against the first sentence, so the answer is a contrast transition: Choice B.",
-    },
+      "Cover the answer choices and predict the relationship between the sentences before selecting a transition.",
     challenge: {
       question: "Which transition signals a result or conclusion?",
       choices: ["Nevertheless", "Thus", "Meanwhile", "Likewise"],
@@ -86,7 +76,7 @@ export const WEEKLY_PRACTICE: WeeklyPracticeQuestion[] = [
     },
     teaser: {
       heading: "Digital SAT Reading & Writing Challenge",
-      text: "Which transition word logically connects these two sentences about rooftop gardens? Try it, then reveal the answer and strategy.",
+      text: "Which transition connects new evidence about an ancient settlement with the researchers’ next step? Try it, then reveal the answer and strategy.",
     },
     publishedDate: "2026-12-02",
     relatedSundayClass: "Free Digital SAT Reading & Writing class: transitions and logic",

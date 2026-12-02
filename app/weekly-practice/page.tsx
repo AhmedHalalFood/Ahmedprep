@@ -66,7 +66,7 @@ export default function WeeklyPracticePage() {
               The next Digital SAT question is being prepared. Check again soon.
             </p>
           )}
-          <ArchiveLink href={WEEKLY_PRACTICE_DIGITAL_SAT_PATH} label="Browse previous Digital SAT questions" count={digitalSat.archive.length} />
+          <ArchiveLink href={`${WEEKLY_PRACTICE_DIGITAL_SAT_PATH}#digital-sat-archive-title`} label="Browse previous Digital SAT questions" count={digitalSat.archive.length} />
         </div>
       </section>
 
@@ -80,7 +80,7 @@ export default function WeeklyPracticePage() {
           </header>
           <ShsatQuizCard />
           {shsat.featured && <FeaturedPractice q={shsat.featured} location="weekly_practice_shsat" />}
-          <ArchiveLink href={WEEKLY_PRACTICE_SHSAT_PATH} label="Browse archived SHSAT questions" count={shsat.archive.length} />
+          <ArchiveLink href={`${WEEKLY_PRACTICE_SHSAT_PATH}#shsat-archive-title`} label="Browse archived SHSAT questions" count={shsat.archive.length} />
           <p className="leading-relaxed text-ink">
             Want a full set?{" "}
             <Link href="/resources" className="font-bold text-brand underline-offset-4 hover:underline">

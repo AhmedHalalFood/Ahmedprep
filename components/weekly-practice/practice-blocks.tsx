@@ -13,6 +13,7 @@ import {
   WEEKLY_PRACTICE_SHSAT_PATH,
   formatPracticeDate,
   practiceSlugFor,
+  type PracticeChallenge,
   type WeeklyPracticeQuestion,
   type WeeklyPracticeTest,
 } from "@/lib/weekly-practice"
@@ -162,6 +163,26 @@ function DiagnosticCta({ tracking }: { tracking: { test_type: string; week: stri
   )
 }
 
+function QuickChallenge({
+  challenge,
+  tracking,
+}: {
+  challenge: PracticeChallenge
+  tracking: { location: string; test_type: WeeklyPracticeTest; week: string }
+}) {
+  return (
+    <>
+      <p className="mt-3 font-semibold leading-relaxed text-navy">{challenge.question}</p>
+      <Choices choices={challenge.choices} />
+      <div className="mt-5">
+        <AnswerReveal label="Show Answer" trackingProps={tracking}>
+          <p className="font-bold text-navy">Correct answer: {letterFor(challenge.choices, challenge.correctAnswer)}</p>
+        </AnswerReveal>
+      </div>
+    </>
+  )
+}
+
 /** Full featured question with hidden answer, quick challenge and CTAs. */
 export function FeaturedPractice({ q, location }: { q: WeeklyPracticeQuestion; location: string }) {
   const tracking = { test_type: q.testType, week: q.publishedDate }
@@ -206,13 +227,7 @@ export function FeaturedPractice({ q, location }: { q: WeeklyPracticeQuestion; l
           <h3 id={`${slug}-challenge-title`} className="text-xl font-extrabold tracking-tight text-navy">
             Try This Quick Challenge
           </h3>
-          <p className="mt-3 font-semibold leading-relaxed text-navy">{q.challenge.question}</p>
-          <Choices choices={q.challenge.choices} />
-          <div className="mt-5">
-            <AnswerReveal label="Show Answer" trackingProps={{ location: `${location}_challenge`, ...tracking }}>
-              <p className="font-bold text-navy">Correct answer: {letterFor(q.challenge.choices, q.challenge.correctAnswer)}</p>
-            </AnswerReveal>
-          </div>
+          <QuickChallenge challenge={q.challenge} tracking={{ location: `${location}_challenge`, ...tracking }} />
         </article>
       )}
 
@@ -235,7 +250,7 @@ export function PracticeArchive({ testType, items }: { testType: WeeklyPracticeT
       <div className="container flex max-w-3xl flex-col gap-6">
         <div className="flex flex-col gap-2">
           <p className="eyebrow blue">{testType} archive</p>
-          <h2 id={`${slug}-archive-title`} className="text-balance text-3xl font-extrabold tracking-tight text-navy">
+          <h2 id={`${slug}-archive-title`} className="scroll-mt-24 text-balance text-3xl font-extrabold tracking-tight text-navy">
             Previous {testType} Practice Questions
           </h2>
         </div>
@@ -251,6 +266,15 @@ export function PracticeArchive({ testType, items }: { testType: WeeklyPracticeT
                   <Explanation q={q} />
                 </AnswerReveal>
               </div>
+              {q.challenge && (
+                <div className="mt-5 border-t border-line pt-4">
+                  <h3 className="text-xl font-extrabold tracking-tight text-navy">Try This Quick Challenge</h3>
+                  <QuickChallenge
+                    challenge={q.challenge}
+                    tracking={{ location: "weekly_practice_previous_challenge", test_type: q.testType, week: q.publishedDate }}
+                  />
+                </div>
+              )}
             </li>
           ))}
         </ol>
