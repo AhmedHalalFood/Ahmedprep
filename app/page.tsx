@@ -37,9 +37,9 @@ export default async function Home() {
     <>
       {isTermActive("winter") && <Winter2027Promo />}
 
-      <BrandValue showMotto={!isTermActive("winter")} />
-
       <ProgramsPreview />
+
+      <BrandValue showMotto={!isTermActive("winter")} />
 
       {showIntensive && (
         <aside aria-label="2026 SHSAT Final Intensive" className="border-b border-gold/40 bg-cream">

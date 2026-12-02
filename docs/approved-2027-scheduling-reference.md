@@ -10,6 +10,20 @@
 - $20 per **actual instructional hour**. Weekend Summer/Fall SAT sessions are on site 10 AM–3 PM, but the 30-minute lunch break is excluded; 4.5 instructional hours per meeting.
 - Tuition fully upfront, no installments or discount stacking. Inquiry does not reserve a seat and there is no online checkout authorization.
 
+## Owner-approved design and communication standard (December 2, 2026)
+
+**Clear. Concise. Precise. Balanced. Professional.**
+
+These five principles govern all AhmedPrep website pages, student and parent communications, syllabi, instructional materials, assessments, reports, and future digital learning tools.
+
+- **Clear:** Use understandable language, logical organization, descriptive links, and an obvious next step.
+- **Concise:** Remove repetition and unnecessary wording; place detailed information where readers expect it.
+- **Precise:** Use verified facts, exact schedules and prices, and distinguish approved commitments from proposals. Never omit material terms or disclaimers for brevity.
+- **Balanced:** Maintain consistent margins, alignment, typography, card proportions, and spacing across screen sizes and printed pages. Use space efficiently without compromising readability.
+- **Professional:** Preserve AhmedPrep branding, academic rigor, accessibility, accurate terminology, and sharp, print-ready vector typography in PDFs.
+
+Before release, evaluate all five principles alongside the existing academic, technical, accessibility, and owner-approval requirements. This standard supplements the approved master plan and does not change program policies or authorize publication.
+
 ## Twelve approved cohort formats
 
 | Season | Exam | Days, hours ET | First / last regular class | Meetings | Instructional hours | Regular tuition |

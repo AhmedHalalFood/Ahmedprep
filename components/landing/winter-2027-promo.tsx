@@ -42,15 +42,9 @@ export function Winter2027Promo() {
   if (!winterCohorts.length) return null
   return (
     <section id="top" aria-labelledby="winter-2027-promo-title" className="overflow-hidden bg-navy text-cream">
-      <div className="mx-auto grid w-full max-w-[1200px] items-stretch gap-6 px-4 py-6 sm:px-6 md:py-8 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-7">
-        <TrackedLink
-          href="/programs-2027"
-          event={EVENTS.programCtaClick}
-          eventProps={{ location: "home_winter_promo", cta: "explore_winter_programs" }}
-          aria-label="Explore Winter 2027 SHSAT and Digital SAT class schedules"
-          className="flex min-w-0 flex-col justify-between gap-5 rounded-lg py-1 transition-colors hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold lg:py-3"
-        >
-          <div className="flex flex-col gap-4">
+      <div className="container grid items-center gap-5 py-5 md:py-6 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-7">
+        <div className="flex min-w-0 flex-col gap-3 py-1">
+          <div className="flex flex-col gap-3">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex w-fit items-center gap-2 rounded-full bg-gold px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-navy">
                 <Snowflake size={14} aria-hidden="true" />
@@ -58,21 +52,27 @@ export function Winter2027Promo() {
               </span>
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#85D6AE] bg-[#DCFCE7] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#11603A]">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#159957]" aria-hidden="true" />
-                Enrollment Open Now
+                Enrollment Open
               </span>
             </div>
           <div className="space-y-2">
-            <h1 id="winter-2027-promo-title" className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-cream sm:text-4xl lg:text-[2.7rem]">
+            <h1 id="winter-2027-promo-title" className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-cream sm:text-4xl lg:text-[2.4rem]">
               {shsatOpen && satOpen ? "Winter SHSAT & Digital SAT Prep" : shsatOpen ? "Winter SHSAT Prep" : "Winter Digital SAT Prep"}
             </h1>
-            <BrandMotto tone="dark" size="lg" className="py-3 sm:py-5" />
+            <BrandMotto tone="dark" size="lg" className="py-1" />
             <p className="text-pretty text-sm leading-relaxed text-cream/85 sm:text-base">
-              AhmedPrep founder Tariq Ahmed leads our academic programs and personally teaches the Winter weekend SHSAT and Digital SAT cohorts; qualified AhmedPrep SHSAT and Digital SAT Instructors are planned to teach the Winter weekday classes in February–March 2027. Small groups meet in Astoria, with live online Winter weekday Digital SAT.
+              Mr. Ahmed, our founder, teaches both Winter weekend cohorts himself.
+            </p>
+            <p className="text-pretty text-sm leading-relaxed text-cream/85">
+              During February–March, qualified weekday instructors are planned to accommodate Ramadan, under his academic guidance.
+            </p>
+            <p className="text-sm font-semibold leading-snug text-cream">
+              Astoria classes in person · Weekday Digital SAT on Zoom
             </p>
           </div>
           </div>
 
-          <ul className="grid min-w-0 grid-cols-3 gap-2 border-y border-gold/25 py-3 sm:gap-4">
+          <ul className="grid min-w-0 grid-cols-3 gap-2 border-y border-gold/25 py-2 sm:gap-4">
             {STATS.map(({ icon: Icon, value, detail }) => (
               <li key={value} className="flex min-w-0 items-start gap-2">
                 <Icon size={17} className="mt-0.5 hidden shrink-0 text-gold sm:block" aria-hidden="true" />
@@ -85,20 +85,12 @@ export function Winter2027Promo() {
           </ul>
 
 
-        </TrackedLink>
+          <TrackedLink href="/programs-2027" event={EVENTS.programCtaClick} eventProps={{ location: "home_winter_promo", cta: "explore_winter_programs" }} className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-bold text-cream! underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">View Winter programs <ArrowRight size={16} aria-hidden="true" /></TrackedLink>
+        </div>
 
-        <div className="relative flex min-w-0 flex-col rounded-xl border border-gold/45 bg-cream px-5 py-5 text-navy shadow-lg sm:px-6">
-          <TrackedLink
-            href="/enroll-2027"
-            event={EVENTS.programCtaClick}
-            eventProps={{ location: "home_winter_promo", cta: "founding_offer_details" }}
-            aria-label="Review Winter 2027 founding-family tuition and enrollment"
-            className="absolute inset-0 z-0 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
-          >
-            <span className="sr-only">Review the Winter 2027 founding-family offer and enrollment</span>
-          </TrackedLink>
+        <div className="relative flex min-w-0 flex-col rounded-xl border border-gold/45 bg-cream px-5 py-4 text-navy shadow-lg sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-base font-extrabold text-navy">{foundingOfferOpen ? "Founding-family tuition" : "Winter tuition"}</p>
+            <p className="text-base font-extrabold text-navy">{foundingOfferOpen ? "Founding-family price" : "Winter price"}</p>
             {foundingOfferOpen && <span className="rounded-full border border-[#D9A42B] bg-[#F5CC59] px-3 py-1.5 text-xs font-black text-[#102F51] shadow-sm">
               Save {dollars(savings)} ({savingsPercent}%)
             </span>}
@@ -107,8 +99,8 @@ export function Winter2027Promo() {
             <span className="text-4xl font-black leading-none tracking-tight sm:text-5xl">{dollars(foundingOfferOpen ? founding : price.regular)}</span>
             {foundingOfferOpen && <span className="pb-1 text-sm text-navy/75">Regular <span className="line-through">{dollars(price.regular)}</span></span>}
           </div>
-          <p className="mt-2 text-sm font-semibold text-navy">For {shsatOpen && satOpen ? "SHSAT or Digital SAT" : shsatOpen ? "SHSAT" : "Digital SAT"} · 72 hours of instruction</p>
-          <div className={`mt-3 grid gap-2 border-y border-navy/15 py-2 text-sm ${shsatOpen && satOpen ? "grid-cols-2" : "grid-cols-1"}`}>
+          <p className="mt-2 text-sm font-semibold text-navy">{shsatOpen && satOpen ? "SHSAT or Digital SAT" : shsatOpen ? "SHSAT" : "Digital SAT"} · {dollars((foundingOfferOpen ? founding : price.regular) / cohort.hours)}/hour</p>
+          <div className={`mt-2 grid gap-2 border-y border-navy/15 py-2 text-sm ${shsatOpen && satOpen ? "grid-cols-2" : "grid-cols-1"}`}>
             {shsatOpen && <div className="rounded-lg border border-[#B7D5E7] bg-[#E8F2FA] px-3 py-2">
               <p className="font-extrabold text-[#174D7C]">SHSAT Prep</p>
               <p className="text-xs font-medium text-[#375C79]">Math + ELA</p>
@@ -121,11 +113,11 @@ export function Winter2027Promo() {
           {foundingOfferOpen ? <p className="mt-3 flex items-start gap-2 text-xs font-medium leading-snug text-navy sm:text-sm">
             <Check size={16} className="mt-0.5 shrink-0 text-[#087850]" aria-hidden="true" />
             <span>
-              For the first {FOUNDING_SEATS_PER_COHORT} fully paid students per class.
+              First {FOUNDING_SEATS_PER_COHORT} fully paid students per cohort, subject to availability.
               <strong className="block font-extrabold"> Pay in full by {deadline}, {DEADLINE_TIME_LABEL}.</strong>
             </span>
-          </p> : <p className="mt-3 text-sm font-semibold text-navy">Founding-family discount period has ended. Regular tuition applies; full payment is required before enrollment is confirmed.</p>}
-          <div className="relative z-10 mt-auto flex flex-col gap-2 border-t border-navy/15 pt-4 sm:flex-row">
+          </p> : <p className="mt-3 text-sm font-semibold text-navy">Founding-family discount period has ended. Regular price applies; full payment is required before enrollment is confirmed.</p>}
+          <div className="relative z-10 mt-3 flex flex-col gap-2 border-t border-navy/15 pt-3 sm:flex-row">
             <TrackedLink
               href="/enroll-2027"
               event={EVENTS.programCtaClick}
