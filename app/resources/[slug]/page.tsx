@@ -1,4 +1,6 @@
 import type { Metadata } from "next"
+import { SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
+import { SAT_DESMOS_URL } from "@/lib/sat-math-desmos-lessons"
 import { SATMathLearningCenter } from "@/components/resources/sat-math-learning-center"
 import { isTermActive } from "@/lib/program-retirement"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
@@ -58,7 +60,15 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   const updated = resource.dateModified ?? resource.datePublished
   const url = `${SITE_URL}/resources/${resource.slug}`
 
-  const mathCenter = slug === "digital-sat-math-practice"
+  const mathCenter = `/resources/${slug}` === SAT_MATH_PATH
+  const satPracticeLinks = !isShsat && (
+    <nav aria-label="Digital SAT practice tools" className="flex flex-wrap gap-x-4 gap-y-2 rounded-lg border border-line bg-white p-3 text-sm font-bold text-brand">
+      <Link href="https://satsuite.collegeboard.org/practice/practice-tests/bluebook" className="underline">Official Bluebook practice</Link>
+      {!mathCenter && <Link href={SAT_DESMOS_URL} className="underline">SAT Desmos calculator</Link>}
+      {!mathCenter && <Link href={SAT_MATH_CHALLENGE_PATH} className="underline">Digital SAT Math Challenge</Link>}
+      <Link href="/resources#digital-sat" className="underline">All Digital SAT guides</Link>
+    </nav>
+  )
   const satEnrollment = resource.category === "Digital SAT" && isTermActive("winter") && (
     <section aria-labelledby="sat-winter-enrollment-title" className="mt-8 rounded-xl border border-gold/50 bg-warm p-5 sm:p-6">
       <p className="text-xs font-extrabold uppercase tracking-wider text-brand">Winter 2027 · Digital SAT classes</p>
@@ -147,6 +157,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
         <SATMathLearningCenter searchParams={searchParams} enrollment={satEnrollment}>
           <div className="flex flex-col gap-6">{resourceSections}</div>
           <div className="mt-6 space-y-4">
+            {satPracticeLinks}
             {relatedGuides}
             {diagnostic}
             <ResourceNextSteps category={resource.category} />
@@ -181,6 +192,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
             )}
             </div>
             {satEnrollment}
+            {satPracticeLinks && <div className="mt-4">{satPracticeLinks}</div>}
             {resource.slug === "shsat-math-practice" && (
               <section aria-labelledby="weekly-shsat-challenge-promo" className="mt-6 rounded-xl border-2 border-gold bg-[#FFF9E9] p-5 sm:p-6">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-brand">New · Free weekly quiz</p>

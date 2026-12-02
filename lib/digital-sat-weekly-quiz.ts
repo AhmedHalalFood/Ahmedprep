@@ -1,3 +1,5 @@
+export const SAT_MATH_PATH = "/resources/digital-sat-math-practice"
+export const SAT_MATH_CHALLENGE_PATH = `${SAT_MATH_PATH}#weekly-challenge`
 export const DIGITAL_SAT_QUIZ_PATH = "/weekly-practice/digital-sat/quiz"
 export const DIGITAL_SAT_QUIZ_MINUTES = 18
 export const DIGITAL_SAT_SECTIONS = ["Reading & Writing", "Math"] as const

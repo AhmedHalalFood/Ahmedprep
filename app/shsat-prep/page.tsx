@@ -79,7 +79,7 @@ const resources = [
   { href: "/shsat-practice-tests", label: "SHSAT practice tests", body: "Official digital practice tests and AhmedPrep practice." },
   { href: "/weekly-practice/shsat", label: "Weekly SHSAT practice", body: "A free 10-question SHSAT challenge plus archived questions with full explanations." },
   { href: "/free-sunday-classes", label: "Free Sunday Zoom classes", body: "Free live SHSAT lessons for families anywhere in NYC." },
-  { href: "/resources", label: "All free resources", body: "Guides on the test format, Math topics, and ELA skills." },
+  { href: "/resources#practice-tests", label: "SHSAT resources", body: "Guides on the test format, Math topics, and ELA skills." },
 ]
 
 const faqs: FaqItem[] = [

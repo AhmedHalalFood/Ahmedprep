@@ -3,11 +3,9 @@ import Link from "next/link"
 import { connection } from "next/server"
 import { ArrowUpRight } from "lucide-react"
 import { DigitalSATWeeklyQuiz } from "@/components/weekly-practice/digital-sat-weekly-quiz"
-import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, SAT_MATH_DOMAINS } from "@/lib/digital-sat-weekly-quiz"
+import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, SAT_MATH_DOMAINS, SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
 import { desmosLessons, SAT_DESMOS_URL } from "@/lib/sat-math-desmos-lessons"
 import { satMathEditions } from "@/lib/sat-math-editions"
-
-export const SAT_MATH_PATH = "/resources/digital-sat-math-practice"
 
 type Props = {
   searchParams: Promise<{ edition?: string | string[] }>
@@ -61,7 +59,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
               <ul className="space-y-2 text-sm">
                 {editions.map(({ date }, index) => (
                   <li key={date}>
-                    <Link href={index === 0 ? `${SAT_MATH_PATH}#weekly-challenge` : `${SAT_MATH_PATH}?edition=${date}#weekly-challenge`}
+                    <Link href={index === 0 ? SAT_MATH_CHALLENGE_PATH : `${SAT_MATH_PATH}?edition=${date}#weekly-challenge`}
                       aria-current={selected?.date === date ? "page" : undefined} className="text-link">
                       {formatDigitalSATEditionDate(date)}{index === 0 ? " (latest)" : ""}
                     </Link>

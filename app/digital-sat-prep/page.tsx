@@ -21,6 +21,8 @@ import { ProgramCtas } from "@/components/program-page/program-ctas"
 import { ProgramTuition } from "@/components/program-page/program-tuition"
 import { OfficialExamSources } from "@/components/program-page/official-exam-sources"
 import { EVENTS } from "@/lib/analytics"
+import { SAT_MATH_CHALLENGE_PATH } from "@/lib/digital-sat-weekly-quiz"
+import { toolPath } from "@/lib/tools"
 import { BUSINESS, SITE_URL } from "@/lib/business"
 import { MAX_CLASS_SIZE, cohortsFor, cohortInquiryHref, priceFor, dollars, winterFoundingOfferActive } from "@/lib/cohorts-2027"
 
@@ -28,7 +30,7 @@ export const revalidate = 3600
 
 const PATH = "/digital-sat-prep"
 const TITLE = "Digital SAT Prep in Queens & Online | AhmedPrep"
-const DESCRIPTION = `Prepare for the Digital SAT with AhmedPrep. Live online classes and in-person tutoring in Astoria, Queens. Small groups, max ${MAX_CLASS_SIZE}. Free diagnostic.`
+const DESCRIPTION = `Rigorous Digital SAT preparation in Astoria, Queens and live online. All eight content domains, Bluebook practice, Desmos strategies and the 1600 Challenge. Max ${MAX_CLASS_SIZE} students.`
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -43,10 +45,10 @@ const LAPTOP_NOTE = "Digital SAT students need a compatible laptop for online cl
 const benefits = [
   "A free Digital SAT diagnostic with score analysis",
   `Live online or in-person small groups, maximum ${MAX_CLASS_SIZE} students`,
-  "Founder-led program; Winter weekend classes taught by Tariq Ahmed",
+  "Founder-led program; Mr. Ahmed teaches Winter weekend classes himself",
   "Math and Reading & Writing in every class",
-  "Bluebook practice and Desmos strategies",
-  "Regular progress updates for parents",
+  "Official Bluebook practice and SAT Desmos strategies",
+  "Skill-level error analysis and regular parent progress updates",
 ]
 
 const testFacts = [
@@ -67,9 +69,9 @@ const method = [
 
 const resources = [
   { href: "/resources/digital-sat-reading-writing", label: "Reading & Writing strategies", body: "How to approach each Reading and Writing question type." },
-  { href: "/resources/digital-sat-math-practice", label: "Digital SAT Math practice", body: "Practice questions across the four Math content areas." },
-  { href: "/weekly-practice/digital-sat", label: "Weekly practice question", body: "A free Digital SAT question with a full explanation." },
-  { href: "/tools", label: "Free tools", body: "Score planner and other free planning tools." },
+  { href: SAT_MATH_CHALLENGE_PATH, label: "Digital SAT Math Challenge", body: "Explore the Math 800 Learning Center, Desmos strategies and the weekly challenge schedule." },
+  { href: "/weekly-practice/digital-sat", label: "Weekly SAT Reading & Writing", body: "A free Digital SAT question with a full explanation." },
+  { href: toolPath("digital-sat-score-planner"), label: "Digital SAT Score Planner", body: "Set Math and Reading & Writing score goals." },
 ]
 
 const faqs: FaqItem[] = [
@@ -135,9 +137,9 @@ export default async function DigitalSatPrepPage() {
         location="digital_sat"
         balancedActions
         eyebrow="SAT tutoring in NYC · Astoria, Queens"
-        title="Digital SAT Prep: Live Online or In Person"
+        title="Digital SAT Mastery: Aim for 1600"
         serviceArea={`Winter and Spring weekday Digital SAT classes are live online; weekend and intensive classes meet in person in Astoria, Queens. Maximum ${MAX_CLASS_SIZE} students per class.`}
-        intro="Math and Reading & Writing instruction built from a free diagnostic, with Bluebook practice, Desmos strategies, and timed adaptive-module drills."
+        intro="Master all eight SAT content domains with targeted instruction, demanding practice, official Bluebook tests and Desmos strategies. Build accuracy, speed and test-day confidence."
         benefitsTitle="Every Digital SAT student receives"
         benefits={benefits}
         ctaLabel="Book Free Diagnostic"
@@ -211,9 +213,7 @@ export default async function DigitalSatPrepPage() {
               changes most likely to raise it.
             </p>
             <p className="leading-relaxed text-subtle">
-              Founder Tariq Ahmed, who has 12+ years of teaching and test-prep experience, leads AhmedPrep’s academic programs and
-              personally teaches the Winter weekend cohorts; qualified AhmedPrep Digital SAT Instructors are planned to teach the
-              Winter weekday classes in February–March 2027. Classes have {MAX_CLASS_SIZE} or fewer students.
+              Mr. Ahmed, our founder, teaches the Winter weekend cohorts himself. Qualified weekday instructors are planned for February–March 2027 to accommodate Ramadan, under his academic guidance. Classes have {MAX_CLASS_SIZE} or fewer students.
             </p>
             <div className="mt-auto flex items-start gap-3 rounded-xl border border-[#D7E4EE] bg-white p-4">
               <Laptop size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
@@ -253,6 +253,18 @@ export default async function DigitalSatPrepPage() {
         <Link href="/programs-2027" className="text-link mt-4">
           Compare Digital SAT classes and schedules <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
+      </Section>
+
+      <Section id="digital-experience" tone="white" title="Train for the real digital test" intro="Practice the format, tools and decision-making required on test day.">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { title: "Bluebook practice", body: "Use official timed tests to experience module pacing, digital tools and score reports.", href: "https://satsuite.collegeboard.org/practice/practice-tests/bluebook", label: "Official practice tests" },
+            { title: "Desmos mastery", body: "Learn intersections, roots, regression and when mental math or algebra is faster.", href: "/resources/digital-sat-math-practice", label: "Math & Desmos strategies" },
+            { title: "Reading & Writing", body: "Develop evidence-based reasoning, precise grammar and efficient passage analysis.", href: "/resources/digital-sat-reading-writing", label: "Reading & Writing strategies" },
+            { title: "Progress toward 1600", body: "Identify weak skills, correct recurring errors and set the next practice target.", href: "/free-diagnostic", label: "Book a free diagnostic" },
+          ].map(item => <article key={item.title} className="flex flex-col gap-2 rounded-xl border border-line bg-white p-4"><h3 className="font-extrabold text-navy">{item.title}</h3><p className="text-sm leading-relaxed text-ink">{item.body}</p><Link href={item.href} className="mt-auto inline-flex min-h-11 items-center text-sm font-bold text-brand underline">{item.label}</Link></article>)}
+        </div>
+        <p className="mt-3 text-xs text-subtle">1600 is an aspirational goal, not a guaranteed outcome. AhmedPrep practice drills are independent; official adaptive testing and scoring are provided by College Board.</p>
       </Section>
 
       <Section id="curriculum" tone="warm" eyebrow="Digital SAT curriculum" title="What students learn in Math and Reading & Writing">

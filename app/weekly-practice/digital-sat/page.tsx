@@ -3,7 +3,7 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { Breadcrumbs, JsonLd } from "@/components/landing/primitives"
 import { FeaturedPractice, PracticeArchive, PracticeHero, PracticeNav } from "@/components/weekly-practice/practice-blocks"
-import { DIGITAL_SAT_QUIZ_PATH } from "@/lib/digital-sat-weekly-quiz"
+import { DIGITAL_SAT_QUIZ_PATH, SAT_MATH_CHALLENGE_PATH } from "@/lib/digital-sat-weekly-quiz"
 import { getPublishedDigitalSATEditions } from "@/lib/digital-sat-weekly-quiz-editions"
 import { absoluteUrl, baseOpenGraph, webPageSchema } from "@/lib/seo"
 import { WEEKLY_PRACTICE_DIGITAL_SAT_PATH, WEEKLY_PRACTICE_PATH, getPracticeSplit } from "@/lib/weekly-practice"
@@ -58,6 +58,9 @@ export default function DigitalSatWeeklyPracticePage() {
       )}
       <section className="bg-warm py-14">
         <div className="container max-w-3xl">
+          <Link href={SAT_MATH_CHALLENGE_PATH} className="text-link mb-6">
+            Digital SAT Math Challenge <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
           {featured ? (
             <FeaturedPractice q={featured} location="weekly_practice_digital_sat" />
           ) : (

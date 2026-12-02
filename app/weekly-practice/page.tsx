@@ -3,7 +3,7 @@ import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { Breadcrumbs, JsonLd } from "@/components/landing/primitives"
 import { FeaturedPractice, PracticeHero, PracticeNav, ShsatQuizCard } from "@/components/weekly-practice/practice-blocks"
-import { DIGITAL_SAT_QUIZ_PATH } from "@/lib/digital-sat-weekly-quiz"
+import { DIGITAL_SAT_QUIZ_PATH, SAT_MATH_CHALLENGE_PATH } from "@/lib/digital-sat-weekly-quiz"
 import { getPublishedDigitalSATEditions } from "@/lib/digital-sat-weekly-quiz-editions"
 import { absoluteUrl, baseOpenGraph, webPageSchema } from "@/lib/seo"
 import {
@@ -67,6 +67,7 @@ export default function WeeklyPracticePage() {
               Take the full weekly Digital SAT quiz <ArrowUpRight size={15} aria-hidden="true" />
             </Link>
           )}
+          <Link href={SAT_MATH_CHALLENGE_PATH} className="text-link">Digital SAT Math Challenge</Link>
           {digitalSat.featured ? (
             <FeaturedPractice q={digitalSat.featured} location="weekly_practice" />
           ) : (
@@ -91,8 +92,8 @@ export default function WeeklyPracticePage() {
           <ArchiveLink href={`${WEEKLY_PRACTICE_SHSAT_PATH}#shsat-archive-title`} label="Browse archived SHSAT questions" count={shsat.archive.length} />
           <p className="leading-relaxed text-ink">
             Want a full set?{" "}
-            <Link href="/resources" className="font-bold text-brand underline-offset-4 hover:underline">
-              Browse free SHSAT and Digital SAT practice guides
+            <Link href="/resources#practice-tests" className="font-bold text-brand underline-offset-4 hover:underline">
+              Browse free SHSAT practice guides
             </Link>{" "}
             or{" "}
             <Link href="/shsat-practice-tests" className="font-bold text-brand underline-offset-4 hover:underline">
