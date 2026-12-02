@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
-import { WEEKLY_PRACTICE_PATH, getCurrentPractice } from "@/lib/weekly-practice"
+import { getCurrentPractice, practicePathFor } from "@/lib/weekly-practice"
 
 /** Compact homepage teaser. Pages using it should revalidate so it rolls over when a new week publishes. */
 export function WeeklyPracticeCard({ location }: { location: string }) {
@@ -19,7 +19,7 @@ export function WeeklyPracticeCard({ location }: { location: string }) {
             <p className="text-pretty leading-relaxed text-ink">{practice.teaser?.text ?? practice.question}</p>
           </div>
           <TrackedLink
-            href={WEEKLY_PRACTICE_PATH}
+            href={practicePathFor(practice.testType)}
             event={EVENTS.weeklyPracticeAnswerClick}
             eventProps={{ location, test_type: practice.testType, week: practice.publishedDate }}
             className="button button-outline button-lg shrink-0 justify-center"
