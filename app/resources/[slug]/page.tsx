@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { SATMathLearningCenter } from "@/components/resources/sat-math-learning-center"
 import { isTermActive } from "@/lib/program-retirement"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
 import Link from "next/link"
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-export default async function ResourcePage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ResourcePage({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ edition?: string | string[] }> }) {
   const { slug } = await params
   const resource = getResource(slug)
   if (!resource) notFound()
@@ -57,6 +58,83 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
   const updated = resource.dateModified ?? resource.datePublished
   const url = `${SITE_URL}/resources/${resource.slug}`
 
+  const mathCenter = slug === "digital-sat-math-practice"
+  const satEnrollment = resource.category === "Digital SAT" && isTermActive("winter") && (
+    <section aria-labelledby="sat-winter-enrollment-title" className="mt-8 rounded-xl border border-gold/50 bg-warm p-5 sm:p-6">
+      <p className="text-xs font-extrabold uppercase tracking-wider text-brand">Winter 2027 · Digital SAT classes</p>
+      <h2 id="sat-winter-enrollment-title" className="mt-1 text-xl font-extrabold text-navy">
+        Turn SAT practice into a structured study plan
+      </h2>
+      <p className="mt-2 text-sm leading-relaxed text-ink">
+        Live online weekday and in-person Astoria weekend Digital SAT preparation.
+        Small groups of up to 12 students, with Math and Reading &amp; Writing practice.
+      </p>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <TrackedLink
+          href="/digital-sat-prep"
+          event={EVENTS.digitalSatCtaClick}
+          eventProps={{ location: `resource_${resource.slug}_winter_2027` }}
+          className="button button-gold"
+        >
+          Explore Digital SAT Classes <ArrowUpRight size={15} aria-hidden="true" />
+        </TrackedLink>
+        <TrackedLink
+          href="/enroll-2027"
+          event={EVENTS.programCtaClick}
+          eventProps={{ location: `resource_${resource.slug}_winter_2027`, cta: "winter_enrollment" }}
+          className="button button-outline"
+        >
+          Winter 2027 Enrollment
+        </TrackedLink>
+      </div>
+    </section>
+    )
+  const resourceSections = resource.sections.map((section) => (
+    <section key={section.heading}>
+      <h2 className="text-2xl font-extrabold tracking-tight text-navy">{section.heading}</h2>
+      <BlockContent block={section} />
+      {section.subsections?.map((sub) => (
+        <div key={sub.heading} className="mt-6">
+          <h3 className="text-lg font-extrabold text-navy">{sub.heading}</h3>
+          <BlockContent block={sub} />
+        </div>
+      ))}
+    </section>
+  ))
+
+  const diagnostic = (
+    <div className="border border-line border-t-4 border-t-gold bg-warm p-6">
+      <p className="text-lg font-extrabold text-navy">Find out where your student stands</p>
+      <p className="mt-2 text-sm leading-relaxed text-subtle">
+        A free {resource.category} diagnostic at our Astoria location shows strengths, gaps, and a realistic plan.
+      </p>
+      <TrackedLink
+        href={`${programHref}#diagnostic`}
+        event={isShsat ? EVENTS.shsatCtaClick : EVENTS.digitalSatCtaClick}
+        eventProps={{ location: `resource_${resource.slug}` }}
+        className="button button-gold mt-5 w-full justify-center"
+      >
+        Book a Free Diagnostic <ArrowUpRight size={16} aria-hidden="true" />
+      </TrackedLink>
+      <div className="mt-4">
+        <CallTextLinks location={`resource_${resource.slug}`} />
+      </div>
+    </div>
+  )
+  const relatedGuides = related.length > 0 && (
+    <nav aria-label="Related guides" className="border border-line p-6">
+      <p className="text-xs font-extrabold uppercase tracking-wider text-subtle">More {resource.category} guides</p>
+      <ul className="mt-4 flex flex-col gap-3">
+        {related.map((r) => (
+          <li key={r.slug}>
+            <Link href={`/resources/${r.slug}`} className="font-bold leading-snug text-navy hover:text-brand">
+              {r.cardTitle ?? r.title}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
   return (
     <>
       <Breadcrumbs
@@ -65,6 +143,16 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
           { label: resource.title, href: `/resources/${resource.slug}` },
         ]}
       />
+      {mathCenter ? (
+        <SATMathLearningCenter searchParams={searchParams} enrollment={satEnrollment}>
+          <div className="flex flex-col gap-6">{resourceSections}</div>
+          <div className="mt-6 space-y-4">
+            {relatedGuides}
+            {diagnostic}
+            <ResourceNextSteps category={resource.category} />
+          </div>
+        </SATMathLearningCenter>
+      ) : (
       <article className="bg-white py-14 md:py-20">
         <div className="container grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
           <div className="max-w-2xl">
@@ -92,36 +180,7 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
               <p className="text-pretty text-lg leading-relaxed text-subtle">{resource.description}</p>
             )}
             </div>
-            {resource.category === "Digital SAT" && isTermActive("winter") && (
-              <section aria-labelledby="sat-winter-enrollment-title" className="mt-8 rounded-xl border border-gold/50 bg-warm p-5 sm:p-6">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-brand">Winter 2027 · Digital SAT classes</p>
-                <h2 id="sat-winter-enrollment-title" className="mt-1 text-xl font-extrabold text-navy">
-                  Turn SAT practice into a structured study plan
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-ink">
-                  Live online weekday and in-person Astoria weekend Digital SAT preparation.
-                  Small groups of up to 12 students, with Math and Reading &amp; Writing practice.
-                </p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <TrackedLink
-                    href="/digital-sat-prep"
-                    event={EVENTS.digitalSatCtaClick}
-                    eventProps={{ location: `resource_${resource.slug}_winter_2027` }}
-                    className="button button-gold"
-                  >
-                    Explore Digital SAT Classes <ArrowUpRight size={15} aria-hidden="true" />
-                  </TrackedLink>
-                  <TrackedLink
-                    href="/enroll-2027"
-                    event={EVENTS.programCtaClick}
-                    eventProps={{ location: `resource_${resource.slug}_winter_2027`, cta: "winter_enrollment" }}
-                    className="button button-outline"
-                  >
-                    Winter 2027 Enrollment
-                  </TrackedLink>
-                </div>
-              </section>
-            )}
+            {satEnrollment}
             {resource.slug === "shsat-math-practice" && (
               <section aria-labelledby="weekly-shsat-challenge-promo" className="mt-6 rounded-xl border-2 border-gold bg-[#FFF9E9] p-5 sm:p-6">
                 <p className="text-xs font-extrabold uppercase tracking-wider text-brand">New · Free weekly quiz</p>
@@ -160,59 +219,18 @@ export default async function ResourcePage({ params }: { params: Promise<{ slug:
                 </div>
               </section>
             )}
-            <div className="mt-10 flex flex-col gap-10">
-              {resource.sections.map((section) => (
-                <section key={section.heading}>
-                  <h2 className="text-2xl font-extrabold tracking-tight text-navy">{section.heading}</h2>
-                  <BlockContent block={section} />
-                  {section.subsections?.map((sub) => (
-                    <div key={sub.heading} className="mt-6">
-                      <h3 className="text-lg font-extrabold text-navy">{sub.heading}</h3>
-                      <BlockContent block={sub} />
-                    </div>
-                  ))}
-                </section>
-              ))}
-            </div>
+            <div className="mt-10 flex flex-col gap-10">{resourceSections}</div>
             {isShsat && <ShsatHelpCta location={`resource_${resource.slug}`} />}
             <ResourceNextSteps category={resource.category} />
           </div>
 
           <aside className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start" aria-label="Next steps">
-            <div className="border border-line border-t-4 border-t-gold bg-warm p-6">
-              <p className="text-lg font-extrabold text-navy">Find out where your student stands</p>
-              <p className="mt-2 text-sm leading-relaxed text-subtle">
-                A free {resource.category} diagnostic at our Astoria location shows strengths, gaps, and a realistic plan.
-              </p>
-              <TrackedLink
-                href={`${programHref}#diagnostic`}
-                event={isShsat ? EVENTS.shsatCtaClick : EVENTS.digitalSatCtaClick}
-                eventProps={{ location: `resource_${resource.slug}` }}
-                className="button button-gold mt-5 w-full justify-center"
-              >
-                Book a Free Diagnostic <ArrowUpRight size={16} aria-hidden="true" />
-              </TrackedLink>
-              <div className="mt-4">
-                <CallTextLinks location={`resource_${resource.slug}`} />
-              </div>
-            </div>
-            {related.length > 0 && (
-              <nav aria-label="Related guides" className="border border-line p-6">
-                <p className="text-xs font-extrabold uppercase tracking-wider text-subtle">More {resource.category} guides</p>
-                <ul className="mt-4 flex flex-col gap-3">
-                  {related.map((r) => (
-                    <li key={r.slug}>
-                      <Link href={`/resources/${r.slug}`} className="font-bold leading-snug text-navy hover:text-brand">
-                        {r.cardTitle ?? r.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )}
+            {diagnostic}
+            {relatedGuides}
           </aside>
         </div>
       </article>
+      )}
       <JsonLd
         data={{
           "@context": "https://schema.org",
