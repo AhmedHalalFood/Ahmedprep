@@ -21,86 +21,66 @@ const groups: { category: Resource["category"]; title: string; href: string; cta
   { category: "Digital SAT", title: "Digital SAT resources", href: "/digital-sat-prep", cta: "Digital SAT Prep program" },
 ]
 
-const PRACTICE_SLUGS = ["shsat-math-practice", "shsat-ela-practice"]
+const PRACTICE_SLUGS = ["shsat-math-practice", "shsat-ela-practice", "digital-sat-math-practice", "digital-sat-reading-writing"]
 
 type CategoryLink = { label: string; href: string; note?: string }
 
 const CATEGORIES: { id: string; title: string; links: CategoryLink[] }[] = [
-  {
-    id: "practice-tests",
-    title: "Practice Tests",
-    links: [
-      { label: "SHSAT practice tests", href: "/shsat-practice-tests" },
-      { label: "Weekly SHSAT practice", href: "/weekly-practice" },
-      { label: "SHSAT Math practice", href: "/resources/shsat-math-practice" },
-      { label: "SHSAT ELA practice", href: "/resources/shsat-ela-practice" },
-      { label: "Digital SAT Math practice", href: "/resources/digital-sat-math-practice" },
-    ],
-  },
-  {
-    id: "free-tools",
-    title: "Free Tools",
-    links: [
-      { label: "SHSAT readiness quiz", href: toolPath("shsat-readiness-quiz") },
-      { label: "Digital SAT score goal planner", href: toolPath("digital-sat-score-planner") },
-      { label: "All free tools", href: "/tools" },
-    ],
-  },
-  {
-    id: "test-dates-guides",
-    title: "Test Dates & Guides",
-    links: [
-      { label: "SHSAT dates & deadline", href: toolPath("shsat-dates"), note: "Fall 2026 test cycle" },
-      { label: "SHSAT guide", href: "/resources/shsat-guide" },
-      { label: "Digital SAT guide", href: "/resources/digital-sat-guide" },
-      { label: "Digital SAT Reading & Writing", href: "/resources/digital-sat-reading-writing" },
-    ],
-  },
-  {
-    id: "free-sunday-classes",
-    title: "Free Sunday Zoom Classes",
-    links: [
-      { label: "SHSAT & Digital SAT free Zoom sessions", href: "/free-sunday-classes", note: "Schedule & RSVP" },
-      { label: "Free Sunday classes FAQ & updates", href: "/updates" },
-    ],
-  },
+  { id: "practice-tests", title: "SHSAT Resources", links: [
+    { label: "SHSAT practice tests", href: "/shsat-practice-tests" },
+    { label: "Weekly SHSAT practice", href: "/weekly-practice" },
+    { label: "SHSAT Math practice", href: "/resources/shsat-math-practice" },
+    { label: "SHSAT ELA practice", href: "/resources/shsat-ela-practice" },
+    { label: "SHSAT readiness quiz", href: toolPath("shsat-readiness-quiz") },
+    { label: "SHSAT dates & deadline", href: toolPath("shsat-dates"), note: "Fall 2026 test cycle" },
+    { label: "SHSAT guide", href: "/resources/shsat-guide" },
+  ] },
+  { id: "test-dates-guides", title: "Digital SAT Resources", links: [
+    { label: "SAT Math & Desmos strategies", href: "/resources/digital-sat-math-practice" },
+    { label: "SAT Reading & Writing", href: "/resources/digital-sat-reading-writing" },
+    { label: "SAT score goal planner", href: toolPath("digital-sat-score-planner") },
+    { label: "Digital SAT guide", href: "/resources/digital-sat-guide" },
+    { label: "SAT-version Desmos calculator", href: "https://www.desmos.com/testing/collegeboard/graphing" },
+    { label: "Official SAT practice questions", href: "https://satsuite.collegeboard.org/practice/student-question-bank" },
+    { label: "Official Bluebook practice tests", href: "https://bluebook.collegeboard.org/students/practice" },
+  ] },
 ]
 
 export default function ResourcesPage() {
-  const featured = RESOURCES.filter((r) => r.featured)
+  const featured = RESOURCES.filter((r) => r.featured && r.category === "SHSAT")
   const practiceGuides = PRACTICE_SLUGS.map((slug) => RESOURCES.find((r) => r.slug === slug)).filter(
     (r): r is Resource => Boolean(r),
   )
   return (
     <>
       <Breadcrumbs items={[{ label: "Resources", href: "/resources" }]} />
-      <section aria-labelledby="resources-title" className="border-b border-line bg-white py-14 md:py-20">
-        <div className="container max-w-3xl">
+      <section aria-labelledby="resources-title" className="border-b border-line bg-white py-6 md:py-8">
+        <div className="container">
           <p className="eyebrow blue">Resources</p>
-          <h1 id="resources-title" className="mt-3 text-balance text-4xl font-extrabold leading-tight tracking-tight text-navy md:text-5xl">
-            Know the test. Know the next step.
+          <h1 id="resources-title" className="mt-1 text-balance text-3xl font-extrabold leading-tight tracking-tight text-navy md:text-4xl">
+            Free SHSAT &amp; Digital SAT Resources
           </h1>
-          <p className="mt-5 text-pretty text-lg leading-relaxed text-subtle">
-            Practical guides for NYC families preparing for the SHSAT and the Digital SAT, written by the AhmedPrep team in Astoria, Queens.
+          <p className="mt-2 text-pretty text-base leading-relaxed text-subtle">
+            Practice questions, exam strategies and free academic tools.
           </p>
         </div>
       </section>
 
-      <section aria-labelledby="resource-categories-title" className="border-b border-line bg-warm py-12 md:py-16">
-        <div className="container flex flex-col gap-6">
+      <section aria-labelledby="resource-categories-title" className="border-b border-line bg-warm py-4 md:py-6">
+        <div className="container flex flex-col gap-3">
           <h2 id="resource-categories-title" className="text-2xl font-extrabold text-navy md:text-3xl">
-            Browse by category
+            Choose your exam
           </h2>
-          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {CATEGORIES.map((category) => (
-              <li key={category.id} id={category.id} className="flex scroll-mt-24 flex-col gap-4 border border-line bg-white p-5 md:p-6">
+          <ul className="grid gap-3 md:grid-cols-2">
+            {CATEGORIES.map((category, i) => (
+              <li key={category.id} id={category.id} className={`flex scroll-mt-24 flex-col gap-2 rounded-xl border border-line p-4 ${i === 0 ? "bg-blue-50" : "bg-emerald-50"}`}>
                 <h3 className="text-lg font-extrabold text-navy">{category.title}</h3>
                 <ul className="flex flex-col gap-1">
                   {category.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="flex min-h-11 items-center justify-between gap-3 border-b border-line py-2 text-sm font-semibold leading-snug text-ink transition-colors hover:text-brand"
+                        className="flex min-h-11 items-center justify-between gap-3 border-b border-line py-1 text-sm font-semibold leading-snug text-ink transition-colors hover:text-brand"
                       >
                         <span>
                           {link.label}
@@ -115,6 +95,11 @@ export default function ResourcesPage() {
             ))}
           </ul>
         </div>
+        <div id="free-tools" className="container mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm font-bold text-brand">
+          <Link href="/tools">All free tools</Link>
+          <Link id="free-sunday-classes" href="/free-sunday-classes">Free Sunday Zoom classes · Schedule &amp; RSVP</Link>
+          <Link href="/updates">Class updates &amp; FAQ</Link>
+        </div>
       </section>
 
       <Section
@@ -127,7 +112,7 @@ export default function ResourcesPage() {
         <ul className="grid gap-px border border-line bg-line md:grid-cols-2 lg:grid-cols-3">
           {featured.map((resource) => (
             <li key={resource.slug} className="bg-white">
-              <Link href={`/resources/${resource.slug}`} className="group flex h-full flex-col gap-3 p-6 transition-colors hover:bg-brand-soft md:p-8">
+              <Link href={`/resources/${resource.slug}`} className="group flex h-full flex-col gap-3 p-4 transition-colors hover:bg-brand-soft">
                 <p className="eyebrow blue">{resource.topic}</p>
                 <h3 className="text-balance text-xl font-extrabold leading-snug text-navy group-hover:text-brand">
                   {resource.cardTitle ?? resource.title}
@@ -145,14 +130,14 @@ export default function ResourcesPage() {
       <Section
         id="shsat-practice"
         tone="white"
-        eyebrow="SHSAT practice"
-        title="Practice SHSAT Math and ELA"
-        intro="Original practice questions with worked explanations, plus pacing and strategy for each section of the digital test."
+        eyebrow="Exam practice"
+        title="Practice SHSAT & Digital SAT"
+        intro="Practice questions, worked explanations and exam strategies."
       >
         <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
           {practiceGuides.map((resource) => (
             <li key={resource.slug} className="bg-white">
-              <Link href={`/resources/${resource.slug}`} className="group flex h-full flex-col gap-3 p-6 transition-colors hover:bg-brand-soft md:p-8">
+              <Link href={`/resources/${resource.slug}`} className="group flex h-full flex-col gap-3 p-4 transition-colors hover:bg-brand-soft">
                 <p className="eyebrow blue">{resource.topic}</p>
                 <h3 className="text-balance text-xl font-extrabold leading-snug text-navy group-hover:text-brand">{resource.title}</h3>
                 <p className="text-pretty leading-relaxed text-subtle">{resource.cardDescription ?? resource.description}</p>
@@ -164,7 +149,7 @@ export default function ResourcesPage() {
           ))}
         </ul>
         <Link href="/weekly-practice" className="text-link mt-8">
-          AhmedPrep Weekly Practice: a new SHSAT or Digital SAT question each week <ArrowUpRight size={15} aria-hidden="true" />
+          AhmedPrep Weekly Practice <ArrowUpRight size={15} aria-hidden="true" />
         </Link>
         <Link href="/shsat-practice-tests" className="text-link mt-3">
           Free SHSAT practice tests: official NYCPS digital tests and AhmedPrep practice <ArrowUpRight size={15} aria-hidden="true" />
@@ -176,7 +161,7 @@ export default function ResourcesPage() {
           <ul className="grid gap-px border border-line bg-line md:grid-cols-2">
             {RESOURCES.filter((r) => r.category === group.category && !r.featured).map((resource) => (
               <li key={resource.slug} className="bg-white">
-                <Link href={`/resources/${resource.slug}`} className="group flex h-full flex-col gap-3 p-6 transition-colors hover:bg-brand-soft md:p-8">
+                <Link href={`/resources/${resource.slug}`} className="group flex h-full flex-col gap-3 p-4 transition-colors hover:bg-brand-soft">
                   <h2 className="text-xl font-extrabold text-navy group-hover:text-brand">{resource.title}</h2>
                   <p className="leading-relaxed text-subtle">{resource.description}</p>
                   <span className="mt-auto inline-flex items-center gap-1 pt-2 text-xs font-extrabold uppercase tracking-wider text-brand">
