@@ -24,6 +24,12 @@ These five principles govern all AhmedPrep website pages, student and parent com
 
 Before release, evaluate all five principles alongside the existing academic, technical, accessibility, and owner-approval requirements. This standard supplements the approved master plan and does not change program policies or authorize publication.
 
+### Exam-specific resource navigation (December 2, 2026)
+
+- Digital SAT-specific links must lead directly to Digital SAT content, and SHSAT-specific links must lead directly to SHSAT content. Shared resource directories must clearly distinguish the two exams.
+- Verify destination content, not only link labels. Test links on desktop and mobile before release, including practice, quizzes, score tools, archives, related guides and calls to action.
+- Do not advertise unreleased or unverified practice as available. Distinguish independent SAT-aligned material from official College Board resources; never guarantee scores.
+
 ## Twelve approved cohort formats
 
 | Season | Exam | Days, hours ET | First / last regular class | Meetings | Instructional hours | Regular tuition |
