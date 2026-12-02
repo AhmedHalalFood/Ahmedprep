@@ -43,6 +43,11 @@
   border-color: var(--line);
 }
 
+/* The unlayered `*` rule above outranks Tailwind's layered border-color utilities, so the Careers notice sets its accent here. */
+.careers-notice {
+  border-left-color: var(--gold);
+}
+
 html {
   scroll-behavior: smooth;
 }

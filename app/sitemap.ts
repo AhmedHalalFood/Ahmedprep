@@ -5,6 +5,7 @@ import type { MetadataRoute } from "next"
 // prerendered robots.txt and updates/feed.xml routes.
 export const revalidate = 3600
 import { SITE_URL } from "@/lib/business"
+import { CAREERS_PATH, CAREER_OPENINGS, careerPath } from "@/lib/careers"
 import { RESOURCES } from "@/lib/resources"
 import { SAT_INTENSIVE_PATH, isSatIntensiveEnrollmentOpen } from "@/lib/sat-final-intensive"
 import { INTENSIVE_PATH, isIntensivePromoActive } from "@/lib/shsat-intensive"
@@ -30,6 +31,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/tools", priority: 0.7 },
     ...FREE_TOOLS.map((t) => ({ path: toolPath(t.slug), priority: 0.6 })),
     { path: "/about", priority: 0.6 },
+    { path: CAREERS_PATH, priority: 0.5 },
+    ...CAREER_OPENINGS.map((o) => ({ path: careerPath(o.slug), priority: 0.4 })),
     { path: "/contact", priority: 0.6 },
     { path: "/referral", priority: 0.4 },
   ]

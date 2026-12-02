@@ -21,6 +21,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Free Diagnostic", href: "/free-diagnostic" },
   { label: "Free Resources", href: "/resources" },
   { label: "About", href: "/about" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
   ...(STUDENT_PORTAL_URL ? [{ label: "Student Login", href: STUDENT_PORTAL_URL }] : []),
 ]
