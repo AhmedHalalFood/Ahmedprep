@@ -10,7 +10,7 @@ const PROGRAMS = [
     eyebrow: "SHSAT · Math + ELA",
     title: "Winter SHSAT Foundation",
     description:
-      "Builds core SHSAT Math and ELA skills step by step. Your child starts with a diagnostic assessment, practices with increasingly challenging exam-style questions, and you receive regular progress updates throughout the term.",
+      "Builds core SHSAT Math and ELA skills step by step. Your child starts with a diagnostic, then works through increasingly challenging exam-style questions, with regular progress updates for parents.",
     syllabusHref: "/syllabi/2027/Winter%20SHSAT%20syllabus.pdf",
     syllabusLabel: "Winter 2027 SHSAT",
     curriculumHref: "/shsat-prep#shsat-pathway",
@@ -26,7 +26,7 @@ const PROGRAMS = [
     eyebrow: "Digital SAT · Math + Reading & Writing",
     title: "Winter Digital SAT Mastery",
     description:
-      "An integrated Math and Reading & Writing program built around the Digital SAT format. Students begin with a diagnostic, work through timed practice, and build toward the 1600 Challenge, with clear progress reporting for parents.",
+      "Integrated Math and Reading & Writing built around the Digital SAT format. Students start with a diagnostic, then build through timed practice toward the 1600 Challenge, with clear progress reporting for parents.",
     syllabusHref: "/syllabi/2027/Winter%20Digital%20SAT%20syllabus.pdf",
     syllabusLabel: "Winter 2027 Digital SAT",
     curriculumHref: "/digital-sat-prep#sat-mastery",
@@ -59,9 +59,9 @@ export function WinterCurriculumCards() {
         </p>
       </div>
 
-      <ul className="grid gap-4 md:grid-cols-2">
+      <ul className="grid gap-4 lg:grid-cols-2 lg:grid-rows-[auto_auto_auto]">
         {PROGRAMS.map((p) => (
-          <li key={p.id} className={`flex h-full flex-col gap-5 rounded-2xl border p-5 shadow-sm sm:p-6 ${p.card}`}>
+          <li key={p.id} className={`flex flex-col gap-5 rounded-2xl border p-5 shadow-sm sm:p-6 lg:row-span-3 lg:grid lg:grid-rows-subgrid ${p.card}`}>
             <div className="flex flex-col gap-2">
               <p className={`text-xs font-extrabold uppercase tracking-widest ${p.accent}`}>{p.eyebrow}</p>
               <h4 className="text-balance text-xl font-extrabold leading-tight text-navy">{p.title}</h4>
@@ -77,7 +77,7 @@ export function WinterCurriculumCards() {
               ))}
             </dl>
 
-            <div className="mt-auto flex flex-col gap-2 sm:flex-row">
+            <div className="flex w-full flex-col gap-2 sm:flex-row lg:self-end">
               <TrackedLink
                 href={p.syllabusHref}
                 target="_blank"
@@ -85,16 +85,16 @@ export function WinterCurriculumCards() {
                 event={EVENTS.programCtaClick}
                 eventProps={{ location: "home_programs_preview", cta: p.syllabusCta }}
                 aria-label={`Parent Syllabus (PDF): ${p.syllabusLabel}, opens in new tab`}
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-navy px-4 text-sm font-extrabold text-primary-foreground shadow-sm transition-colors hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-navy px-4 text-sm font-extrabold text-primary-foreground! shadow-sm transition-colors hover:bg-brand hover:text-primary-foreground! focus-visible:bg-brand focus-visible:text-primary-foreground! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
-                <FileText size={18} aria-hidden="true" />
+                <FileText size={18} aria-hidden="true" className="shrink-0 text-current" />
                 Parent Syllabus (PDF)
               </TrackedLink>
               <TrackedLink
                 href={p.curriculumHref}
                 event={EVENTS.programCtaClick}
                 eventProps={{ location: "home_programs_preview", cta: p.curriculumCta }}
-                className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg border bg-card px-4 text-sm font-extrabold text-navy transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${p.secondary}`}
+                className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg border bg-card px-4 text-sm font-extrabold text-navy! transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${p.secondary}`}
               >
                 Explore Curriculum
                 <ArrowRight size={16} aria-hidden="true" />
