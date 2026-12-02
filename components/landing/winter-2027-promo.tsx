@@ -58,7 +58,7 @@ export function Winter2027Promo() {
               </span>
               <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#85D6AE] bg-[#DCFCE7] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#11603A]">
                 <span className="h-2 w-2 shrink-0 rounded-full bg-[#159957]" aria-hidden="true" />
-                Enrollment Open Now
+                Enrollment Open
               </span>
             </div>
           <div className="space-y-2">
@@ -67,7 +67,13 @@ export function Winter2027Promo() {
             </h1>
             <BrandMotto tone="dark" size="lg" className="py-1" />
             <p className="text-pretty text-sm leading-relaxed text-cream/85 sm:text-base">
-              Mr. Ahmed, our founder, leads our academic programs and teaches both Winter weekend cohorts himself. To accommodate Ramadan observance, qualified AhmedPrep instructors are planned to teach weekday classes during February and March 2027 under his academic guidance. Winter classes meet in person in Astoria, except weekday Digital SAT, which is live online.
+              Founder Mr. Ahmed teaches both Winter weekend cohorts himself.
+            </p>
+            <p className="text-pretty text-sm leading-relaxed text-cream/85">
+              For Ramadan, qualified instructors are planned for February–March weekday classes under his academic guidance.
+            </p>
+            <p className="text-sm font-semibold leading-snug text-cream">
+              In person in Astoria · Weekday Digital SAT live on Zoom
             </p>
           </div>
           </div>
@@ -107,8 +113,8 @@ export function Winter2027Promo() {
             <span className="text-4xl font-black leading-none tracking-tight sm:text-5xl">{dollars(foundingOfferOpen ? founding : price.regular)}</span>
             {foundingOfferOpen && <span className="pb-1 text-sm text-navy/75">Regular <span className="line-through">{dollars(price.regular)}</span></span>}
           </div>
-          <p className="mt-2 text-sm font-semibold text-navy">For {shsatOpen && satOpen ? "SHSAT or Digital SAT" : shsatOpen ? "SHSAT" : "Digital SAT"} · {cohort.hours} hours of instruction{foundingOfferOpen && ` · ${dollars(founding / cohort.hours)}/hour`}</p>
-          <div className={`mt-3 grid gap-2 border-y border-navy/15 py-2 text-sm ${shsatOpen && satOpen ? "grid-cols-2" : "grid-cols-1"}`}>
+          <p className="mt-2 text-sm font-semibold text-navy">{shsatOpen && satOpen ? "SHSAT or Digital SAT" : shsatOpen ? "SHSAT" : "Digital SAT"} · {cohort.hours} hours{foundingOfferOpen && ` · ${dollars(founding / cohort.hours)}/hour`}</p>
+          <div className={`mt-2 grid gap-2 border-y border-navy/15 py-2 text-sm ${shsatOpen && satOpen ? "grid-cols-2" : "grid-cols-1"}`}>
             {shsatOpen && <div className="rounded-lg border border-[#B7D5E7] bg-[#E8F2FA] px-3 py-2">
               <p className="font-extrabold text-[#174D7C]">SHSAT Prep</p>
               <p className="text-xs font-medium text-[#375C79]">Math + ELA</p>
@@ -121,11 +127,11 @@ export function Winter2027Promo() {
           {foundingOfferOpen ? <p className="mt-3 flex items-start gap-2 text-xs font-medium leading-snug text-navy sm:text-sm">
             <Check size={16} className="mt-0.5 shrink-0 text-[#087850]" aria-hidden="true" />
             <span>
-              For the first {FOUNDING_SEATS_PER_COHORT} fully paid students per class.
+              First {FOUNDING_SEATS_PER_COHORT} fully paid students per class, subject to availability.
               <strong className="block font-extrabold"> Pay in full by {deadline}, {DEADLINE_TIME_LABEL}.</strong>
             </span>
           </p> : <p className="mt-3 text-sm font-semibold text-navy">Founding-family discount period has ended. Regular tuition applies; full payment is required before enrollment is confirmed.</p>}
-          <div className="relative z-10 mt-4 flex flex-col gap-2 border-t border-navy/15 pt-3 sm:flex-row">
+          <div className="relative z-10 mt-3 flex flex-col gap-2 border-t border-navy/15 pt-3 sm:flex-row">
             <TrackedLink
               href="/enroll-2027"
               event={EVENTS.programCtaClick}
