@@ -4,7 +4,6 @@ import { createElement, Fragment, useEffect, useRef, useState } from "react"
 import {
   DIGITAL_SAT_CHOICE_LETTERS,
   DIGITAL_SAT_QUIZ_MINUTES,
-  SAT_MATH_DOMAINS,
   digitalSATSecondsRemaining,
   scoreDigitalSATAttempt,
   isDigitalSATAnswerCorrect,
@@ -25,13 +24,6 @@ function QuizContent({ text }: { text: QuizText }) {
       {typeof part === "string" ? part : createElement("math", null, renderMath(part.math))}
     </Fragment>
   ))
-}
-
-const domainPractice: Record<(typeof SAT_MATH_DOMAINS)[number], string> = {
-  Algebra: "Set up the equations and check whether the problem asks for a variable or an expression.",
-  "Advanced Math": "Use function structure, then check roots against the original constraints.",
-  "Problem-Solving and Data Analysis": "Write down the eligible group or total before calculating a share.",
-  "Geometry and Trigonometry": "Label the diagram and distinguish the given lengths from the requested measure.",
 }
 
 const duration = DIGITAL_SAT_QUIZ_MINUTES * 60
@@ -129,18 +121,33 @@ export function DigitalSATWeeklyQuiz({ edition }: { edition: DigitalSATEdition }
           <h2 ref={results} tabIndex={-1} id="digital-sat-score" className="mt-2 scroll-mt-24 text-3xl font-extrabold text-navy">
             {score.correct} / {total} correct ({score.percentage}%)
           </h2>
-          <ul className={mathOnly ? "mt-3 grid gap-3 font-semibold text-ink sm:grid-cols-2" : "mt-2 flex flex-wrap gap-x-4 font-semibold text-ink"}>
-            {score.sections.map(({ section, correct, total: sectionTotal }) => (
-              <li key={section}>
-                {section}: {correct} / {sectionTotal}
-                {mathOnly && correct < sectionTotal && section !== "Math" && section !== "Reading & Writing" && (
-                  <p className="mt-1 text-sm font-normal leading-relaxed">{domainPractice[section]}</p>
-                )}
-              </li>
-            ))}
-          </ul>
-          {mathOnly && (
-            <p className="mt-3 text-sm text-ink">For your next practice session, start with the domains where you missed questions. Review the worked solutions below and retry those problems without looking at the answer.</p>
+          {mathOnly ? (
+            <section className="mt-4" aria-labelledby="sat-domain-performance">
+              <h3 id="sat-domain-performance" className="text-sm font-bold text-navy">Domain performance</h3>
+              <ul className="mt-1 divide-y divide-line text-sm text-ink">
+                {score.sections.map(({ section, correct, total: domainTotal }) => {
+                  const firstMissed = edition.questions.findIndex((question) =>
+                    question.domain === section && !isDigitalSATAnswerCorrect(question, answers[question.id]))
+                  return (
+                    <li key={section} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-1 py-2">
+                      <span className="font-semibold">{section}</span>
+                      <span className="text-right font-bold tabular-nums">{correct} / {domainTotal}<span className="sr-only"> correct</span></span>
+                      {firstMissed >= 0 && (
+                        <a href={`#sat-review-${firstMissed + 1}`} className="text-link w-fit" aria-label={`Review question ${firstMissed + 1} in ${section}`}>
+                          Review question {firstMissed + 1}
+                        </a>
+                      )}
+                    </li>
+                  )
+                })}
+              </ul>
+            </section>
+          ) : (
+            <ul className="mt-2 flex flex-wrap gap-x-4 font-semibold text-ink">
+              {score.sections.map(({ section, correct, total: sectionTotal }) => (
+                <li key={section}>{section}: {correct} / {sectionTotal}</li>
+              ))}
+            </ul>
           )}
           <button type="button" onClick={reset} className="button button-outline mt-4">Retake this challenge</button>
         </section>
@@ -163,7 +170,7 @@ export function DigitalSATWeeklyQuiz({ edition }: { edition: DigitalSATEdition }
           {edition.questions.map((question, index) => {
             if (mathOnly && !submitted && active !== index) return null
             return (
-              <li key={question.id} className="min-w-0 rounded-xl border border-line bg-white p-3.5 sm:p-6">
+              <li key={question.id} id={submitted && mathOnly ? `sat-review-${index + 1}` : undefined} tabIndex={submitted && mathOnly ? -1 : undefined} className="min-w-0 scroll-mt-24 rounded-xl border border-line bg-white p-3.5 sm:p-6">
                 <fieldset disabled={submitted} className="min-w-0" aria-describedby={`sat-prompt-${index}`}>
                   <legend ref={mathOnly && !submitted ? questionHeading : undefined} tabIndex={mathOnly ? -1 : undefined} className="text-xs font-extrabold uppercase tracking-wider text-brand">
                     Question {index + 1} · {"domain" in question ? question.domain : question.section} · {question.topic}
@@ -235,8 +242,9 @@ export function DigitalSATWeeklyQuiz({ edition }: { edition: DigitalSATEdition }
                       <>
                         <p><strong>Common trap. </strong><QuizContent text={question.trap} /></p>
                         <p><strong>Memory cue. </strong><QuizContent text={question.mnemonic} /></p>
+                        <p className="rounded-lg border-l-4 border-gold bg-warm p-3 text-navy"><strong>Fastest reliable method. </strong><QuizContent text={question.strategy} /></p>
                         <details className="rounded-lg border border-line px-3 open:pb-3">
-                          <summary className="cursor-pointer py-2.5 font-bold text-navy">Check with Desmos</summary>
+                          <summary className="cursor-pointer py-2.5 font-bold text-navy">Verify with Desmos</summary>
                           <ol className="space-y-1">
                             {question.desmos.input.map((input) => (
                               <li key={input}><code className="block break-words rounded bg-warm px-2 py-1 text-navy">{input}</code></li>
@@ -246,7 +254,7 @@ export function DigitalSATWeeklyQuiz({ edition }: { edition: DigitalSATEdition }
                         </details>
                       </>
                     )}
-                    <p className="rounded-lg border-l-4 border-gold bg-warm p-3 text-navy"><strong>AhmedPrep strategy: </strong><QuizContent text={question.strategy} /></p>
+                    {!mathOnly && <p className="rounded-lg border-l-4 border-gold bg-warm p-3 text-navy"><strong>AhmedPrep strategy: </strong><QuizContent text={question.strategy} /></p>}
                   </div>
                 )}
               </li>
