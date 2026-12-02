@@ -12,7 +12,8 @@ const PROGRAMS = [
     description:
       "Builds core SHSAT Math and ELA skills step by step. Your child starts with a diagnostic, then works through increasingly challenging exam-style questions, with regular progress updates for parents.",
     syllabusHref: "/syllabi/2027/Winter%20SHSAT%20syllabus.pdf",
-    syllabusLabel: "Winter 2027 SHSAT",
+    syllabusButton: "Winter SHSAT Syllabus (PDF)",
+    curriculumButton: "Explore Winter SHSAT Curriculum",
     curriculumHref: "/shsat-prep#shsat-pathway",
     curriculumCta: "winter_shsat_curriculum",
     syllabusCta: "winter_shsat_syllabus_pdf",
@@ -28,7 +29,8 @@ const PROGRAMS = [
     description:
       "Integrated Math and Reading & Writing built around the Digital SAT format. Students start with a diagnostic, then build through timed practice toward the 1600 Challenge, with clear progress reporting for parents.",
     syllabusHref: "/syllabi/2027/Winter%20Digital%20SAT%20syllabus.pdf",
-    syllabusLabel: "Winter 2027 Digital SAT",
+    syllabusButton: "Winter Digital SAT Syllabus (PDF)",
+    curriculumButton: "Explore Winter Digital SAT Curriculum",
     curriculumHref: "/digital-sat-prep#sat-mastery",
     curriculumCta: "winter_sat_curriculum",
     syllabusCta: "winter_sat_syllabus_pdf",
@@ -77,27 +79,27 @@ export function WinterCurriculumCards() {
               ))}
             </dl>
 
-            <div className="flex w-full flex-col gap-2 sm:flex-row lg:self-end">
+            <div className="flex w-full flex-col gap-2 lg:self-end">
               <TrackedLink
                 href={p.syllabusHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 event={EVENTS.programCtaClick}
                 eventProps={{ location: "home_programs_preview", cta: p.syllabusCta }}
-                aria-label={`Parent Syllabus (PDF): ${p.syllabusLabel}, opens in new tab`}
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg bg-navy px-4 text-sm font-extrabold text-primary-foreground! shadow-sm transition-colors hover:bg-brand hover:text-primary-foreground! focus-visible:bg-brand focus-visible:text-primary-foreground! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                aria-label={`${p.syllabusButton}, opens in new tab`}
+                className="inline-flex min-h-16 sm:min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-navy px-4 py-3 text-center text-sm leading-tight sm:leading-snug font-extrabold text-primary-foreground! shadow-sm transition-colors hover:bg-brand hover:text-primary-foreground! focus-visible:bg-brand focus-visible:text-primary-foreground! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 <FileText size={18} aria-hidden="true" className="shrink-0 text-current" />
-                Parent Syllabus (PDF)
+                {p.syllabusButton}
               </TrackedLink>
               <TrackedLink
                 href={p.curriculumHref}
                 event={EVENTS.programCtaClick}
                 eventProps={{ location: "home_programs_preview", cta: p.curriculumCta }}
-                className={`inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-lg border bg-card px-4 text-sm font-extrabold text-navy! transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${p.secondary}`}
+                className={`inline-flex min-h-16 sm:min-h-12 w-full items-center justify-center gap-2 rounded-lg border bg-card px-4 py-3 text-center text-sm leading-tight sm:leading-snug font-extrabold text-navy! transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${p.secondary}`}
               >
-                Explore Curriculum
-                <ArrowRight size={16} aria-hidden="true" />
+                {p.curriculumButton}
+                <ArrowRight size={18} aria-hidden="true" className="shrink-0" />
               </TrackedLink>
             </div>
           </li>
