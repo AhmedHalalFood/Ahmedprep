@@ -27,7 +27,7 @@ export const pilotQuestions: SatQuestion[] = [
     "tip": "Desmos: graph y = −3x + 17 and y = 26; read the intersection."
   },
   {
-    "domain": "Algebra",
+    "domain": "Problem-Solving and Data Analysis",
     "prompt": "A store raises a price by 25% and then reduces the new price by 20%. The final price is $180. What was the original price?",
     "options": [
       "$172",
@@ -112,7 +112,7 @@ export const pilotQuestions: SatQuestion[] = [
     "tip": "Square the sum and subtract twice the product. No factoring required."
   },
   {
-    "domain": "Problem-Solving and Data Analysis",
+    "domain": "Advanced Math",
     "prompt": "A quantity increases by 20% every year. After two years it is 432. What was its initial value?",
     "answer": "300",
     "solution": "Initial value × 1.2² = 432; divide by 1.44 to get 300.",
