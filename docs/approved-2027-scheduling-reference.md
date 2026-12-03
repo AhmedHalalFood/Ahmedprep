@@ -34,7 +34,13 @@ Before release, assess work against all five principles and the academic, techni
 
 ### Academic publication identity
 
-Use the approved [Winter SHSAT syllabus](../public/syllabi/2027/Winter%20SHSAT%20syllabus.pdf) and [Winter Digital SAT syllabus](../public/syllabi/2027/Winter%20Digital%20SAT%20syllabus.pdf) as the official visual references for academic PDFs. Match the relevant syllabus for branding, typography, headers, footers, margins, and page numbering. Use textbook-quality mathematical notation and sharp, embedded vector fonts. Use the relevant syllabus as the layout template, matching its Lato hierarchy, wordmark, colors and section rules. Use compact title blocks, consistent page numbering, and two columns for short parallel content. Keep long equations and complex worked examples full-width. Include mathematically accurate vector graphs where they clarify the method. Verify embedded fonts, searchable text, PDF bookmarks, legible equations and complete content on rendered pages.
+Apply this standard to every current and future AhmedPrep academic publication, including SHSAT and Digital SAT syllabi, handbooks, workbooks, worksheets, quizzes, mock exams and answer keys. Keep the official AhmedPrep name and motto consistent across AhmedPrep.com and its academic resources.
+
+- Set **AhmedPrep** in institutional red `#A6192E`. Set **World-Class Prep at an Affordable Price.** directly below it, left-aligned in the same red. Use navy `#0D2D4D` for academic titles and section headings.
+- Use Lato in the hierarchy established by the approved Winter [SHSAT](../public/syllabi/2027/Winter%20SHSAT%20syllabus.pdf) and [Digital SAT](../public/syllabi/2027/Winter%20Digital%20SAT%20syllabus.pdf) print syllabi. The color and wordmark placement specified here govern when earlier editions differ.
+- Use a clean white page, fine red horizontal rules, consistent margins and page numbering. Keep headings and spacing compact. Use two columns where they improve the layout and give long equations and complex worked examples the width they need. Avoid oversized banners and decorative elements.
+- Embed scalable fonts and use professionally typeset mathematical notation. Keep text searchable. Render equations, graphs, diagrams, borders and rules as vector elements. Never rasterize text or equations.
+- Before approval, check the PDF for embedded fonts, sharp type and linework at high magnification, correct page numbering and margins, complete mathematical content, and bookmarks where they help navigation. Submit the revised PDF for visual approval before publishing.
 
 ### Academic governance
 
