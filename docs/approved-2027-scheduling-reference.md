@@ -68,10 +68,10 @@ Status describes the scope listed in each row. **Completed** means the stated wo
 
 | Initiative | Current status |
 | --- | --- |
-| Digital SAT Math 800 Learning Center | **Completed and approved.** The base resource is live. Subsequent visual refinements are completed locally and pending owner review. |
+| Digital SAT Math 800 Learning Center | **Completed and approved.** The base resource is live. PR #132 visual refinements received owner approval on December 3, 2026, subject to release verification. |
 | Weekly Math 800 challenges | **Completed and approved** for the quiz system and first edition. The first edition is scheduled for December 7, 2026 at midnight Eastern Time. Future editions require individual academic review. |
-| Desmos Mastery Academy with 32 instructional techniques | **Completed locally, pending academic review.** The expanded curriculum and exercises are available in the review preview. |
-| Free printable academic library | **Completed as review drafts, pending approval.** The Desmos handbook and workbook are the initial student titles. The instructor key stays separate. **Proposed:** extend the library after the initial release. |
+| Desmos Mastery Academy with 32 instructional techniques | **Academically approved.** Mr. Ahmed approved curriculum revision `89343c1` and its revised print editions on December 3, 2026. |
+| Free printable academic library | **Approved for production subject to successful verification.** Publish the 19-page Digital SAT Desmos Mastery Handbook and 15-page Desmos Mastery Student Workbook as free direct downloads. Both include the approved institutional signature, two-page quick reference, and vector graphs. The 13-page Instructor Answer Key remains private. **Proposed:** extend the library after the initial release. |
 | Independent Bluebook-style testing tools | **Proposed.** Develop original AhmedPrep tools that teach the digital test format and clearly identify official College Board tools and materials. |
 | Reading & Writing 800 Learning Center | **Proposed.** Existing approved Reading & Writing resources remain available. |
 | Full-length Digital SAT 1600 Testing Center | **Proposed.** Build original full-length practice while preserving approved program mock-exam policies. |
