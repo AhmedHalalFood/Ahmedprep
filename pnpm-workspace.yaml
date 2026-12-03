@@ -3,3 +3,4 @@ overrides:
   autoprefixer>browserslist: 4.28.7
   postcss>source-map-js: 1.2.2
   baseline-browser-mapping: 2.11.0
+  browserslist>electron-to-chromium: 1.5.497
