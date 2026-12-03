@@ -3,6 +3,7 @@ import Link from "next/link"
 import localFont from "next/font/local"
 import { connection } from "next/server"
 import { ArrowUpRight, ChartLine, ChevronDown, ClipboardList } from "lucide-react"
+import { PdfViewLink } from "@/components/pdf-view-link"
 import { DigitalSATWeeklyQuiz } from "@/components/weekly-practice/digital-sat-weekly-quiz"
 import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, isReadyEdition, SAT_MATH_DOMAINS, SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
 import { SATDesmosMasteryAcademy } from "@/components/resources/sat-desmos-mastery-academy"
@@ -54,7 +55,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
             <a href="#weekly-challenge" className="button-gold inline-flex min-h-11 items-center justify-center rounded-md px-2 py-2 text-center text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">Weekly Math Challenge</a>
             <a href="#desmos-academy" className={resourceLinkClass}>Desmos Mastery Academy</a>
             {studentPublications.map(({ filename, navigationLabel }) => (
-              <a key={filename} href={desmosPdfPath(filename)} download className={resourceLinkClass}>{navigationLabel}</a>
+              <PdfViewLink key={filename} href={desmosPdfPath(filename)} label={navigationLabel} className={resourceLinkClass}>{navigationLabel}</PdfViewLink>
             ))}
           </nav>
         </div>
@@ -142,11 +143,24 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
         <section id="desmos-printables" aria-labelledby="desmos-printables-heading" className="scroll-mt-24 rounded-xl border border-line bg-white px-4 py-3 sm:px-6">
           <h2 id="desmos-printables-heading" className="text-lg font-extrabold text-navy">Free printable Desmos resources</h2>
           {studentPublications.length ? (
-            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-              {studentPublications.map(({ title, filename }) => (
-                <li key={filename}><a className="text-link" href={desmosPdfPath(filename)} download>{title} (PDF)</a></li>
-              ))}
-            </ul>
+            <>
+              <ul className="mt-2 grid gap-3 sm:grid-cols-2">
+                {studentPublications.map(({ title, filename }) => (
+                  <li key={filename} className="min-w-0">
+                    <h3 className="text-sm font-bold text-navy">{title}</h3>
+                    <div className="mt-1 flex flex-wrap gap-2">
+                      <PdfViewLink href={desmosPdfPath(filename)} label={`View PDF: ${title}`} className={resourceLinkClass}>
+                        View PDF
+                      </PdfViewLink>
+                      <a href={desmosPdfPath(filename)} download aria-label={`Download PDF: ${title}`} className={resourceLinkClass}>
+                        Download PDF
+                      </a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-sm text-subtle"><strong>Print:</strong> Open the PDF and choose Print in the viewer or your device’s share menu.</p>
+            </>
           ) : (
             <p className="mt-1 text-sm text-subtle">The handbook and student workbook will be available here after academic approval.</p>
           )}
