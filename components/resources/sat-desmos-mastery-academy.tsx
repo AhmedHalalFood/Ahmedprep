@@ -117,7 +117,7 @@ function Activities() {
   )
 }
 
-export function SATDesmosMasteryAcademy() {
+export function SATDesmosMasteryAcademy({ reviewer }: { reviewer?: string }) {
   const [query, setQuery] = useState("")
   const [difficulty, setDifficulty] = useState("All levels")
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
@@ -135,7 +135,7 @@ export function SATDesmosMasteryAcademy() {
     <section id="desmos-academy" aria-labelledby="desmos-heading" className="scroll-mt-24 rounded-xl border border-line bg-white p-4 sm:p-6">
       <h2 id="desmos-heading" className="text-2xl font-extrabold tracking-tight text-navy sm:text-[1.65rem]">Desmos Mastery Academy</h2>
       <p className="mt-1 text-sm leading-relaxed text-ink">32 techniques for solving and checking Digital SAT Math.</p>
-      <p className="mt-1 text-sm text-subtle">Expanded lessons and assessments are pending Mr. Ahmed’s academic review.</p>
+      <p className="mt-1 text-sm text-subtle">{reviewer ? `Academically approved by ${reviewer}.` : "Expanded lessons and assessments are pending Mr. Ahmed’s academic review."}</p>
       <a href={SAT_DESMOS_URL} target="_blank" rel="noopener noreferrer" className="text-link mt-2 inline-flex min-h-10 items-center gap-2">
         Open the College Board testing version of Desmos <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
         <span className="sr-only"> (opens in a new tab)</span>

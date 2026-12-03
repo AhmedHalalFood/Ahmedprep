@@ -1,5 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
+import { createHash } from "node:crypto"
+import { readFileSync, readdirSync } from "node:fs"
 import { academyTechniques, getAcademyLevels } from "../lib/sat-desmos-curriculum.ts"
 import { desmosMasteryAssessment, desmosSpeedDrills } from "../lib/sat-desmos-assessments.ts"
 import { academyNotation, calculatorClipboardExpression } from "../lib/sat-desmos-notation.ts"
@@ -43,11 +45,30 @@ test("clipboard expressions use the testing calculator's LaTeX syntax", () => {
   assert.equal(calculatorClipboardExpression("f(x)={0<=x<=3:8,x>3:2x+2}"), String.raw`f(x)=\left\{0\le x\le 3:8,x>3:2x+2\right\}`)
 })
 
-test("classifies difficulty by technique and keeps draft student downloads unavailable", async () => {
+test("classifies difficulty by technique", async () => {
   const lessons = getAcademyLevels().flatMap(({ lessons }) => lessons)
   assert.ok(lessons.every(({ difficulty }) => ["Foundation", "Intermediate", "Advanced"].includes(difficulty)))
   assert.equal(lessons[22].difficulty, "Advanced")
   assert.equal(lessons[27].difficulty, "Foundation")
-  const { getPublishedDesmosStudentPublications } = await import("../lib/sat-desmos-publications.ts")
-  assert.deepEqual(getPublishedDesmosStudentPublications(), [])
+})
+
+test("student download assets match Mr. Ahmed’s approved publication record", async () => {
+  const { desmosPublicationApproval, getPublishedDesmosStudentPublications } = await import("../lib/sat-desmos-publications.ts")
+  assert.deepEqual(desmosPublicationApproval, {
+    reviewer: "Mr. Ahmed",
+    reviewedRevision: "89343c1c99d61584a8dd953ee54d54f830868a67",
+    approvedOn: "2026-12-03",
+  })
+  const directory = new URL("../public/resources/desmos/", import.meta.url)
+  const published = getPublishedDesmosStudentPublications()
+  assert.deepEqual(published.map(({ filename, pages }) => [filename, pages]), [
+    ["desmos-mastery-handbook.pdf", 19],
+    ["desmos-mastery-student-workbook.pdf", 15],
+  ])
+  assert.deepEqual(readdirSync(directory).sort(), published.map(({ filename }) => filename).sort())
+  for (const { filename, sha256 } of published) {
+    const bytes = readFileSync(new URL(filename, directory))
+    assert.equal(bytes.subarray(0, 5).toString("ascii"), "%PDF-")
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), sha256)
+  }
 })

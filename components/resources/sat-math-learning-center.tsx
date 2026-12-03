@@ -9,7 +9,7 @@ import { SATDesmosMasteryAcademy } from "@/components/resources/sat-desmos-maste
 import { academyTechniques } from "@/lib/sat-desmos-curriculum"
 import { satMathEditions } from "@/lib/sat-math-editions"
 
-import { getPublishedDesmosStudentPublications } from "@/lib/sat-desmos-publications"
+import { desmosPublicationApproval, getPublishedDesmosStudentPublications } from "@/lib/sat-desmos-publications"
 
 const lato = localFont({
   src: [
@@ -19,6 +19,9 @@ const lato = localFont({
   ],
   display: "swap",
 })
+
+const resourceLinkClass = "inline-flex min-h-11 items-center justify-center rounded-md border border-navy/35 px-2 py-2 text-center text-xs font-bold text-navy hover:bg-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm"
+const desmosPdfPath = (filename: string) => `/resources/desmos/${filename}`
 
 type Props = {
   searchParams: Promise<{ edition?: string | string[] }>
@@ -47,9 +50,12 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           <p className="text-xs font-bold uppercase tracking-wider text-subtle">Free Digital SAT Math practice</p>
           <h1 className="mt-1 text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Math 800 Learning Center</h1>
           <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Practice smarter. Solve faster. Aim for 800.</p>
-          <nav aria-label="Learning center sections" className="mt-3 flex flex-wrap justify-center gap-2">
-            <a href="#weekly-challenge" className="button-gold inline-flex min-h-9 items-center rounded-md px-3 text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">Weekly Challenge</a>
-            <a href="#desmos-academy" className="inline-flex min-h-9 items-center rounded-md border border-navy/35 px-3 text-xs font-bold text-navy hover:bg-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">Desmos Academy</a>
+          <nav aria-label="Learning center resources" className="mx-auto mt-4 grid max-w-3xl grid-cols-2 gap-2 sm:grid-cols-4">
+            <a href="#weekly-challenge" className="button-gold inline-flex min-h-11 items-center justify-center rounded-md px-2 py-2 text-center text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">Weekly Math Challenge</a>
+            <a href="#desmos-academy" className={resourceLinkClass}>Desmos Mastery Academy</a>
+            {studentPublications.map(({ filename, navigationLabel }) => (
+              <a key={filename} href={desmosPdfPath(filename)} download className={resourceLinkClass}>{navigationLabel}</a>
+            ))}
           </nav>
         </div>
       </header>
@@ -131,14 +137,14 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           </details>
         </section>
 
-        <SATDesmosMasteryAcademy />
+        <SATDesmosMasteryAcademy reviewer={desmosPublicationApproval?.reviewer} />
 
         <section id="desmos-printables" aria-labelledby="desmos-printables-heading" className="scroll-mt-24 rounded-xl border border-line bg-white px-4 py-3 sm:px-6">
           <h2 id="desmos-printables-heading" className="text-lg font-extrabold text-navy">Free printable Desmos resources</h2>
           {studentPublications.length ? (
             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {studentPublications.map(({ title, filename }) => (
-                <li key={filename}><a className="text-link" href={`/resources/desmos/${filename}`} download>{title} (PDF)</a></li>
+                <li key={filename}><a className="text-link" href={desmosPdfPath(filename)} download>{title} (PDF)</a></li>
               ))}
             </ul>
           ) : (
