@@ -17,7 +17,7 @@ function renderMath(node: MathNode): React.ReactElement {
   return createElement(node.tag, null, ...node.children.map((child) => typeof child === "string" ? child : renderMath(child)))
 }
 
-function QuizContent({ text }: { text: QuizText }) {
+export function QuizContent({ text }: { text: QuizText }) {
   if (typeof text === "string") return text
   return text.map((part, index) => (
     <Fragment key={index}>
@@ -26,9 +26,14 @@ function QuizContent({ text }: { text: QuizText }) {
   ))
 }
 
-const duration = DIGITAL_SAT_QUIZ_MINUTES * 60
+type Props = { edition: DigitalSATEdition; activity?: { id: string; title: string; minutes: number } }
 
-export function DigitalSATWeeklyQuiz({ edition }: { edition: DigitalSATEdition }) {
+export function DigitalSATWeeklyQuiz({ edition, activity }: Props) {
+  const minutes = activity?.minutes ?? DIGITAL_SAT_QUIZ_MINUTES
+  const duration = minutes * 60
+  const prefix = activity ? `${activity.id}-` : ""
+  const scoreId = `${prefix}digital-sat-score`
+  const domainId = `${prefix}sat-domain-performance`
   const [answers, setAnswers] = useState<DigitalSATAnswers>({})
   const mathOnly = edition.kind === "math"
   const [active, setActive] = useState(0)
@@ -96,8 +101,8 @@ export function DigitalSATWeeklyQuiz({ edition }: { edition: DigitalSATEdition }
       <div ref={start} tabIndex={-1} className="scroll-mt-24 rounded-xl border border-line bg-warm p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-sm font-bold text-navy">{mathOnly ? "Math 800 Challenge" : "Hard Digital SAT · Math and Reading & Writing"}</p>
-            <p className="mt-1 text-sm text-ink">{mathOnly ? "10 Math questions · Four domains" : "5 Math + 5 Reading & Writing"} · Suggested time: {DIGITAL_SAT_QUIZ_MINUTES} minutes</p>
+            <p className="text-sm font-bold text-navy">{activity?.title ?? (mathOnly ? "Math 800 Challenge" : "Hard Digital SAT · Math and Reading & Writing")}</p>
+            <p className="mt-1 text-sm text-ink">{mathOnly ? `${total} Math questions · Four domains` : "5 Math + 5 Reading & Writing"} · Suggested time: {minutes} minutes</p>
           </div>
           <span aria-live="polite" className="rounded-lg border border-line bg-white px-3 py-2 text-sm font-extrabold text-navy">
             {submitted ? "Submitted" : `${answered} / ${total} answered`}
@@ -116,14 +121,14 @@ export function DigitalSATWeeklyQuiz({ edition }: { edition: DigitalSATEdition }
       </div>
 
       {submitted && score && (
-        <section aria-labelledby="digital-sat-score" className="rounded-xl border-2 border-gold bg-white p-5 sm:p-7">
+        <section aria-labelledby={scoreId} className="rounded-xl border-2 border-gold bg-white p-5 sm:p-7">
           <p className="text-xs font-extrabold uppercase tracking-widest text-brand">Your results</p>
-          <h2 ref={results} tabIndex={-1} id="digital-sat-score" className="mt-2 scroll-mt-24 text-3xl font-extrabold text-navy">
+          <h2 ref={results} tabIndex={-1} id={scoreId} className="mt-2 scroll-mt-24 text-3xl font-extrabold text-navy">
             {score.correct} / {total} correct ({score.percentage}%)
           </h2>
           {mathOnly ? (
-            <section className="mt-4" aria-labelledby="sat-domain-performance">
-              <h3 id="sat-domain-performance" className="text-sm font-bold text-navy">Domain performance</h3>
+            <section className="mt-4" aria-labelledby={domainId}>
+              <h3 id={domainId} className="text-sm font-bold text-navy">Domain performance</h3>
               <ul className="mt-1 divide-y divide-line text-sm text-ink">
                 {score.sections.map(({ section, correct, total: domainTotal }) => {
                   const firstMissed = edition.questions.findIndex((question) =>
@@ -133,7 +138,7 @@ export function DigitalSATWeeklyQuiz({ edition }: { edition: DigitalSATEdition }
                       <span className="font-semibold">{section}</span>
                       <span className="text-right font-bold tabular-nums">{correct} / {domainTotal}<span className="sr-only"> correct</span></span>
                       {firstMissed >= 0 && (
-                        <a href={`#sat-review-${firstMissed + 1}`} className="text-link w-fit" aria-label={`Review question ${firstMissed + 1} in ${section}`}>
+                        <a href={`#${prefix}sat-review-${firstMissed + 1}`} className="text-link w-fit" aria-label={`Review question ${firstMissed + 1} in ${section}`}>
                           Review question {firstMissed + 1}
                         </a>
                       )}
@@ -170,12 +175,12 @@ export function DigitalSATWeeklyQuiz({ edition }: { edition: DigitalSATEdition }
           {edition.questions.map((question, index) => {
             if (mathOnly && !submitted && active !== index) return null
             return (
-              <li key={question.id} id={submitted && mathOnly ? `sat-review-${index + 1}` : undefined} tabIndex={submitted && mathOnly ? -1 : undefined} className="min-w-0 scroll-mt-24 rounded-xl border border-line bg-white p-3.5 sm:p-6">
-                <fieldset disabled={submitted} className="min-w-0" aria-describedby={`sat-prompt-${index}`}>
+              <li key={question.id} id={submitted && mathOnly ? `${prefix}sat-review-${index + 1}` : undefined} tabIndex={submitted && mathOnly ? -1 : undefined} className="min-w-0 scroll-mt-24 rounded-xl border border-line bg-white p-3.5 sm:p-6">
+                <fieldset disabled={submitted} className="min-w-0" aria-describedby={`${prefix}sat-prompt-${index}`}>
                   <legend ref={mathOnly && !submitted ? questionHeading : undefined} tabIndex={mathOnly ? -1 : undefined} className="text-xs font-extrabold uppercase tracking-wider text-brand">
                     Question {index + 1} · {"domain" in question ? question.domain : question.section} · {question.topic}
                   </legend>
-                  <div id={`sat-prompt-${index}`}>
+                  <div id={`${prefix}sat-prompt-${index}`}>
                     {question.passage && (
                       <blockquote className="mt-3 whitespace-pre-wrap rounded-lg border-l-4 border-brand bg-warm p-4 text-sm leading-relaxed text-ink">
                         <QuizContent text={question.passage} />
@@ -190,9 +195,9 @@ export function DigitalSATWeeklyQuiz({ edition }: { edition: DigitalSATEdition }
                         <input type="text" autoComplete="off" spellCheck={false} maxLength={40}
                           value={answers[question.id] ?? ""}
                           onChange={(event) => setAnswers((previous) => ({ ...previous, [question.id]: event.target.value }))}
-                          aria-describedby={`sat-format-${index}`}
+                          aria-describedby={`${prefix}sat-format-${index}`}
                           className="mt-2 block w-full max-w-xs rounded-lg border border-line bg-white p-3 text-base" />
-                        <span id={`sat-format-${index}`} className="mt-2 block font-normal text-subtle">Enter a number such as −3, 0.75, or 3/4.</span>
+                        <span id={`${prefix}sat-format-${index}`} className="mt-2 block font-normal text-subtle">Enter a number such as −3, 0.75, or 3/4.</span>
                       </label>
                     ) : question.choices.map((choice, choiceIndex) => {
                       const selected = answers[question.id] === choiceIndex

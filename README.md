@@ -2,9 +2,13 @@
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [v0](https://v0.app).
 
+## AhmedPrep development standards
+
+Read the [repository guidelines](AGENTS.md) and the [approved AhmedPrep Master Plan reference](docs/approved-2027-scheduling-reference.md) before starting work. In v0, include both files as context when starting a new chat. In Codex, follow the repository guidance in `AGENTS.md`. Keep academic approval and production authorization separate.
+
 ## Built with v0
 
-This repository is linked to a [v0](https://v0.app) project. You can continue developing by visiting the link below -- start new chats to make changes, and v0 will push commits directly to this repo. Every merge to `main` will automatically deploy.
+This repository is linked to a [v0](https://v0.app) project. Use a review branch for v0 changes. Merges to `main` trigger production deployment and require owner authorization.
 
 [Continue working on v0 →](https://v0.app/chat/projects/prj_zYUbiu2veLRKwAGo9PefcPd4BCtr)
 

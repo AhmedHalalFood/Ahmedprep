@@ -10,11 +10,19 @@
 - $20 per **actual instructional hour**. Weekend Summer/Fall SAT sessions are on site 10 AM–3 PM, but the 30-minute lunch break is excluded; 4.5 instructional hours per meeting.
 - Tuition fully upfront, no installments or discount stacking. Inquiry does not reserve a seat and there is no online checkout authorization.
 
-## Owner-approved design and communication standard (December 2, 2026)
+## Permanent owner-approved institutional standards
+
+### Institutional identity
+
+**AhmedPrep**
+
+**World-Class Prep at an Affordable Price.**
+
+### Mandatory quality principles
 
 **Clear. Concise. Precise. Balanced. Professional.**
 
-These five principles govern all AhmedPrep website pages, student and parent communications, syllabi, instructional materials, assessments, reports, and future digital learning tools.
+These principles apply permanently to AhmedPrep.com and future pages, SHSAT and Digital SAT curricula, student and parent portals, digital testing platforms, syllabi, worksheets, quizzes, mock exams, handbooks, study guides, answer keys, marketing materials, and institutional communications. Keep content succinct, purposeful, accurate, and easy to understand. Remove repetition, excessive whitespace, and visual clutter.
 
 - **Clear:** Use understandable language, logical organization, descriptive links, and an obvious next step.
 - **Concise:** Remove repetition and unnecessary wording; place detailed information where readers expect it.
@@ -22,13 +30,55 @@ These five principles govern all AhmedPrep website pages, student and parent com
 - **Balanced:** Maintain consistent margins, alignment, typography, card proportions, and spacing across screen sizes and printed pages. Use space efficiently without compromising readability.
 - **Professional:** Preserve AhmedPrep branding, academic rigor, accessibility, accurate terminology, and sharp, print-ready vector typography in PDFs.
 
-Before release, evaluate all five principles alongside the existing academic, technical, accessibility, and owner-approval requirements. This standard supplements the approved master plan and does not change program policies or authorize publication.
+Before release, assess work against all five principles and the academic, technical, accessibility, and owner-approval requirements. These standards supplement all previously approved policies. Separate owner authorization is required for unrelated changes, purchases, rebranding, or production deployment.
+
+### Academic publication identity
+
+Apply this standard to every current and future AhmedPrep academic publication, including SHSAT and Digital SAT syllabi, handbooks, workbooks, worksheets, quizzes, mock exams and answer keys. Keep the official AhmedPrep name and motto consistent across AhmedPrep.com and its academic resources.
+
+- Set **AhmedPrep** in institutional red `#A6192E`. Set **World-Class Prep at an Affordable Price.** directly below it, left-aligned in the same red. Use navy `#0D2D4D` for academic titles and section headings.
+- Use Lato in the hierarchy established by the approved Winter [SHSAT](../public/syllabi/2027/Winter%20SHSAT%20syllabus.pdf) and [Digital SAT](../public/syllabi/2027/Winter%20Digital%20SAT%20syllabus.pdf) print syllabi. The color and wordmark placement specified here govern when earlier editions differ.
+- Use a clean white page, fine red horizontal rules, consistent margins and page numbering. Keep headings and spacing compact. Use two columns where they improve the layout and give long equations and complex worked examples the width they need. Avoid oversized banners and decorative elements.
+- Embed scalable fonts and use professionally typeset mathematical notation. Keep text searchable. Render equations, graphs, diagrams, borders and rules as vector elements. Never rasterize text or equations.
+- Before approval, check the PDF for embedded fonts, sharp type and linework at high magnification, correct page numbering and margins, complete mathematical content, and bookmarks where they help navigation. Submit the revised PDF for visual approval before publishing.
+
+### Academic governance
+
+**Academic reviewer · Mr. Ahmed**
+
+Verify academic accuracy before requesting approval. Check the questions, solutions, answer keys, mathematical notation, and any exam or calculator claims. Source website lessons, handbooks, student workbooks and instructor keys from the same reviewed curriculum. Keep answers in the instructor key and leave space to work in the student workbook. Confirm academic and visual approval for the exact edition before enabling free downloads on the Academy page. Record Mr. Ahmed’s approval for the specific reviewed material and record production authorization separately. Keep free learning resources accessible without registration or payment.
+
+### Digital academic design and free resources
+
+Carry the institutional red signature, white canvas and navy academic heading hierarchy into digital learning resources. Use Lato for academic reading surfaces. Keep the first screen compact and put the most useful academic actions first. Use short labels, clear keyboard focus, responsive controls, and expandable sections for detailed instruction. Keep enrollment invitations and institutional disclaimers concise and findable.
+
+State what to enter in Desmos, where to read the answer, and when an algebraic method is faster. Classify individual techniques by the reasoning they demand. Check examples, cues and exact entries in the testing calculator. Use the same difficulty and lesson source for the web and print editions.
+
+Offer approved student PDFs directly and free of charge, without requiring registration, payment or email. Keep review drafts and instructor keys outside public download paths. For Desmos, record Mr. Ahmed’s approval for the exact reviewed revision in the publication registry and add only the approved handbook and workbook in the same release change. Check direct file URLs and verify that the web and PDF content match. Owner authorization is required before deployment.
 
 ### Exam-specific resource navigation (December 2, 2026)
 
 - Digital SAT-specific links must lead directly to Digital SAT content, and SHSAT-specific links must lead directly to SHSAT content. Shared resource directories must clearly distinguish the two exams.
 - Verify destination content, not only link labels. Test links on desktop and mobile before release, including practice, quizzes, score tools, archives, related guides and calls to action.
 - Do not advertise unreleased or unverified practice as available. Distinguish independent SAT-aligned material from official College Board resources; never guarantee scores.
+
+## Academic resource development roadmap
+
+Status describes the scope listed in each row. **Completed** means the stated work exists. **Approved** means the stated scope has been authorized. **Pending review** means further academic or owner review is due. **Proposed** means future development, with scope and release to be reviewed.
+
+| Initiative | Current status |
+| --- | --- |
+| Digital SAT Math 800 Learning Center | **Completed and approved.** The base resource is live. PR #132 visual refinements received owner approval on December 3, 2026, subject to release verification. |
+| Weekly Math 800 challenges | **Completed and approved** for the quiz system and first edition. The first edition is scheduled for December 7, 2026 at midnight Eastern Time. Future editions require individual academic review. |
+| Desmos Mastery Academy with 32 instructional techniques | **Academically approved.** Mr. Ahmed approved curriculum revision `89343c1` and its revised print editions on December 3, 2026. |
+| Free printable academic library | **Approved for production subject to successful verification.** Publish the 19-page Digital SAT Desmos Mastery Handbook and 15-page Desmos Mastery Student Workbook as free direct downloads. Both include the approved institutional signature, two-page quick reference, and vector graphs. The 13-page Instructor Answer Key remains private. **Proposed:** extend the library after the initial release. |
+| Independent Bluebook-style testing tools | **Proposed.** Develop original AhmedPrep tools that teach the digital test format and clearly identify official College Board tools and materials. |
+| Reading & Writing 800 Learning Center | **Proposed.** Existing approved Reading & Writing resources remain available. |
+| Full-length Digital SAT 1600 Testing Center | **Proposed.** Build original full-length practice while preserving approved program mock-exam policies. |
+| Adaptive mock exams, diagnostics and progress tracking | **Proposed** for the digital testing center. Existing approved diagnostics and progress reporting follow their current policies. |
+| Equivalent SHSAT learning resources | **Completed and approved** for the existing resource guides and Weekly SHSAT Challenge. **Proposed:** expand to equivalent learning centers, printable materials, and independent testing tools. |
+
+These roadmap entries do not grant approval to publish a draft, modify an approved program, or commit to an unapproved launch date.
 
 ## Twelve approved cohort formats
 
