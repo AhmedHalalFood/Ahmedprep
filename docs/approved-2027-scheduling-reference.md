@@ -48,6 +48,14 @@ Apply this standard to every current and future AhmedPrep academic publication, 
 
 Verify academic accuracy before requesting approval. Check the questions, solutions, answer keys, mathematical notation, and any exam or calculator claims. Source website lessons, handbooks, student workbooks and instructor keys from the same reviewed curriculum. Keep answers in the instructor key and leave space to work in the student workbook. Confirm academic and visual approval for the exact edition before enabling free downloads on the Academy page. Record Mr. Ahmed’s approval for the specific reviewed material and record production authorization separately. Keep free learning resources accessible without registration or payment.
 
+### Digital academic design and free resources
+
+Carry the institutional red signature, white canvas and navy academic heading hierarchy into digital learning resources. Use Lato for academic reading surfaces. Keep the first screen compact and put the most useful academic actions first. Use short labels, clear keyboard focus, responsive controls, and expandable sections for detailed instruction. Keep enrollment invitations and institutional disclaimers concise and findable.
+
+State what to enter in Desmos, where to read the answer, and when an algebraic method is faster. Classify individual techniques by the reasoning they demand. Check examples, cues and exact entries in the testing calculator. Use the same difficulty and lesson source for the web and print editions.
+
+Offer approved student PDFs directly and free of charge, without requiring registration, payment or email. Keep review drafts and instructor keys outside public download paths. For Desmos, record Mr. Ahmed’s approval for the exact reviewed revision in the publication registry and add only the approved handbook and workbook in the same release change. Check direct file URLs and verify that the web and PDF content match. Owner authorization is required before deployment.
+
 ### Exam-specific resource navigation (December 2, 2026)
 
 - Digital SAT-specific links must lead directly to Digital SAT content, and SHSAT-specific links must lead directly to SHSAT content. Shared resource directories must clearly distinguish the two exams.
@@ -63,10 +71,11 @@ Status describes the scope listed in each row. **Completed** means the stated wo
 | Digital SAT Math 800 Learning Center | **Completed and approved.** The base resource is live. Subsequent visual refinements are completed locally and pending owner review. |
 | Weekly Math 800 challenges | **Completed and approved** for the quiz system and first edition. The first edition is scheduled for December 7, 2026 at midnight Eastern Time. Future editions require individual academic review. |
 | Desmos Mastery Academy with 32 instructional techniques | **Completed locally, pending academic review.** The expanded curriculum and exercises are available in the review preview. |
-| Free printable Desmos Mastery Handbook and companion workbook | **Completed as review drafts, pending academic review.** The handbook, student workbook and instructor key are prepared for review. Free distribution follows academic and visual approval. |
+| Free printable academic library | **Completed as review drafts, pending approval.** The Desmos handbook and workbook are the initial student titles. The instructor key stays separate. **Proposed:** extend the library after the initial release. |
 | Independent Bluebook-style testing tools | **Proposed.** Develop original AhmedPrep tools that teach the digital test format and clearly identify official College Board tools and materials. |
 | Reading & Writing 800 Learning Center | **Proposed.** Existing approved Reading & Writing resources remain available. |
-| Full-length Digital SAT mock exams and adaptive testing | **Proposed** as a digital testing initiative. Preserve previously approved program mock-exam policies. |
+| Full-length Digital SAT 1600 Testing Center | **Proposed.** Build original full-length practice while preserving approved program mock-exam policies. |
+| Adaptive mock exams, diagnostics and progress tracking | **Proposed** for the digital testing center. Existing approved diagnostics and progress reporting follow their current policies. |
 | Equivalent SHSAT learning resources | **Completed and approved** for the existing resource guides and Weekly SHSAT Challenge. **Proposed:** expand to equivalent learning centers, printable materials, and independent testing tools. |
 
 These roadmap entries do not grant approval to publish a draft, modify an approved program, or commit to an unapproved launch date.

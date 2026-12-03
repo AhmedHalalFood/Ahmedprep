@@ -42,3 +42,12 @@ test("clipboard expressions use the testing calculator's LaTeX syntax", () => {
   assert.equal(calculatorClipboardExpression("14sin(30)"), String.raw`14\sin(30)`)
   assert.equal(calculatorClipboardExpression("f(x)={0<=x<=3:8,x>3:2x+2}"), String.raw`f(x)=\left\{0\le x\le 3:8,x>3:2x+2\right\}`)
 })
+
+test("classifies difficulty by technique and keeps draft student downloads unavailable", async () => {
+  const lessons = getAcademyLevels().flatMap(({ lessons }) => lessons)
+  assert.ok(lessons.every(({ difficulty }) => ["Foundation", "Intermediate", "Advanced"].includes(difficulty)))
+  assert.equal(lessons[22].difficulty, "Advanced")
+  assert.equal(lessons[27].difficulty, "Foundation")
+  const { getPublishedDesmosStudentPublications } = await import("../lib/sat-desmos-publications.ts")
+  assert.deepEqual(getPublishedDesmosStudentPublications(), [])
+})

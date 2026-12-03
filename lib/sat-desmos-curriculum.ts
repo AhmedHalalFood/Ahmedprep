@@ -210,10 +210,19 @@ export const academyTechniques: readonly Technique[] = [
     ["Which method helps if four answer choices must be substituted into a long cubic?", "Define the cubic once and evaluate the four inputs as a list. Check the output and any restrictions before selecting."], 8],
 ]
 
+export const techniqueDifficulty = [
+  "Foundation", "Foundation", "Foundation", "Foundation", "Foundation",
+  "Foundation", "Intermediate", "Intermediate", "Intermediate", "Intermediate", "Foundation",
+  "Intermediate", "Intermediate", "Intermediate", "Intermediate", "Intermediate", "Intermediate", "Intermediate", "Intermediate",
+  "Intermediate", "Intermediate", "Intermediate", "Advanced", "Intermediate",
+  "Intermediate", "Advanced", "Intermediate", "Foundation", "Intermediate",
+  "Intermediate", "Intermediate", "Intermediate",
+] as const
+
 export function getAcademyLevels() {
   let start = 0
   return academyLevels.map((level) => {
-    const lessons = academyTechniques.slice(start, start + level.count).map((content, index) => ({ number: start + index + 1, content }))
+    const lessons = academyTechniques.slice(start, start + level.count).map((content, index) => ({ number: start + index + 1, difficulty: techniqueDifficulty[start + index], content }))
     start += level.count
     return { ...level, lessons }
   })

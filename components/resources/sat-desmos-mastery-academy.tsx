@@ -4,7 +4,7 @@ import { useState } from "react"
 import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { DigitalSATWeeklyQuiz, QuizContent } from "@/components/weekly-practice/digital-sat-weekly-quiz"
 import { desmosMasteryAssessment, desmosSpeedDrills } from "@/lib/sat-desmos-assessments"
-import { academyLevels, getAcademyLevels } from "@/lib/sat-desmos-curriculum"
+import { getAcademyLevels, techniqueDifficulty } from "@/lib/sat-desmos-curriculum"
 import { desmosLessons, SAT_DESMOS_URL } from "@/lib/sat-math-desmos-lessons"
 import { academyNotation, calculatorClipboardExpression } from "@/lib/sat-desmos-notation"
 
@@ -42,7 +42,7 @@ function InputLines({ lines }: { lines: readonly string[] }) {
   )
 }
 
-function Technique({ number, content }: (typeof levels)[number]["lessons"][number]) {
+function Technique({ number, content, difficulty }: (typeof levels)[number]["lessons"][number]) {
   const [title, when, concept, example, inputs, steps, result, algebra, cue, trap, timing, first, second, legacyIndex] = content
   const legacy = legacyIndex === undefined ? undefined : desmosLessons[legacyIndex]
   return (
@@ -56,6 +56,7 @@ function Technique({ number, content }: (typeof levels)[number]["lessons"][numbe
           <ChevronDown size={16} className={chevron} aria-hidden="true" />
         </summary>
         <div className="space-y-3 border-t border-line p-3 text-sm leading-relaxed text-ink">
+          <p className="text-xs font-bold text-brand">{difficulty}</p>
           <p><strong>When to use it. </strong>{when}</p>
           <p>{concept}</p>
           <p><strong>Worked example. </strong><MathText text={example} /></p>
@@ -65,7 +66,7 @@ function Technique({ number, content }: (typeof levels)[number]["lessons"][numbe
           <p><strong>By hand. </strong>{algebra}</p>
           <p><strong>Proposed memory cue. </strong>{cue}</p>
           <p><strong>Exam trap. </strong>{trap}</p>
-          <p><strong>Time trade-off. </strong>{timing}</p>
+          <p><strong>Fastest reliable method. </strong>{timing}</p>
           <ol aria-label="Practice questions" className="space-y-2 border-t border-line pt-2">
             {[first, second].map(([prompt, solution], index) => (
               <li key={prompt}>
@@ -98,7 +99,7 @@ function Technique({ number, content }: (typeof levels)[number]["lessons"][numbe
 function Activities() {
   const [active, setActive] = useState<"mastery" | "drill">()
   return (
-    <div className="rounded-lg border border-line bg-warm p-3">
+    <div className="rounded-lg border border-line bg-white p-3">
       <h3 className="font-extrabold text-navy">Practice and assessment</h3>
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" aria-pressed={active === "drill"} onClick={() => setActive("drill")} className="button button-outline">Speed drills · 6 questions</button>
@@ -121,26 +122,26 @@ export function SATDesmosMasteryAcademy() {
   const [difficulty, setDifficulty] = useState("All levels")
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
   const matches = levels
-    .filter((level) => difficulty === "All levels" || difficulty === level.difficulty)
     .map((level) => ({
       ...level,
-      lessons: level.lessons.filter(({ number, content }) => terms.every((term) =>
-        `${number} ${level.title} ${content[0]} ${content[1]} ${content[2]}`.toLowerCase().includes(term))),
+      lessons: level.lessons.filter(({ number, difficulty: rating, content }) =>
+        (difficulty === "All levels" || difficulty === rating) && terms.every((term) =>
+          `${number} ${level.title} ${content[0]} ${content[1]} ${content[2]}`.toLowerCase().includes(term))),
     }))
     .filter(({ lessons }) => lessons.length > 0)
   const count = matches.reduce((total, level) => total + level.lessons.length, 0)
 
   return (
     <section id="desmos-academy" aria-labelledby="desmos-heading" className="scroll-mt-24 rounded-xl border border-line bg-white p-4 sm:p-6">
-      <h2 id="desmos-heading" className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">Desmos Mastery Academy</h2>
-      <p className="mt-1 text-sm leading-relaxed text-ink">Free practice for choosing and using Digital SAT calculator methods.</p>
-      <p className="mt-1 text-sm text-subtle">Expanded curriculum, memory cues and assessments are drafts for Mr. Ahmed’s academic review.</p>
+      <h2 id="desmos-heading" className="text-2xl font-extrabold tracking-tight text-navy sm:text-[1.65rem]">Desmos Mastery Academy</h2>
+      <p className="mt-1 text-sm leading-relaxed text-ink">32 techniques for solving and checking Digital SAT Math.</p>
+      <p className="mt-1 text-sm text-subtle">Expanded lessons and assessments are pending Mr. Ahmed’s academic review.</p>
       <a href={SAT_DESMOS_URL} target="_blank" rel="noopener noreferrer" className="text-link mt-2 inline-flex min-h-10 items-center gap-2">
         Open the College Board testing version of Desmos <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
 
-      <details className="group mt-3 rounded-lg border border-line bg-warm">
+      <details className="group mt-3 rounded-lg border border-line bg-white">
         <summary className={disclosure}>Quick reference and method comparisons <ChevronDown size={16} className={chevron} aria-hidden="true" /></summary>
         <dl className="grid gap-3 border-t border-line p-3 text-sm leading-relaxed sm:grid-cols-2">
           <div><dt className="font-bold text-navy">Type efficiently</dt><dd>Use /, ^, Enter and the right arrow. Group denominators and leave an exponent before adding terms.</dd></div>
@@ -160,7 +161,7 @@ export function SATDesmosMasteryAcademy() {
         </label>
         <label className="text-sm font-bold text-navy">Difficulty
           <select value={difficulty} onChange={(e) => setDifficulty(e.target.value)} className="mt-1 block min-h-11 w-full rounded-lg border border-line bg-white px-2 text-sm font-normal text-ink">
-            {["All levels", ...new Set(academyLevels.map((level) => level.difficulty))].map((value) => <option key={value}>{value}</option>)}
+            {["All levels", ...new Set(techniqueDifficulty)].map((value) => <option key={value}>{value}</option>)}
           </select>
         </label>
       </div>
@@ -168,9 +169,9 @@ export function SATDesmosMasteryAcademy() {
       <ol aria-label="Desmos mastery levels" className="my-3 grid items-start gap-2 sm:grid-cols-2">
         {matches.map((level) => (
           <li key={level.title} className="min-w-0 [&:has(>details[open])]:sm:col-span-2">
-            <details className="group rounded-lg border border-line bg-warm" open={terms.length > 0 || undefined}>
+            <details className="group rounded-lg border border-line bg-white" open={terms.length > 0 || undefined}>
               <summary className={disclosure + " min-h-16"}>
-                <span className="block min-w-0"><span className="block text-xs font-semibold text-brand">Level {levels.findIndex(({ title }) => title === level.title) + 1} · {level.difficulty}</span>{level.title} <span className="text-xs text-subtle">({level.lessons.length})</span></span>
+                <span className="block min-w-0"><span className="block text-xs font-semibold text-brand">Level {levels.findIndex(({ title }) => title === level.title) + 1}</span>{level.title} <span className="text-xs text-subtle">({level.lessons.length})</span></span>
                 <ChevronDown size={16} className={chevron} aria-hidden="true" />
               </summary>
               <ol aria-label={level.title} className="grid items-start gap-2 border-t border-line p-2 md:grid-cols-2">

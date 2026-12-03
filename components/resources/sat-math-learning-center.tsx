@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
+import localFont from "next/font/local"
 import { connection } from "next/server"
 import { ArrowUpRight, ChartLine, ChevronDown, ClipboardList } from "lucide-react"
 import { DigitalSATWeeklyQuiz } from "@/components/weekly-practice/digital-sat-weekly-quiz"
@@ -7,6 +8,17 @@ import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, isReady
 import { SATDesmosMasteryAcademy } from "@/components/resources/sat-desmos-mastery-academy"
 import { academyTechniques } from "@/lib/sat-desmos-curriculum"
 import { satMathEditions } from "@/lib/sat-math-editions"
+
+import { getPublishedDesmosStudentPublications } from "@/lib/sat-desmos-publications"
+
+const lato = localFont({
+  src: [
+    { path: "../../styles/fonts/lato-Regular.woff", weight: "400" },
+    { path: "../../styles/fonts/lato-Bold.woff", weight: "700" },
+    { path: "../../styles/fonts/lato-Black.woff", weight: "900" },
+  ],
+  display: "swap",
+})
 
 type Props = {
   searchParams: Promise<{ edition?: string | string[] }>
@@ -18,6 +30,7 @@ type Props = {
 export async function SATMathLearningCenter({ searchParams, children, enrollment, resources }: Props) {
   await connection()
   const { edition } = await searchParams
+  const studentPublications = getPublishedDesmosStudentPublications()
   const editions = getPublishedDigitalSATEditionList(satMathEditions)
   const selected = edition === undefined ? editions[0] : editions.find(({ date }) => date === edition)
 
@@ -26,15 +39,17 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
     : undefined
 
   return (
-    <article className="bg-site-canvas pb-10">
-      <header className="border-b-4 border-gold bg-navy py-4 text-center text-white sm:py-6">
+    <article className={`${lato.className} bg-white pb-10 [--brand:#A6192E] [--navy:#0D2D4D]`}>
+      <header className="border-b border-[#A6192E] bg-white py-4 text-center sm:py-5">
         <div className="container max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-widest text-gold">FREE DIGITAL SAT MATH PRACTICE</p>
-          <h1 className="mt-1 text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-white sm:text-4xl">Math 800 Learning Center</h1>
-          <p className="mt-1 text-sm leading-5 text-white/90 sm:text-base">Practice smarter. Solve faster. Aim for 800.</p>
+          <p className="text-lg leading-tight font-black text-[#A6192E]">AhmedPrep</p>
+          <p className="mb-2 text-xs font-bold text-[#A6192E]">World-Class Prep at an Affordable Price.</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-subtle">Free Digital SAT Math practice</p>
+          <h1 className="mt-1 text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Math 800 Learning Center</h1>
+          <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Practice smarter. Solve faster. Aim for 800.</p>
           <nav aria-label="Learning center sections" className="mt-3 flex flex-wrap justify-center gap-2">
-            <a href="#weekly-challenge" className="button-gold inline-flex min-h-9 items-center rounded-md px-3 text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm">Weekly Challenge</a>
-            <a href="#desmos-academy" className="inline-flex min-h-9 items-center rounded-md border border-white/50 px-3 text-xs font-bold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm">Desmos Academy</a>
+            <a href="#weekly-challenge" className="button-gold inline-flex min-h-9 items-center rounded-md px-3 text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">Weekly Challenge</a>
+            <a href="#desmos-academy" className="inline-flex min-h-9 items-center rounded-md border border-navy/35 px-3 text-xs font-bold text-navy hover:bg-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">Desmos Academy</a>
           </nav>
         </div>
       </header>
@@ -83,7 +98,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
         </section>
 
         <section id="weekly-challenge" aria-labelledby="weekly-math-heading" className="scroll-mt-24 rounded-xl border border-line bg-white p-4 sm:p-6">
-          <h2 id="weekly-math-heading" className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">Weekly Math 800 Challenge</h2>
+          <h2 id="weekly-math-heading" className="text-2xl font-extrabold tracking-tight text-navy sm:text-[1.65rem]">Weekly Math 800 Challenge</h2>
           <p className="mt-2 text-sm leading-relaxed text-ink">Try challenging multiple-choice and student-produced questions. Get a breakdown by domain and worked solutions after submission. Approved editions release Mondays at midnight Eastern Time.</p>
           {selected ? (
             <div className="mt-5 border-t border-line pt-4">
@@ -117,6 +132,19 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
         </section>
 
         <SATDesmosMasteryAcademy />
+
+        <section id="desmos-printables" aria-labelledby="desmos-printables-heading" className="scroll-mt-24 rounded-xl border border-line bg-white px-4 py-3 sm:px-6">
+          <h2 id="desmos-printables-heading" className="text-lg font-extrabold text-navy">Free printable Desmos resources</h2>
+          {studentPublications.length ? (
+            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+              {studentPublications.map(({ title, filename }) => (
+                <li key={filename}><a className="text-link" href={`/resources/desmos/${filename}`} download>{title} (PDF)</a></li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-1 text-sm text-subtle">The handbook and student workbook will be available here after academic approval.</p>
+          )}
+        </section>
 
         <details className="group rounded-xl border border-line bg-white px-4 open:pb-4 sm:px-6">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-lg font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
