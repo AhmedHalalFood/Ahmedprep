@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
 import { SAT_DESMOS_URL } from "@/lib/sat-math-desmos-lessons"
 import { SATMathLearningCenter } from "@/components/resources/sat-math-learning-center"
+import { MAX_CLASS_SIZE } from "@/lib/cohorts-2027"
 import { isTermActive } from "@/lib/program-retirement"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
 import Link from "next/link"
@@ -69,44 +70,50 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       <Link href="/resources#digital-sat" className="underline">All Digital SAT guides</Link>
     </nav>
   )
-  const satEnrollment = resource.category === "Digital SAT" && isTermActive("winter") && (
-    <section aria-labelledby="sat-winter-enrollment-title" className="mt-8 rounded-xl border border-gold/50 bg-warm p-5 sm:p-6">
-      <p className="text-xs font-extrabold uppercase tracking-wider text-brand">Winter 2027 · Digital SAT classes</p>
-      <h2 id="sat-winter-enrollment-title" className="mt-1 text-xl font-extrabold text-navy">
-        Turn SAT practice into a structured study plan
-      </h2>
-      <p className="mt-2 text-sm leading-relaxed text-ink">
-        Live online weekday and in-person Astoria weekend Digital SAT preparation.
-        Small groups of up to 12 students, with Math and Reading &amp; Writing practice.
-      </p>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <TrackedLink
-          href="/digital-sat-prep"
-          event={EVENTS.digitalSatCtaClick}
-          eventProps={{ location: `resource_${resource.slug}_winter_2027` }}
-          className="button button-gold"
-        >
-          Explore Digital SAT Classes <ArrowUpRight size={15} aria-hidden="true" />
-        </TrackedLink>
-        <TrackedLink
-          href="/enroll-2027"
-          event={EVENTS.programCtaClick}
-          eventProps={{ location: `resource_${resource.slug}_winter_2027`, cta: "winter_enrollment" }}
-          className="button button-outline"
-        >
-          Winter 2027 Enrollment
-        </TrackedLink>
+  const satEnrollment = !isShsat && isTermActive("winter") && (
+    <section aria-labelledby="sat-winter-enrollment-title" className={mathCenter
+      ? "rounded-xl border-l-4 border-gold bg-navy p-4 text-white sm:p-5"
+      : "mt-8 rounded-xl border border-gold/50 bg-warm p-5 sm:p-6"}>
+      <div className={mathCenter ? "flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between" : undefined}>
+        <div className="min-w-0">
+          {!mathCenter && <p className="text-xs font-extrabold uppercase tracking-wider text-brand">Winter 2027 · Digital SAT classes</p>}
+          <h2 id="sat-winter-enrollment-title" className={mathCenter ? "text-lg font-extrabold leading-snug text-gold" : "mt-1 text-xl font-extrabold text-navy"}>
+            {mathCenter ? "Winter 2027 Digital SAT Classes" : "Turn SAT practice into a structured study plan"}
+          </h2>
+          <p className={mathCenter ? "mt-1 text-sm leading-relaxed text-white/90" : "mt-2 text-sm leading-relaxed text-ink"}>
+            {mathCenter ? (
+              <>Weekday classes are live on Zoom. Weekend classes meet in person in Astoria. Up to {MAX_CLASS_SIZE} students per class.</>
+            ) : (
+              <>Live online weekday and in-person Astoria weekend Digital SAT preparation.
+                Small groups of up to 12 students, with Math and Reading &amp; Writing practice.</>
+            )}
+          </p>
+        </div>
+        <div className={mathCenter ? "grid grid-cols-2 gap-2 sm:flex sm:flex-wrap lg:shrink-0" : "mt-4 flex flex-wrap gap-3"}>
+          <TrackedLink href="/digital-sat-prep" event={EVENTS.digitalSatCtaClick}
+            eventProps={{ location: `resource_${resource.slug}_winter_2027` }}
+            className={mathCenter ? "button-gold inline-flex min-h-10 items-center justify-center gap-1 rounded-md px-2 text-xs font-bold sm:gap-1.5 sm:px-3 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" : "button button-gold"}>
+            {mathCenter ? "Explore classes" : "Explore Digital SAT Classes"} <ArrowUpRight size={15} aria-hidden="true" />
+          </TrackedLink>
+          <TrackedLink href="/enroll-2027" event={EVENTS.programCtaClick}
+            eventProps={{ location: `resource_${resource.slug}_winter_2027`, cta: "winter_enrollment" }}
+            className={mathCenter ? "inline-flex min-h-10 items-center justify-center rounded-md border border-white/50 px-2 text-xs font-bold text-white sm:px-3 sm:text-sm hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" : "button button-outline"}>
+            {mathCenter ? "Winter enrollment" : "Winter 2027 Enrollment"}
+          </TrackedLink>
+        </div>
       </div>
     </section>
-    )
+  )
+  const SectionTitle = mathCenter ? "h3" : "h2"
+  const SubsectionTitle = mathCenter ? "h4" : "h3"
   const resourceSections = resource.sections.map((section) => (
-    <section key={section.heading}>
-      <h2 className="text-2xl font-extrabold tracking-tight text-navy">{section.heading}</h2>
-      <BlockContent block={section} />
+    <section key={section.heading} className={mathCenter ? "py-3" : undefined}>
+      <SectionTitle className={mathCenter ? "text-base font-extrabold leading-snug text-navy" : "text-2xl font-extrabold tracking-tight text-navy"}>{section.heading}</SectionTitle>
+      <BlockContent block={section} compact={mathCenter} />
       {section.subsections?.map((sub) => (
-        <div key={sub.heading} className="mt-6">
-          <h3 className="text-lg font-extrabold text-navy">{sub.heading}</h3>
-          <BlockContent block={sub} />
+        <div key={sub.heading} className={mathCenter ? "mt-3" : "mt-6"}>
+          <SubsectionTitle className={mathCenter ? "font-bold leading-snug text-navy" : "text-lg font-extrabold text-navy"}>{sub.heading}</SubsectionTitle>
+          <BlockContent block={sub} compact={mathCenter} />
         </div>
       ))}
     </section>
@@ -154,14 +161,15 @@ export default async function ResourcePage({ params, searchParams }: { params: P
         ]}
       />
       {mathCenter ? (
-        <SATMathLearningCenter searchParams={searchParams} enrollment={satEnrollment}>
-          <div className="flex flex-col gap-6">{resourceSections}</div>
-          <div className="mt-6 space-y-4">
+        <SATMathLearningCenter searchParams={searchParams} enrollment={satEnrollment} resources={
+          <>
             {satPracticeLinks}
             {relatedGuides}
             {diagnostic}
             <ResourceNextSteps category={resource.category} />
-          </div>
+          </>
+        }>
+          {resourceSections}
         </SATMathLearningCenter>
       ) : (
       <article className="bg-white py-14 md:py-20">
@@ -269,9 +277,9 @@ function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })
 }
 
-function BlockContent({ block: { body, list, passage, passageTitle, questions } }: { block: ResourceBlock }) {
+function BlockContent({ block: { body, list, passage, passageTitle, questions }, compact = false }: { block: ResourceBlock; compact?: boolean }) {
   return (
-    <div className="mt-4 flex flex-col gap-4">
+    <div className={compact ? "mt-1.5 flex flex-col gap-2 text-sm" : "mt-4 flex flex-col gap-4"}>
       {body.map((p) => (
         <p key={p.slice(0, 40)} className="leading-relaxed text-ink">
           <RichText text={p} />

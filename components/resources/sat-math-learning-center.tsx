@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { connection } from "next/server"
-import { ArrowUpRight, ChartLine, ClipboardList } from "lucide-react"
+import { ArrowUpRight, ChartLine, ChevronDown, ClipboardList } from "lucide-react"
 import { DigitalSATWeeklyQuiz } from "@/components/weekly-practice/digital-sat-weekly-quiz"
 import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, isReadyEdition, SAT_MATH_DOMAINS, SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
 import { desmosLessons, SAT_DESMOS_URL } from "@/lib/sat-math-desmos-lessons"
@@ -11,9 +11,10 @@ type Props = {
   searchParams: Promise<{ edition?: string | string[] }>
   children: ReactNode
   enrollment: ReactNode
+  resources: ReactNode
 }
 
-export async function SATMathLearningCenter({ searchParams, children, enrollment }: Props) {
+export async function SATMathLearningCenter({ searchParams, children, enrollment, resources }: Props) {
   await connection()
   const { edition } = await searchParams
   const editions = getPublishedDigitalSATEditionList(satMathEditions)
@@ -120,33 +121,51 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
             Open the College Board testing version of Desmos <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <div className="mt-4 space-y-2">
-            {desmosLessons.map(({ title, example, input, output, mistake, shortcut }) => (
-              <details key={title} className="rounded-lg border border-line bg-warm px-3 open:pb-4 sm:px-4">
-                <summary className="cursor-pointer py-3 font-bold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">{title}</summary>
-                <div className="space-y-3 border-t border-line pt-3 text-sm leading-relaxed text-ink">
-                  <p><strong>Worked example. </strong>{example}</p>
-                  <div>
-                    <p className="font-bold text-navy">Calculator input</p>
-                    <ol className="mt-1 space-y-1">
-                      {input.map((line) => <li key={line}><code className="block whitespace-pre-wrap break-words rounded border border-line bg-white px-2.5 py-1.5 text-navy">{line}</code></li>)}
-                    </ol>
+          <ol aria-label="Desmos strategy lessons" className="mt-4 grid items-start gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {desmosLessons.map(({ title, example, input, output, mistake, shortcut }, index) => (
+              <li key={title} className="min-w-0">
+                <details className="group rounded-lg border border-line bg-warm">
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-bold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+                    <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-md bg-navy text-xs font-bold tabular-nums text-white">{index + 1}</span>
+                    <span className="flex-1">{title}</span>
+                    <ChevronDown size={16} className="shrink-0 group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <div className="space-y-2.5 border-t border-line px-3 py-3 text-sm leading-relaxed text-ink">
+                    <p><strong>Worked example. </strong>{example}</p>
+                    <div>
+                      <p className="font-bold text-navy">Calculator input</p>
+                      <ol className="mt-1 space-y-1">
+                        {input.map((line) => <li key={line}><code className="block whitespace-pre-wrap break-words rounded border border-line bg-white px-2 py-1.5 text-navy">{line}</code></li>)}
+                      </ol>
+                    </div>
+                    <p><strong>Expected output. </strong>{output}</p>
+                    <p><strong>Common mistake. </strong>{mistake}</p>
+                    <p><strong>Time-saving strategy. </strong>{shortcut}</p>
                   </div>
-                  <p><strong>Expected output. </strong>{output}</p>
-                  <p><strong>Common mistake. </strong>{mistake}</p>
-                  <p><strong>Time-saving strategy. </strong>{shortcut}</p>
-                </div>
-              </details>
+                </details>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
-        <details className="rounded-xl border border-line bg-white px-4 open:pb-5 sm:px-6">
-          <summary className="cursor-pointer py-4 text-lg font-extrabold text-navy">More Digital SAT Math examples and study tips</summary>
-          {children}
+        <details className="group rounded-xl border border-line bg-white px-4 open:pb-4 sm:px-6">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-lg font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+            Additional Math Examples &amp; Study Tips
+            <ChevronDown size={18} className="shrink-0 group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="divide-y divide-line border-t border-line">{children}</div>
         </details>
-        <p className="text-sm text-subtle">AhmedPrep creates independent practice and is not affiliated with College Board. Math 800 is a study goal.</p>
+
+        <details className="group rounded-xl border border-line bg-white px-4 open:pb-4 sm:px-6">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-lg font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+            More Digital SAT Resources
+            <ChevronDown size={18} className="shrink-0 group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="space-y-3 border-t border-line pt-3">{resources}</div>
+        </details>
+
         {enrollment}
+        <p className="px-1 text-sm leading-relaxed text-subtle">AhmedPrep creates independent practice and is not affiliated with College Board. Math 800 is a study goal.</p>
       </div>
     </article>
   )
