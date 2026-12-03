@@ -34,13 +34,13 @@ Before release, assess work against all five principles and the academic, techni
 
 ### Academic publication identity
 
-Use the approved [Winter SHSAT syllabus](../public/syllabi/2027/Winter%20SHSAT%20syllabus.pdf) and [Winter Digital SAT syllabus](../public/syllabi/2027/Winter%20Digital%20SAT%20syllabus.pdf) as the official visual references for academic PDFs. Match the relevant syllabus for branding, typography, headers, footers, margins, and page numbering. Use textbook-quality mathematical notation and sharp, embedded vector fonts. Check the exported pages for balanced spacing, legible mathematics, and complete content.
+Use the approved [Winter SHSAT syllabus](../public/syllabi/2027/Winter%20SHSAT%20syllabus.pdf) and [Winter Digital SAT syllabus](../public/syllabi/2027/Winter%20Digital%20SAT%20syllabus.pdf) as the official visual references for academic PDFs. Match the relevant syllabus for branding, typography, headers, footers, margins, and page numbering. Use textbook-quality mathematical notation and sharp, embedded vector fonts. Use the relevant syllabus as the layout template, matching its Lato hierarchy, wordmark, colors and section rules. Use compact title blocks, consistent page numbering, and two columns for short parallel content. Keep long equations and complex worked examples full-width. Include mathematically accurate vector graphs where they clarify the method. Verify embedded fonts, searchable text, PDF bookmarks, legible equations and complete content on rendered pages.
 
 ### Academic governance
 
 **Academic reviewer · Mr. Ahmed**
 
-Verify academic accuracy before requesting approval. Check the questions, solutions, answer keys, mathematical notation, and any exam or calculator claims. Check consistency between website versions and printable editions. Record Mr. Ahmed’s approval for the specific reviewed material and record production authorization separately. Keep free learning resources accessible without registration or payment.
+Verify academic accuracy before requesting approval. Check the questions, solutions, answer keys, mathematical notation, and any exam or calculator claims. Source website lessons, handbooks, student workbooks and instructor keys from the same reviewed curriculum. Keep answers in the instructor key and leave space to work in the student workbook. Confirm academic and visual approval for the exact edition before enabling free downloads on the Academy page. Record Mr. Ahmed’s approval for the specific reviewed material and record production authorization separately. Keep free learning resources accessible without registration or payment.
 
 ### Exam-specific resource navigation (December 2, 2026)
 
@@ -57,7 +57,7 @@ Status describes the scope listed in each row. **Completed** means the stated wo
 | Digital SAT Math 800 Learning Center | **Completed and approved.** The base resource is live. Subsequent visual refinements are completed locally and pending owner review. |
 | Weekly Math 800 challenges | **Completed and approved** for the quiz system and first edition. The first edition is scheduled for December 7, 2026 at midnight Eastern Time. Future editions require individual academic review. |
 | Desmos Mastery Academy with 32 instructional techniques | **Completed locally, pending academic review.** The expanded curriculum and exercises are available in the review preview. |
-| Free printable Desmos Mastery Handbook and companion workbook | **Completed as review drafts, pending academic review.** The handbook and academic review answer key exist. **Proposed:** the student-facing companion workbook and free public distribution after approval. |
+| Free printable Desmos Mastery Handbook and companion workbook | **Completed as review drafts, pending academic review.** The handbook, student workbook and instructor key are prepared for review. Free distribution follows academic and visual approval. |
 | Independent Bluebook-style testing tools | **Proposed.** Develop original AhmedPrep tools that teach the digital test format and clearly identify official College Board tools and materials. |
 | Reading & Writing 800 Learning Center | **Proposed.** Existing approved Reading & Writing resources remain available. |
 | Full-length Digital SAT mock exams and adaptive testing | **Proposed** as a digital testing initiative. Preserve previously approved program mock-exam policies. |

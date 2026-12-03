@@ -12,5 +12,6 @@ Apply these owner-approved standards in Codex, v0, and all other repository deve
 ## Academic materials and release checks
 
 - Use the approved [SHSAT syllabus](public/syllabi/2027/Winter%20SHSAT%20syllabus.pdf) and [Digital SAT syllabus](public/syllabi/2027/Winter%20Digital%20SAT%20syllabus.pdf) as the references for academic PDFs. Match branding, typography, headers, footers, margins, and page numbering. Use textbook-quality math notation, embedded vector fonts, and balanced layouts. Inspect the exported PDF.
+- Follow the Master Plan print design for Lato, section hierarchy, vector graphs and searchable, bookmarked PDFs. Generate student workbooks and instructor keys from the same reviewed content. Enable free downloads after academic and visual approval.
 - Verify academic accuracy and match website content to its printable counterpart. Record reviewer **Mr. Ahmed** and the approved revision only after his approval. Identify independent practice accurately and check exam-specific links.
 - Keep roadmap entries and drafts labeled by their current development, review, and release status. Require separate owner authorization for production publication, purchases, or changes beyond the approved task.
