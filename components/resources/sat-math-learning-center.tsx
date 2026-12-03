@@ -4,7 +4,8 @@ import { connection } from "next/server"
 import { ArrowUpRight, ChartLine, ChevronDown, ClipboardList } from "lucide-react"
 import { DigitalSATWeeklyQuiz } from "@/components/weekly-practice/digital-sat-weekly-quiz"
 import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, isReadyEdition, SAT_MATH_DOMAINS, SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
-import { desmosLessons, SAT_DESMOS_URL } from "@/lib/sat-math-desmos-lessons"
+import { SATDesmosMasteryAcademy } from "@/components/resources/sat-desmos-mastery-academy"
+import { academyTechniques } from "@/lib/sat-desmos-curriculum"
 import { satMathEditions } from "@/lib/sat-math-editions"
 
 type Props = {
@@ -62,7 +63,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
               <ChartLine size={20} aria-hidden="true" className="shrink-0 text-navy" />
               <h2 id="academy-card-heading" className="text-lg font-extrabold text-navy">Desmos Academy</h2>
             </div>
-            <p className="mt-2 mb-4 text-sm leading-relaxed text-ink">{desmosLessons.length} practical strategy lessons with shortcuts and worked examples.</p>
+            <p className="mt-2 mb-4 text-sm leading-relaxed text-ink">{academyTechniques.length} practical techniques with shortcuts and worked examples.</p>
             <a href="#desmos-academy" className="button button-navy-outline mt-auto w-fit">
               Explore lessons <ArrowUpRight size={16} aria-hidden="true" />
             </a>
@@ -115,38 +116,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           </details>
         </section>
 
-        <section id="desmos-academy" aria-labelledby="desmos-heading" className="scroll-mt-24 rounded-xl border border-line bg-white p-4 sm:p-6">
-          <h2 id="desmos-heading" className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">Desmos Strategy Academy</h2>
-          <a href={SAT_DESMOS_URL} target="_blank" rel="noopener noreferrer" className="text-link mt-2 inline-flex min-h-10 items-center gap-2">
-            Open the College Board testing version of Desmos <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-          <ol aria-label="Desmos strategy lessons" className="mt-4 grid items-start gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {desmosLessons.map(({ title, example, input, output, mistake, shortcut }, index) => (
-              <li key={title} className="min-w-0">
-                <details className="group rounded-lg border border-line bg-warm">
-                  <summary className="flex min-h-16 cursor-pointer list-none items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-bold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
-                    <span aria-hidden="true" className="grid size-7 shrink-0 place-items-center rounded-md bg-navy text-xs font-bold tabular-nums text-white">{index + 1}</span>
-                    <span className="flex-1">{title}</span>
-                    <ChevronDown size={16} className="shrink-0 group-open:rotate-180" aria-hidden="true" />
-                  </summary>
-                  <div className="space-y-2.5 border-t border-line px-3 py-3 text-sm leading-relaxed text-ink">
-                    <p><strong>Worked example. </strong>{example}</p>
-                    <div>
-                      <p className="font-bold text-navy">Calculator input</p>
-                      <ol className="mt-1 space-y-1">
-                        {input.map((line) => <li key={line}><code className="block whitespace-pre-wrap break-words rounded border border-line bg-white px-2 py-1.5 text-navy">{line}</code></li>)}
-                      </ol>
-                    </div>
-                    <p><strong>Expected output. </strong>{output}</p>
-                    <p><strong>Common mistake. </strong>{mistake}</p>
-                    <p><strong>Time-saving strategy. </strong>{shortcut}</p>
-                  </div>
-                </details>
-              </li>
-            ))}
-          </ol>
-        </section>
+        <SATDesmosMasteryAcademy />
 
         <details className="group rounded-xl border border-line bg-white px-4 open:pb-4 sm:px-6">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-lg font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
