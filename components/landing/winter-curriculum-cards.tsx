@@ -24,7 +24,7 @@ const PROGRAMS = [
     eyebrow: "Math & Reading/Writing",
     title: "Winter Digital SAT Mastery",
     description:
-      "Develop exam mastery through targeted instruction, timed practice and the 1600 Challenge.",
+      "Build mastery across all eight SAT domains with timed drills, Bluebook practice, Desmos and the 1600 Challenge.",
     syllabusHref: "/syllabi/2027/Winter%20Digital%20SAT%20syllabus.pdf",
     syllabusButton: "Winter Digital SAT Syllabus (PDF)",
     curriculumButton: "Explore Winter Digital SAT Curriculum",

@@ -20,7 +20,7 @@ test("Home Free Resources preview: Sunday Zoom card links to the live schedule",
   const src = read("components/landing/tools-resources.tsx")
   assert.match(src, /href: "\/free-sunday-classes"/)
   assert.match(src, /href="\/resources"/)
-  assert.match(src, /Explore all free resources/)
+  assert.match(src, /View all resources/)
   assert.doesNotMatch(src, /alternate between SHSAT and Digital SAT/)
 })
 
@@ -53,11 +53,11 @@ test("Programs: private tutoring keeps its contact-for-pricing behaviour", () =>
   assert.equal(getProgram("private_tutoring").price, null)
 })
 
-test("Home Programs & Pricing preview derives current tuition centrally and links to /programs-2027", () => {
+test("Home Programs & Pricing preview uses the live cohort catalog and links to /programs-2027", () => {
   const src = read("components/landing/programs-preview.tsx")
   assert.match(src, /TERMS_2027/)
-  assert.match(src, /priceFor\(/)
-  assert.match(src, /winterFoundingOfferActive\(/)
+  assert.match(src, /activeTerms\(TERMS_2027\)/)
+  assert.match(src, /cohortInquiryHref\(c\)/)
   assert.match(src, /href="\/programs-2027"/)
   assert.match(src, /Compare programs & pricing/)
   assert.doesNotMatch(src, /\$1,440|\$1,296|\$1,080|\$1,920|\$1,728|\$960|\$864/)
@@ -80,6 +80,6 @@ test("public copy does not claim the founder teaches every class", () => {
     assert.doesNotMatch(src, /personally taught by|Every (SHSAT |Winter SHSAT and Digital SAT )?class (is )?personally|I personally teach AhmedPrep|founder-taught/i, f)
     assert.doesNotMatch(src, /Instructors? (teach|teaches|teaching)\b/, `${f}: instructor assignments must be described as planned`)
   }
-  assert.match(read("components/landing/winter-2027-promo.tsx"), /qualified AhmedPrep SHSAT and Digital SAT Instructors are planned to teach/)
-  assert.match(read("components/landing/winter-2027-promo.tsx"), /personally teaches the Winter weekend SHSAT and Digital SAT cohorts/)
+  assert.match(read("components/landing/winter-2027-promo.tsx"), /qualified weekday instructors are planned.*under his academic guidance/)
+  assert.match(read("components/landing/winter-2027-promo.tsx"), /Mr\. Ahmed, our founder, teaches both Winter weekend cohorts himself/)
 })

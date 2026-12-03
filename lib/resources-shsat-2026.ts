@@ -514,7 +514,7 @@ export const SHSAT_2026_GUIDES: Resource[] = [
       {
         heading: "SHSAT prep in Astoria",
         body: [
-          `AhmedPrep offers [SHSAT prep in Astoria](/shsat) for students across Queens and NYC. Families who want to see our teaching before committing can attend the [free Sunday SHSAT class](/free-sunday-classes), and more guides are available in our [SHSAT resources](/resources).`,
+          `AhmedPrep offers [SHSAT prep in Astoria](/shsat) for students across Queens and NYC. Families who want to see our teaching before committing can attend the [free Sunday SHSAT class](/free-sunday-classes), and more guides are available in our [SHSAT resources](/resources#practice-tests).`,
         ],
       },
     ],
