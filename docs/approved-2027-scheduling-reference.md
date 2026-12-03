@@ -10,11 +10,19 @@
 - $20 per **actual instructional hour**. Weekend Summer/Fall SAT sessions are on site 10 AM–3 PM, but the 30-minute lunch break is excluded; 4.5 instructional hours per meeting.
 - Tuition fully upfront, no installments or discount stacking. Inquiry does not reserve a seat and there is no online checkout authorization.
 
-## Owner-approved design and communication standard (December 2, 2026)
+## Permanent owner-approved institutional standards
+
+### Institutional identity
+
+**AhmedPrep**
+
+**World-Class Prep at an Affordable Price.**
+
+### Mandatory quality principles
 
 **Clear. Concise. Precise. Balanced. Professional.**
 
-These five principles govern all AhmedPrep website pages, student and parent communications, syllabi, instructional materials, assessments, reports, and future digital learning tools.
+These principles apply permanently to AhmedPrep.com and future pages, SHSAT and Digital SAT curricula, student and parent portals, digital testing platforms, syllabi, worksheets, quizzes, mock exams, handbooks, study guides, answer keys, marketing materials, and institutional communications. Keep content succinct, purposeful, accurate, and easy to understand. Remove repetition, excessive whitespace, and visual clutter.
 
 - **Clear:** Use understandable language, logical organization, descriptive links, and an obvious next step.
 - **Concise:** Remove repetition and unnecessary wording; place detailed information where readers expect it.
@@ -22,13 +30,40 @@ These five principles govern all AhmedPrep website pages, student and parent com
 - **Balanced:** Maintain consistent margins, alignment, typography, card proportions, and spacing across screen sizes and printed pages. Use space efficiently without compromising readability.
 - **Professional:** Preserve AhmedPrep branding, academic rigor, accessibility, accurate terminology, and sharp, print-ready vector typography in PDFs.
 
-Before release, evaluate all five principles alongside the existing academic, technical, accessibility, and owner-approval requirements. This standard supplements the approved master plan and does not change program policies or authorize publication.
+Before release, assess work against all five principles and the academic, technical, accessibility, and owner-approval requirements. These standards supplement all previously approved policies. Separate owner authorization is required for unrelated changes, purchases, rebranding, or production deployment.
+
+### Academic publication identity
+
+Use the approved [Winter SHSAT syllabus](../public/syllabi/2027/Winter%20SHSAT%20syllabus.pdf) and [Winter Digital SAT syllabus](../public/syllabi/2027/Winter%20Digital%20SAT%20syllabus.pdf) as the official visual references for academic PDFs. Match the relevant syllabus for branding, typography, headers, footers, margins, and page numbering. Use textbook-quality mathematical notation and sharp, embedded vector fonts. Check the exported pages for balanced spacing, legible mathematics, and complete content.
+
+### Academic governance
+
+**Academic reviewer · Mr. Ahmed**
+
+Verify academic accuracy before requesting approval. Check the questions, solutions, answer keys, mathematical notation, and any exam or calculator claims. Check consistency between website versions and printable editions. Record Mr. Ahmed’s approval for the specific reviewed material and record production authorization separately. Keep free learning resources accessible without registration or payment.
 
 ### Exam-specific resource navigation (December 2, 2026)
 
 - Digital SAT-specific links must lead directly to Digital SAT content, and SHSAT-specific links must lead directly to SHSAT content. Shared resource directories must clearly distinguish the two exams.
 - Verify destination content, not only link labels. Test links on desktop and mobile before release, including practice, quizzes, score tools, archives, related guides and calls to action.
 - Do not advertise unreleased or unverified practice as available. Distinguish independent SAT-aligned material from official College Board resources; never guarantee scores.
+
+## Academic resource development roadmap
+
+Status describes the scope listed in each row. **Completed** means the stated work exists. **Approved** means the stated scope has been authorized. **Pending review** means further academic or owner review is due. **Proposed** means future development, with scope and release to be reviewed.
+
+| Initiative | Current status |
+| --- | --- |
+| Digital SAT Math 800 Learning Center | **Completed and approved.** The base resource is live. Subsequent visual refinements are completed locally and pending owner review. |
+| Weekly Math 800 challenges | **Completed and approved** for the quiz system and first edition. The first edition is scheduled for December 7, 2026 at midnight Eastern Time. Future editions require individual academic review. |
+| Desmos Mastery Academy with 32 instructional techniques | **Completed locally, pending academic review.** The expanded curriculum and exercises are available in the review preview. |
+| Free printable Desmos Mastery Handbook and companion workbook | **Completed as review drafts, pending academic review.** The handbook and academic review answer key exist. **Proposed:** the student-facing companion workbook and free public distribution after approval. |
+| Independent Bluebook-style testing tools | **Proposed.** Develop original AhmedPrep tools that teach the digital test format and clearly identify official College Board tools and materials. |
+| Reading & Writing 800 Learning Center | **Proposed.** Existing approved Reading & Writing resources remain available. |
+| Full-length Digital SAT mock exams and adaptive testing | **Proposed** as a digital testing initiative. Preserve previously approved program mock-exam policies. |
+| Equivalent SHSAT learning resources | **Completed and approved** for the existing resource guides and Weekly SHSAT Challenge. **Proposed:** expand to equivalent learning centers, printable materials, and independent testing tools. |
+
+These roadmap entries do not grant approval to publish a draft, modify an approved program, or commit to an unapproved launch date.
 
 ## Twelve approved cohort formats
 
