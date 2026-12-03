@@ -145,7 +145,7 @@ const reviewAids = [
 export const december7Edition: SATMathEdition = {
   kind: "math",
   date: "2026-12-07",
-  approval: { reviewer: "Mr. Tariq Ahmed" },
+  approval: { reviewer: "Mr. Ahmed" },
   questions: questions.map((question, index): SATMathQuestion => {
     const common = {
       id: `math-2026-12-07-${index + 1}`,
