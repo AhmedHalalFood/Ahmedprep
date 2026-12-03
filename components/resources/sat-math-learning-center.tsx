@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { connection } from "next/server"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowUpRight, ChartLine, ClipboardList } from "lucide-react"
 import { DigitalSATWeeklyQuiz } from "@/components/weekly-practice/digital-sat-weekly-quiz"
 import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, isReadyEdition, SAT_MATH_DOMAINS, SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
 import { desmosLessons, SAT_DESMOS_URL } from "@/lib/sat-math-desmos-lessons"
@@ -25,26 +25,64 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
 
   return (
     <article className="bg-site-canvas pb-10">
-      <header className="border-b-4 border-gold bg-navy py-8 text-white sm:py-11">
+      <header className="border-b-4 border-gold bg-navy py-4 text-center text-white sm:py-6">
         <div className="container max-w-4xl">
-          <p className="text-sm font-bold uppercase tracking-widest text-gold">AhmedPrep · Digital SAT Math practice</p>
-          <h1 className="mt-2 max-w-3xl text-balance text-3xl font-extrabold tracking-tight text-white sm:text-5xl">Digital SAT Math 800 Learning Center</h1>
-          <p className="mt-3 max-w-xl leading-relaxed text-white/90">Practice across all four Math domains, study worked solutions, and learn when Desmos can save you time.</p>
-          <nav aria-label="Learning center sections" className="mt-5 flex flex-wrap gap-3">
-            <a href="#weekly-challenge" className="button button-gold">Weekly challenge</a>
-            <a href="#desmos-academy" className="button border border-white/50 text-white hover:bg-white/10">Desmos academy</a>
+          <p className="text-xs font-bold uppercase tracking-widest text-gold">FREE DIGITAL SAT MATH PRACTICE</p>
+          <h1 className="mt-1 text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-white sm:text-4xl">Math 800 Learning Center</h1>
+          <p className="mt-1 text-sm leading-5 text-white/90 sm:text-base">Practice smarter. Solve faster. Aim for 800.</p>
+          <nav aria-label="Learning center sections" className="mt-3 flex flex-wrap justify-center gap-2">
+            <a href="#weekly-challenge" className="button-gold inline-flex min-h-9 items-center rounded-md px-3 text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm">Weekly Challenge</a>
+            <a href="#desmos-academy" className="inline-flex min-h-9 items-center rounded-md border border-white/50 px-3 text-xs font-bold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-sm">Desmos Academy</a>
           </nav>
         </div>
       </header>
 
-      <div className="container max-w-4xl space-y-5 pt-5 sm:space-y-6 sm:pt-6">
-        <section id="weekly-challenge" aria-labelledby="weekly-math-heading" className="scroll-mt-24 rounded-xl border border-line bg-white p-4 sm:p-6">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-brand">10 questions · Optional 18-minute timer</p>
-          <h2 id="weekly-math-heading" className="mt-1 text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">Weekly Math 800 Challenge</h2>
-          <p className="mt-2 text-sm leading-relaxed text-ink">Try challenging multiple-choice and student-produced questions. Get a breakdown by domain and worked solutions after submission. Approved editions release Mondays at midnight Eastern Time.</p>
-          <ul className="mt-3 grid gap-x-4 gap-y-1 text-sm font-semibold text-navy sm:grid-cols-2">
-            {SAT_MATH_DOMAINS.map((domain) => <li key={domain}>{domain}</li>)}
+      <div className="container max-w-4xl space-y-4 pt-4 sm:space-y-5 sm:pt-5">
+        <div className="grid gap-3 md:grid-cols-2">
+          <section aria-labelledby="challenge-card-heading" className="flex min-w-0 flex-col rounded-xl border border-line border-t-2 border-t-gold bg-white p-4 sm:p-5">
+            <div className="flex items-center gap-2.5">
+              <ClipboardList size={20} aria-hidden="true" className="shrink-0 text-navy" />
+              <h2 id="challenge-card-heading" className="text-lg font-extrabold text-navy">Weekly Challenge</h2>
+            </div>
+            <p className="mt-2 text-sm leading-relaxed text-ink">10 challenging questions · Optional 18-minute timer</p>
+            <p className="mt-2 mb-4 text-sm font-semibold leading-snug text-brand">
+              {selected ? (
+                <>{selected.date === editions[0]?.date ? "Now open" : "Archived edition"} · <time dateTime={selected.date}>{formatDigitalSATEditionDate(selected.date)}</time></>
+              ) : firstRelease ? (
+                <>Opens <time dateTime={firstRelease.date}>{formatDigitalSATEditionDate(firstRelease.date)}</time> at midnight ET</>
+              ) : edition === undefined ? "Awaiting academic approval" : "Edition unavailable"}
+            </p>
+            <a href="#weekly-challenge" className="button button-gold mt-auto w-fit">
+              {selected ? "Start challenge" : "View challenge"} <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </section>
+          <section aria-labelledby="academy-card-heading" className="flex min-w-0 flex-col rounded-xl border border-line border-t-2 border-t-navy bg-white p-4 sm:p-5">
+            <div className="flex items-center gap-2.5">
+              <ChartLine size={20} aria-hidden="true" className="shrink-0 text-navy" />
+              <h2 id="academy-card-heading" className="text-lg font-extrabold text-navy">Desmos Academy</h2>
+            </div>
+            <p className="mt-2 mb-4 text-sm leading-relaxed text-ink">{desmosLessons.length} practical strategy lessons with shortcuts and worked examples.</p>
+            <a href="#desmos-academy" className="button button-navy-outline mt-auto w-fit">
+              Explore lessons <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </section>
+        </div>
+
+        <section aria-labelledby="sat-math-domains-heading" className="rounded-lg border border-line bg-warm px-3 py-2.5 sm:px-4">
+          <h2 id="sat-math-domains-heading" className="text-xs font-bold uppercase tracking-wider text-navy">SAT Math domains</h2>
+          <ul className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-sm font-semibold leading-snug text-ink md:flex md:flex-wrap md:gap-x-5">
+            {SAT_MATH_DOMAINS.map((domain) => (
+              <li key={domain} className="flex items-baseline gap-1.5">
+                <span className="relative -top-0.5 size-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
+                {domain}
+              </li>
+            ))}
           </ul>
+        </section>
+
+        <section id="weekly-challenge" aria-labelledby="weekly-math-heading" className="scroll-mt-24 rounded-xl border border-line bg-white p-4 sm:p-6">
+          <h2 id="weekly-math-heading" className="text-2xl font-extrabold tracking-tight text-navy sm:text-3xl">Weekly Math 800 Challenge</h2>
+          <p className="mt-2 text-sm leading-relaxed text-ink">Try challenging multiple-choice and student-produced questions. Get a breakdown by domain and worked solutions after submission. Approved editions release Mondays at midnight Eastern Time.</p>
           {selected ? (
             <div className="mt-5 border-t border-line pt-4">
               <p className="mb-3 text-sm font-bold text-brand">
