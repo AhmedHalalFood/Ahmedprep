@@ -45,12 +45,11 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
     <article className={`${lato.className} bg-white pb-10 [--brand:#A6192E] [--navy:#0D2D4D]`}>
       <header className="border-b border-[#A6192E] bg-white py-4 text-center sm:py-5">
         <div className="container max-w-4xl">
-          <p className="text-lg leading-tight font-black text-[#A6192E]">AhmedPrep</p>
-          <p className="mb-2 text-xs font-bold text-[#A6192E]">World-Class Prep at an Affordable Price.</p>
+          <p className="mb-1 text-lg leading-tight font-black text-[#A6192E]">AhmedPrep</p>
           <p className="text-xs font-bold uppercase tracking-wider text-subtle">Free Digital SAT Math practice</p>
           <h1 className="mt-1 text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Math 800 Learning Center</h1>
           <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Practice smarter. Solve faster. Aim for 800.</p>
-          <nav aria-label="Learning center resources" className="mx-auto mt-4 grid max-w-3xl grid-cols-2 gap-2 sm:grid-cols-4">
+          <nav aria-label="Learning center resources" className="mx-auto mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
             <a href="#weekly-challenge" className="button-gold inline-flex min-h-11 items-center justify-center rounded-md px-2 py-2 text-center text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">Weekly Math Challenge</a>
             <a href="#desmos-academy" className={resourceLinkClass}>Desmos Mastery Academy</a>
             {studentPublications.map(({ filename, navigationLabel }) => (
@@ -68,26 +67,30 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
               <h2 id="challenge-card-heading" className="text-lg font-extrabold text-navy">Weekly Challenge</h2>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-ink">10 challenging questions · Optional 18-minute timer</p>
-            <p className="mt-2 mb-4 text-sm font-semibold leading-snug text-brand">
+            <p className="mt-2 text-sm font-semibold leading-snug text-brand">
               {selected ? (
                 <>{selected.date === editions[0]?.date ? "Now open" : "Archived edition"} · <time dateTime={selected.date}>{formatDigitalSATEditionDate(selected.date)}</time></>
               ) : firstRelease ? (
                 <>Opens <time dateTime={firstRelease.date}>{formatDigitalSATEditionDate(firstRelease.date)}</time> at midnight ET</>
               ) : edition === undefined ? "Awaiting academic approval" : "Edition unavailable"}
             </p>
-            <a href="#weekly-challenge" className="button button-gold mt-auto w-fit">
-              {selected ? "Start challenge" : "View challenge"} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            <div className="mt-auto pt-3">
+              <a href="#weekly-challenge" className="button button-gold w-fit">
+                {selected ? "Start challenge" : "View challenge"} <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
           </section>
           <section aria-labelledby="academy-card-heading" className="flex min-w-0 flex-col rounded-xl border border-line border-t-2 border-t-navy bg-white p-4 sm:p-5">
             <div className="flex items-center gap-2.5">
               <ChartLine size={20} aria-hidden="true" className="shrink-0 text-navy" />
               <h2 id="academy-card-heading" className="text-lg font-extrabold text-navy">Desmos Academy</h2>
             </div>
-            <p className="mt-2 mb-4 text-sm leading-relaxed text-ink">{academyTechniques.length} practical techniques with shortcuts and worked examples.</p>
-            <a href="#desmos-academy" className="button button-navy-outline mt-auto w-fit">
-              Explore lessons <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            <p className="mt-2 text-sm leading-relaxed text-ink">{academyTechniques.length} practical techniques with shortcuts and worked examples.</p>
+            <div className="mt-auto pt-3">
+              <a href="#desmos-academy" className="button button-navy-outline w-fit">
+                Explore lessons <ArrowUpRight size={16} aria-hidden="true" />
+              </a>
+            </div>
           </section>
         </div>
 
@@ -142,7 +145,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
         <section id="desmos-printables" aria-labelledby="desmos-printables-heading" className="scroll-mt-24 rounded-xl border border-line bg-white px-4 py-3 sm:px-6">
           <h2 id="desmos-printables-heading" className="text-lg font-extrabold text-navy">Free printable Desmos resources</h2>
           {studentPublications.length ? (
-            <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <ul className="mt-2 grid gap-x-5 gap-y-2 text-sm md:grid-cols-2">
               {studentPublications.map(({ title, filename }) => (
                 <li key={filename}><a className="text-link" href={`${desmosPdfPath(filename)}#page=1`} target="_blank" rel="noopener noreferrer" aria-label={`${title} (PDF), opens in new tab`}>{title} (PDF)</a><span className="mx-1.5 text-subtle" aria-hidden="true">·</span><a className="text-link" href={desmosPdfPath(filename)} download aria-label={`Download ${title}`}>Download</a></li>
               ))}
