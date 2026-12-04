@@ -119,18 +119,19 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
         </section>
 
         <section id="sat-math-domains" aria-labelledby="sat-math-domains-heading" className="scroll-mt-24 rounded-lg border border-line bg-warm px-3 py-2.5 sm:px-4">
-          <h2 id="sat-math-domains-heading" className="text-xs font-bold uppercase tracking-wider text-navy">Explore SAT Math by Domain</h2>
+          <h2 id="sat-math-domains-heading" className="text-xs font-bold uppercase tracking-wider text-navy">Desmos Strategies by SAT Math Domain</h2>
+          <p className="mt-1 text-xs text-subtle">Select a domain to explore targeted calculator techniques.</p>
           <ul className="mt-2 grid gap-2 sm:grid-cols-2">
             {academyDomainGroups.map((group) => (
               <li key={group.id} className="min-w-0">
-                <a href={domainHref(group.id)} aria-current={domain?.id === group.id ? "true" : undefined} className={`flex min-h-11 items-center justify-between gap-2 rounded-md border px-3 py-2 text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${domain?.id === group.id ? "border-navy bg-white" : "border-line bg-white hover:border-navy"}`}>
-                  <span className="min-w-0"><span className="block text-sm font-bold">{group.title}</span><span className="block text-xs text-subtle">{group.summary}</span></span>
+                <a href={domainHref(group.id)} aria-current={domain?.id === group.id ? "true" : undefined} className={`flex min-h-11 items-center justify-between gap-2 rounded-md border px-3 py-2 text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${domain?.id === group.id ? "border-navy bg-navy text-white!" : "border-line bg-white hover:border-navy"}`}>
+                  <span className="min-w-0"><span className="block text-sm font-bold">{group.title}</span><span className={`block text-xs ${domain?.id === group.id ? "text-white!" : "text-subtle"}`}>{group.techniques.length} techniques</span></span>
                   <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
                 </a>
               </li>
             ))}
           </ul>
-          <p className="mt-2 text-xs text-subtle">Browse existing Desmos lessons by topic. {domain && <a href={domainHref()} className="font-bold text-navy underline underline-offset-2">Show all 32 techniques</a>}</p>
+          <p className="mt-1 text-center text-xs"><a href={domainHref()} className="inline-flex min-h-11 items-center font-bold text-navy underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">Explore all 32 Desmos techniques</a></p>
         </section>
 
         <section id="weekly-challenge" aria-labelledby="weekly-math-heading" className="scroll-mt-24 rounded-xl border border-line bg-white p-4 sm:p-6">
