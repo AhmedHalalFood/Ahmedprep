@@ -4,7 +4,7 @@ import { useState } from "react"
 import { ArrowUpRight, ChevronDown } from "lucide-react"
 import { DigitalSATWeeklyQuiz, QuizContent } from "@/components/weekly-practice/digital-sat-weekly-quiz"
 import { desmosMasteryAssessment, desmosSpeedDrills } from "@/lib/sat-desmos-assessments"
-import { getAcademyLevels, techniqueDifficulty } from "@/lib/sat-desmos-curriculum"
+import { getAcademyDomain, getAcademyLevels, techniqueDifficulty } from "@/lib/sat-desmos-curriculum"
 import { desmosLessons, SAT_DESMOS_URL } from "@/lib/sat-math-desmos-lessons"
 import { academyNotation, calculatorClipboardExpression } from "@/lib/sat-desmos-notation"
 
@@ -117,7 +117,9 @@ function Activities() {
   )
 }
 
-export function SATDesmosMasteryAcademy({ reviewer }: { reviewer?: string }) {
+export function SATDesmosMasteryAcademy({ reviewer, domainId }: { reviewer?: string; domainId?: string }) {
+  const domain = getAcademyDomain(domainId)
+  const domainNumbers: readonly number[] | undefined = domain?.techniques
   const [query, setQuery] = useState("")
   const [difficulty, setDifficulty] = useState("All levels")
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
@@ -125,7 +127,7 @@ export function SATDesmosMasteryAcademy({ reviewer }: { reviewer?: string }) {
     .map((level) => ({
       ...level,
       lessons: level.lessons.filter(({ number, difficulty: rating, content }) =>
-        (difficulty === "All levels" || difficulty === rating) && terms.every((term) =>
+        (!domainNumbers || domainNumbers.includes(number)) && (difficulty === "All levels" || difficulty === rating) && terms.every((term) =>
           `${number} ${level.title} ${content[0]} ${content[1]} ${content[2]}`.toLowerCase().includes(term))),
     }))
     .filter(({ lessons }) => lessons.length > 0)
@@ -165,11 +167,12 @@ export function SATDesmosMasteryAcademy({ reviewer }: { reviewer?: string }) {
           </select>
         </label>
       </div>
+      {domain && <p className="mt-3 rounded-lg bg-warm px-3 py-2 text-sm font-bold text-navy">Showing {domain.title} techniques. <a href="#sat-math-domains" className="underline underline-offset-2">Change domain</a></p>}
       <p role="status" className="mt-2 text-xs font-semibold text-subtle">{count} {count === 1 ? "technique" : "techniques"}</p>
       <ol aria-label="Desmos mastery levels" className="my-3 grid items-start gap-2 sm:grid-cols-2">
         {matches.map((level) => (
           <li key={level.title} className="min-w-0 [&:has(>details[open])]:sm:col-span-2">
-            <details className="group rounded-lg border border-line bg-white" open={terms.length > 0 || undefined}>
+            <details className="group rounded-lg border border-line bg-white" open={Boolean(domain) || terms.length > 0 || undefined}>
               <summary className={disclosure + " min-h-16"}>
                 <span className="block min-w-0"><span className="block text-xs font-semibold text-brand">Level {levels.findIndex(({ title }) => title === level.title) + 1}</span>{level.title} <span className="text-xs text-subtle">({level.lessons.length})</span></span>
                 <ChevronDown size={16} className={chevron} aria-hidden="true" />
