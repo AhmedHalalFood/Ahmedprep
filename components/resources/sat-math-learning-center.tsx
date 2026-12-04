@@ -50,7 +50,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           <h1 className="mt-1 text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Math 800 Learning Center</h1>
           <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Practice smarter. Solve faster. Aim for 800.</p>
           <nav aria-label="Learning center resources" className="mx-auto mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
-            <a href="#weekly-challenge" className="button-gold inline-flex min-h-11 items-center justify-center rounded-md px-2 py-2 text-center text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">Weekly Math Challenge</a>
+            <a href="#weekly-challenge" className={resourceLinkClass}>Weekly Math Challenge</a>
             <a href="#desmos-academy" className={resourceLinkClass}>Desmos Mastery Academy</a>
             {studentPublications.map(({ filename, navigationLabel }) => (
               <a key={filename} href={`${desmosPdfPath(filename)}#page=1`} target="_blank" rel="noopener noreferrer" aria-label={`${navigationLabel}, opens in new tab`} className={resourceLinkClass}>{navigationLabel}</a>
