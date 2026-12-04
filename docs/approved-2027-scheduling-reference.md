@@ -50,7 +50,11 @@ Verify academic accuracy before requesting approval. Check the questions, soluti
 
 ### Digital academic design and free resources
 
-Carry the institutional red signature, white canvas and navy academic heading hierarchy into digital learning resources. Use Lato for academic reading surfaces. Keep the first screen compact and put the most useful academic actions first. Use short labels, clear keyboard focus, responsive controls, and expandable sections for detailed instruction. Keep enrollment invitations and institutional disclaimers concise and findable.
+Use the stacked AhmedPrep name and motto in institutional red `#A6192E`, academic headings in navy `#0D2D4D`, and a white canvas with fine borders. Use Lato at consistent weights and prefer scalable WOFF2 web fonts where available. Use accessible MathML for mathematical notation and SVG for icons, graphs and illustrations where appropriate. Preserve clear type and sharp lines at standard and high display densities.
+
+Keep introductions compact and put the primary academic resources first. When there are four primary resources, use a two-by-two grid where space permits, with equal widths, balanced heights and aligned actions. Stack cards on narrow screens for readability. Use short labels, clear keyboard focus, and compact expandable sections for supplementary instruction. Keep enrollment invitations and institutional disclaimers concise and findable.
+
+Put separate View PDF and Download actions in the document card. Reuse the Winter syllabus viewing behavior and let readers print through their PDF viewer or device menu. Preserve approved PDF bytes, including embedded fonts and vector content. Check layouts at 320, 375, 390, 768, 1024 and 1440 CSS pixels and at 200% browser zoom. Verify the absence of horizontal overflow and clipped text and confirm that actions remain usable.
 
 State what to enter in Desmos, where to read the answer, and when an algebraic method is faster. Classify individual techniques by the reasoning they demand. Check examples, cues and exact entries in the testing calculator. Use the same difficulty and lesson source for the web and print editions.
 

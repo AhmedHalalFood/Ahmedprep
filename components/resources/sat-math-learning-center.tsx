@@ -2,7 +2,7 @@ import type { ReactNode } from "react"
 import Link from "next/link"
 import localFont from "next/font/local"
 import { connection } from "next/server"
-import { ArrowUpRight, ChartLine, ChevronDown, ClipboardList } from "lucide-react"
+import { ArrowUpRight, ChartLine, ChevronDown, ClipboardList, FileText } from "lucide-react"
 import { PdfViewLink } from "@/components/pdf-view-link"
 import { DigitalSATWeeklyQuiz } from "@/components/weekly-practice/digital-sat-weekly-quiz"
 import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, isReadyEdition, SAT_MATH_DOMAINS, SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
@@ -14,14 +14,18 @@ import { desmosPublicationApproval, getPublishedDesmosStudentPublications } from
 
 const lato = localFont({
   src: [
-    { path: "../../styles/fonts/lato-Regular.woff", weight: "400" },
-    { path: "../../styles/fonts/lato-Bold.woff", weight: "700" },
-    { path: "../../styles/fonts/lato-Black.woff", weight: "900" },
+    { path: "../../styles/fonts/lato-Regular.woff2", weight: "400" },
+    { path: "../../styles/fonts/lato-Bold.woff2", weight: "700" },
+    { path: "../../styles/fonts/lato-Black.woff2", weight: "900" },
   ],
   display: "swap",
 })
 
-const resourceLinkClass = "inline-flex min-h-11 items-center justify-center rounded-md border border-navy/35 px-2 py-2 text-center text-xs font-bold text-navy hover:bg-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm"
+const resourceCardClass = "flex min-w-0 flex-col gap-2 rounded-md border border-line bg-white p-3 sm:p-4"
+const resourceTitleClass = "text-base font-bold leading-snug text-navy sm:text-lg"
+const resourceActionClass = "inline-flex min-h-11 items-center justify-center rounded-sm border border-navy/40 px-3 py-1 text-center text-sm font-bold text-navy hover:bg-warm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+const disclosureClass = "group rounded-md border border-line bg-white px-3 open:pb-3 sm:px-4"
+const summaryClass = "flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 py-2 font-bold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden"
 const desmosPdfPath = (filename: string) => `/resources/desmos/${filename}`
 
 type Props = {
@@ -43,69 +47,92 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
     : undefined
 
   return (
-    <article className={`${lato.className} bg-white pb-10 [--brand:#A6192E] [--navy:#0D2D4D]`}>
-      <header className="border-b border-[#A6192E] bg-white py-4 text-center sm:py-5">
-        <div className="container max-w-4xl">
-          <p className="text-lg leading-tight font-black text-[#A6192E]">AhmedPrep</p>
-          <p className="mb-2 text-xs font-bold text-[#A6192E]">World-Class Prep at an Affordable Price.</p>
-          <p className="text-xs font-bold uppercase tracking-wider text-subtle">Free Digital SAT Math practice</p>
-          <h1 className="mt-1 text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Math 800 Learning Center</h1>
-          <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Practice smarter. Solve faster. Aim for 800.</p>
-          <nav aria-label="Learning center resources" className="mx-auto mt-4 grid max-w-3xl grid-cols-2 gap-2 sm:grid-cols-4">
-            <a href="#weekly-challenge" className="button-gold inline-flex min-h-11 items-center justify-center rounded-md px-2 py-2 text-center text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">Weekly Math Challenge</a>
-            <a href="#desmos-academy" className={resourceLinkClass}>Desmos Mastery Academy</a>
-            {studentPublications.map(({ filename, navigationLabel }) => (
-              <PdfViewLink key={filename} href={desmosPdfPath(filename)} label={navigationLabel} className={resourceLinkClass}>{navigationLabel}</PdfViewLink>
-            ))}
-          </nav>
+    <article className={`${lato.className} bg-white pb-10 [--color-brand:#A6192E] [--navy:#0D2D4D]`}>
+      <header className="border-b border-[#A6192E]! bg-white">
+        <div className="container flex max-w-4xl flex-col gap-2 py-2.5 sm:grid sm:grid-cols-2 sm:items-center sm:gap-x-3 sm:py-3">
+          <div className="text-[#A6192E]">
+            <p className="text-lg leading-tight font-black">AhmedPrep</p>
+            <p className="text-xs leading-snug font-bold">World-Class Prep at an Affordable Price.</p>
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-[1.375rem] leading-tight font-black tracking-tight text-navy sm:text-[1.625rem]">Math 800 Learning Center</h1>
+            <p className="text-sm leading-snug text-ink">Free Digital SAT Math practice</p>
+          </div>
         </div>
       </header>
 
-      <div className="container max-w-4xl space-y-4 pt-4 sm:space-y-5 sm:pt-5">
-        <div className="grid gap-3 md:grid-cols-2">
-          <section aria-labelledby="challenge-card-heading" className="flex min-w-0 flex-col rounded-xl border border-line border-t-2 border-t-gold bg-white p-4 sm:p-5">
-            <div className="flex items-center gap-2.5">
-              <ClipboardList size={20} aria-hidden="true" className="shrink-0 text-navy" />
-              <h2 id="challenge-card-heading" className="text-lg font-extrabold text-navy">Weekly Challenge</h2>
+      <div className="container max-w-4xl space-y-3 pt-3 sm:space-y-4 sm:pt-4">
+        <div id="desmos-printables" className="grid scroll-mt-24 gap-2.5 sm:auto-rows-fr sm:grid-cols-2 sm:gap-3">
+          <section aria-labelledby="challenge-card-heading" className={resourceCardClass}>
+            <div className="flex items-start gap-2">
+              <ClipboardList size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
+              <h2 id="challenge-card-heading" className={resourceTitleClass}>Weekly Math Challenge</h2>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-ink">10 challenging questions · Optional 18-minute timer</p>
-            <p className="mt-2 mb-4 text-sm font-semibold leading-snug text-brand">
-              {selected ? (
-                <>{selected.date === editions[0]?.date ? "Now open" : "Archived edition"} · <time dateTime={selected.date}>{formatDigitalSATEditionDate(selected.date)}</time></>
-              ) : firstRelease ? (
-                <>Opens <time dateTime={firstRelease.date}>{formatDigitalSATEditionDate(firstRelease.date)}</time> at midnight ET</>
-              ) : edition === undefined ? "Awaiting academic approval" : "Edition unavailable"}
-            </p>
-            <a href="#weekly-challenge" className="button button-gold mt-auto w-fit">
-              {selected ? "Start challenge" : "View challenge"} <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </section>
-          <section aria-labelledby="academy-card-heading" className="flex min-w-0 flex-col rounded-xl border border-line border-t-2 border-t-navy bg-white p-4 sm:p-5">
-            <div className="flex items-center gap-2.5">
-              <ChartLine size={20} aria-hidden="true" className="shrink-0 text-navy" />
-              <h2 id="academy-card-heading" className="text-lg font-extrabold text-navy">Desmos Academy</h2>
+            <div className="space-y-1 text-sm leading-snug text-ink">
+              <p>10 questions · Optional 18-minute timer</p>
+              <p className="font-bold text-brand">
+                {selected ? (
+                  <>{selected.date === editions[0]?.date ? "Now open" : "Archived edition"} · <time dateTime={selected.date}>{formatDigitalSATEditionDate(selected.date)}</time></>
+                ) : firstRelease ? (
+                  <>Opens <time dateTime={firstRelease.date}>{formatDigitalSATEditionDate(firstRelease.date)}</time> at midnight ET</>
+                ) : edition === undefined ? "Awaiting academic approval" : "Edition unavailable"}
+              </p>
             </div>
-            <p className="mt-2 mb-4 text-sm leading-relaxed text-ink">{academyTechniques.length} practical techniques with shortcuts and worked examples.</p>
-            <a href="#desmos-academy" className="button button-navy-outline mt-auto w-fit">
-              Explore lessons <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
+            <div className="mt-auto pt-1">
+              <a href="#weekly-challenge" className={resourceActionClass}>
+                {selected ? "Start challenge" : "View challenge"} <ArrowUpRight size={14} aria-hidden="true" className="ml-1 shrink-0" />
+              </a>
+            </div>
           </section>
+          <section aria-labelledby="academy-card-heading" className={resourceCardClass}>
+            <div className="flex items-start gap-2">
+              <ChartLine size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
+              <h2 id="academy-card-heading" className={resourceTitleClass}>Desmos Mastery Academy</h2>
+            </div>
+            <p className="text-sm leading-snug text-ink">{academyTechniques.length} calculator techniques with shortcuts and worked examples.</p>
+            <div className="mt-auto pt-1">
+              <a href="#desmos-academy" className={resourceActionClass}>
+                Explore lessons <ArrowUpRight size={14} aria-hidden="true" className="ml-1 shrink-0" />
+              </a>
+            </div>
+          </section>
+          {studentPublications.map(({ title, filename, pages }) => (
+            <section key={filename} aria-labelledby={filename + "-heading"} className={resourceCardClass}>
+              <div className="flex items-start gap-2">
+                <FileText size={18} aria-hidden="true" className="mt-0.5 shrink-0 text-brand" />
+                <h2 id={filename + "-heading"} className={resourceTitleClass}>{title}</h2>
+              </div>
+              <p className="text-sm leading-snug text-ink">{pages} pages · Free printable PDF</p>
+              <div className="mt-auto flex flex-wrap gap-2 pt-1">
+                <PdfViewLink href={desmosPdfPath(filename)} label={`View PDF: ${title}`} className={resourceActionClass}>
+                  View PDF
+                </PdfViewLink>
+                <a href={desmosPdfPath(filename)} download aria-label={`Download PDF: ${title}`} className={resourceActionClass}>
+                  Download
+                </a>
+              </div>
+            </section>
+          ))}
         </div>
 
-        <section aria-labelledby="sat-math-domains-heading" className="rounded-lg border border-line bg-warm px-3 py-2.5 sm:px-4">
-          <h2 id="sat-math-domains-heading" className="text-xs font-bold uppercase tracking-wider text-navy">SAT Math domains</h2>
-          <ul className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-sm font-semibold leading-snug text-ink md:flex md:flex-wrap md:gap-x-5">
-            {SAT_MATH_DOMAINS.map((domain) => (
-              <li key={domain} className="flex items-baseline gap-1.5">
-                <span className="relative -top-0.5 size-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
-                {domain}
-              </li>
-            ))}
-          </ul>
-        </section>
+        {studentPublications.length ? (
+          <p className="px-1 text-sm leading-snug text-subtle"><strong>Print:</strong> Open the PDF and choose Print in the viewer or your device’s share menu.</p>
+        ) : (
+          <p className="px-1 text-sm text-subtle">The handbook and student workbook will be available here after academic approval.</p>
+        )}
 
-        <section id="weekly-challenge" aria-labelledby="weekly-math-heading" className="scroll-mt-24 rounded-xl border border-line bg-white p-4 sm:p-6">
-          <h2 id="weekly-math-heading" className="text-2xl font-extrabold tracking-tight text-navy sm:text-[1.65rem]">Weekly Math 800 Challenge</h2>
+        <details className={disclosureClass}>
+          <summary className={summaryClass}>
+            SAT Math domains
+            <ChevronDown size={16} className="shrink-0 group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <ul className="grid list-disc gap-x-6 gap-y-1 border-t border-line pt-2 pl-5 text-sm leading-snug text-ink sm:grid-cols-2">
+            {SAT_MATH_DOMAINS.map((domain) => <li key={domain}>{domain}</li>)}
+          </ul>
+        </details>
+
+        <section id="weekly-challenge" aria-labelledby="weekly-math-heading" className="scroll-mt-24 rounded-md border border-line bg-white p-3 sm:p-4">
+          <h2 id="weekly-math-heading" className="text-lg font-black tracking-tight text-navy sm:text-xl">Weekly Math 800 Challenge</h2>
           <p className="mt-2 text-sm leading-relaxed text-ink">Try challenging multiple-choice and student-produced questions. Get a breakdown by domain and worked solutions after submission. Approved editions release Mondays at midnight Eastern Time.</p>
           {selected ? (
             <div className="mt-5 border-t border-line pt-4">
@@ -140,42 +167,16 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
 
         <SATDesmosMasteryAcademy reviewer={desmosPublicationApproval?.reviewer} />
 
-        <section id="desmos-printables" aria-labelledby="desmos-printables-heading" className="scroll-mt-24 rounded-xl border border-line bg-white px-4 py-3 sm:px-6">
-          <h2 id="desmos-printables-heading" className="text-lg font-extrabold text-navy">Free printable Desmos resources</h2>
-          {studentPublications.length ? (
-            <>
-              <ul className="mt-2 grid gap-3 sm:grid-cols-2">
-                {studentPublications.map(({ title, filename }) => (
-                  <li key={filename} className="min-w-0">
-                    <h3 className="text-sm font-bold text-navy">{title}</h3>
-                    <div className="mt-1 flex flex-wrap gap-2">
-                      <PdfViewLink href={desmosPdfPath(filename)} label={`View PDF: ${title}`} className={resourceLinkClass}>
-                        View PDF
-                      </PdfViewLink>
-                      <a href={desmosPdfPath(filename)} download aria-label={`Download PDF: ${title}`} className={resourceLinkClass}>
-                        Download PDF
-                      </a>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-2 text-sm text-subtle"><strong>Print:</strong> Open the PDF and choose Print in the viewer or your device’s share menu.</p>
-            </>
-          ) : (
-            <p className="mt-1 text-sm text-subtle">The handbook and student workbook will be available here after academic approval.</p>
-          )}
-        </section>
-
-        <details className="group rounded-xl border border-line bg-white px-4 open:pb-4 sm:px-6">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-lg font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+        <details className={disclosureClass}>
+          <summary className={summaryClass}>
             Additional Math Examples &amp; Study Tips
             <ChevronDown size={18} className="shrink-0 group-open:rotate-180" aria-hidden="true" />
           </summary>
           <div className="divide-y divide-line border-t border-line">{children}</div>
         </details>
 
-        <details className="group rounded-xl border border-line bg-white px-4 open:pb-4 sm:px-6">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-lg font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
+        <details className={disclosureClass}>
+          <summary className={summaryClass}>
             More Digital SAT Resources
             <ChevronDown size={18} className="shrink-0 group-open:rotate-180" aria-hidden="true" />
           </summary>
