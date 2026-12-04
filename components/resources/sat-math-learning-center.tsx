@@ -45,17 +45,8 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
     <article className={`${lato.className} bg-white pb-10 [--brand:#A6192E] [--navy:#0D2D4D]`}>
       <header className="border-b border-[#A6192E] bg-white py-4 text-center sm:py-5">
         <div className="container max-w-4xl">
-          <p className="mb-1 text-lg leading-tight font-black text-[#A6192E]">AhmedPrep</p>
-          <p className="text-xs font-bold uppercase tracking-wider text-subtle">Free Digital SAT Math practice</p>
-          <h1 className="mt-1 text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Math 800 Learning Center</h1>
-          <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Practice smarter. Solve faster. Aim for 800.</p>
-          <nav aria-label="Learning center resources" className="mx-auto mt-4 grid grid-cols-2 gap-2 md:grid-cols-4">
-            <a href="#weekly-challenge" className={resourceLinkClass}>Weekly Math Challenge</a>
-            <a href="#desmos-academy" className={resourceLinkClass}>Desmos Mastery Academy</a>
-            {studentPublications.map(({ filename, navigationLabel }) => (
-              <a key={filename} href={`${desmosPdfPath(filename)}#page=1`} target="_blank" rel="noopener noreferrer" aria-label={`${navigationLabel}, opens in new tab`} className={resourceLinkClass}>{navigationLabel}</a>
-            ))}
-          </nav>
+          <h1 className="text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Math 800 Learning Center</h1>
+          <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Free Digital SAT Math practice. Practice smarter. Aim for 800.</p>
         </div>
       </header>
 
@@ -64,7 +55,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           <section aria-labelledby="challenge-card-heading" className="flex min-w-0 flex-col rounded-xl border border-line border-t-2 border-t-gold bg-white p-4 sm:p-5">
             <div className="flex items-center gap-2.5">
               <ClipboardList size={20} aria-hidden="true" className="shrink-0 text-navy" />
-              <h2 id="challenge-card-heading" className="text-lg font-extrabold text-navy">Weekly Challenge</h2>
+              <h2 id="challenge-card-heading" className="text-lg font-extrabold text-navy">Weekly Math Challenge</h2>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-ink">10 challenging questions · Optional 18-minute timer</p>
             <p className="mt-2 text-sm font-semibold leading-snug text-brand">
@@ -83,7 +74,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           <section aria-labelledby="academy-card-heading" className="flex min-w-0 flex-col rounded-xl border border-line border-t-2 border-t-navy bg-white p-4 sm:p-5">
             <div className="flex items-center gap-2.5">
               <ChartLine size={20} aria-hidden="true" className="shrink-0 text-navy" />
-              <h2 id="academy-card-heading" className="text-lg font-extrabold text-navy">Desmos Academy</h2>
+              <h2 id="academy-card-heading" className="text-lg font-extrabold text-navy">Desmos Mastery Academy</h2>
             </div>
             <p className="mt-2 text-sm leading-relaxed text-ink">{academyTechniques.length} practical techniques with shortcuts and worked examples.</p>
             <div className="mt-auto pt-3">
@@ -93,6 +84,29 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
             </div>
           </section>
         </div>
+
+        <section id="desmos-printables" aria-labelledby="desmos-printables-heading" className="scroll-mt-24 rounded-xl border border-line bg-warm px-4 py-3 sm:px-5">
+          <h2 id="desmos-printables-heading" className="text-lg font-extrabold text-navy">Free Study Materials</h2>
+          {studentPublications.length ? (
+            <>
+              <ul className="mt-3 grid gap-3 md:grid-cols-2">
+                {studentPublications.map(({ title, filename, pages, navigationLabel }) => (
+                  <li key={filename} className="flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-white p-3">
+                    <h3 className="text-sm font-extrabold text-navy">{navigationLabel.replace(/^Free /, "")}</h3>
+                    <p className="text-xs text-subtle">{pages} pages · Printable PDF</p>
+                    <div className="mt-2 grid grid-cols-2 gap-2">
+                      <a className="inline-flex min-h-11 items-center justify-center rounded-md bg-navy px-2 py-2 text-center text-sm font-bold text-white! hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy" href={`${desmosPdfPath(filename)}#page=1`} target="_blank" rel="noopener noreferrer" aria-label={`View ${title}, opens in new tab`}>View PDF</a>
+                      <a className={resourceLinkClass} href={desmosPdfPath(filename)} download aria-label={`Download ${title}`}>Download</a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-center text-xs text-subtle">Free access · No registration required · Print from the PDF viewer</p>
+            </>
+          ) : (
+            <p className="mt-1 text-sm text-subtle">The handbook and student workbook will be available here after academic approval.</p>
+          )}
+        </section>
 
         <section aria-labelledby="sat-math-domains-heading" className="rounded-lg border border-line bg-warm px-3 py-2.5 sm:px-4">
           <h2 id="sat-math-domains-heading" className="text-xs font-bold uppercase tracking-wider text-navy">SAT Math domains</h2>
@@ -142,18 +156,6 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
 
         <SATDesmosMasteryAcademy reviewer={desmosPublicationApproval?.reviewer} />
 
-        <section id="desmos-printables" aria-labelledby="desmos-printables-heading" className="scroll-mt-24 rounded-xl border border-line bg-white px-4 py-3 sm:px-6">
-          <h2 id="desmos-printables-heading" className="text-lg font-extrabold text-navy">Free printable Desmos resources</h2>
-          {studentPublications.length ? (
-            <ul className="mt-2 grid gap-x-5 gap-y-2 text-sm md:grid-cols-2">
-              {studentPublications.map(({ title, filename }) => (
-                <li key={filename}><a className="text-link" href={`${desmosPdfPath(filename)}#page=1`} target="_blank" rel="noopener noreferrer" aria-label={`${title} (PDF), opens in new tab`}>{title} (PDF)</a><span className="mx-1.5 text-subtle" aria-hidden="true">·</span><a className="text-link" href={desmosPdfPath(filename)} download aria-label={`Download ${title}`}>Download</a></li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-1 text-sm text-subtle">The handbook and student workbook will be available here after academic approval.</p>
-          )}
-        </section>
 
         <details className="group rounded-xl border border-line bg-white px-4 open:pb-4 sm:px-6">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-lg font-extrabold leading-snug text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand [&::-webkit-details-marker]:hidden">
