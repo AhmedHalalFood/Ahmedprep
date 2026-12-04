@@ -54,7 +54,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
             <a href="#weekly-challenge" className="button-gold inline-flex min-h-11 items-center justify-center rounded-md px-2 py-2 text-center text-xs font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:text-sm">Weekly Math Challenge</a>
             <a href="#desmos-academy" className={resourceLinkClass}>Desmos Mastery Academy</a>
             {studentPublications.map(({ filename, navigationLabel }) => (
-              <a key={filename} href={desmosPdfPath(filename)} download className={resourceLinkClass}>{navigationLabel}</a>
+              <a key={filename} href={desmosPdfPath(filename)} target="_blank" rel="noopener noreferrer" aria-label={`${navigationLabel}, opens in new tab`} className={resourceLinkClass}>{navigationLabel}</a>
             ))}
           </nav>
         </div>
@@ -144,7 +144,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           {studentPublications.length ? (
             <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {studentPublications.map(({ title, filename }) => (
-                <li key={filename}><a className="text-link" href={desmosPdfPath(filename)} download>{title} (PDF)</a></li>
+                <li key={filename}><a className="text-link" href={desmosPdfPath(filename)} target="_blank" rel="noopener noreferrer" aria-label={`${title} (PDF), opens in new tab`}>{title} (PDF)</a><span className="mx-1.5 text-subtle" aria-hidden="true">·</span><a className="text-link" href={desmosPdfPath(filename)} download aria-label={`Download ${title}`}>Download</a></li>
               ))}
             </ul>
           ) : (
