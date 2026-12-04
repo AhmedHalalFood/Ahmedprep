@@ -92,7 +92,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
               <ul className="mt-3 grid gap-3 md:grid-cols-2">
                 {studentPublications.map(({ title, filename, pages, navigationLabel }) => (
                   <li key={filename} className="flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-white p-3">
-                    <h3 className="text-sm font-extrabold text-navy">{navigationLabel === "Free Student Workbook" ? "Student Desmos Workbook" : navigationLabel.replace(/^Free /, "")}</h3>
+                    <h3 className="text-sm font-extrabold text-navy">{navigationLabel === "Free Student Workbook" ? "Desmos Workbook" : navigationLabel.replace(/^Free /, "")}</h3>
                     <p className="text-xs text-subtle">{pages} pages · Printable PDF</p>
                     <div className="mt-2 grid grid-cols-2 gap-2">
                       <a className="inline-flex min-h-11 items-center justify-center rounded-md bg-navy px-2 py-2 text-center text-sm font-bold text-white! hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy" href={`${desmosPdfPath(filename)}#page=1`} target="_blank" rel="noopener noreferrer" aria-label={`View ${title}, opens in new tab`}>View PDF</a>
