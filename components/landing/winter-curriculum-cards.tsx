@@ -1,4 +1,5 @@
 import { ArrowRight, FileText } from "lucide-react"
+import { PdfViewLink } from "@/components/pdf-view-link"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
 
@@ -59,18 +60,15 @@ export function WinterCurriculumCards() {
             </div>
 
             <div className="mt-auto flex w-full flex-col gap-1">
-              <TrackedLink
+              <PdfViewLink
                 href={p.syllabusHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                event={EVENTS.programCtaClick}
-                eventProps={{ location: "home_programs_preview", cta: p.syllabusCta }}
-                aria-label={`${p.syllabusButton}, opens in new tab`}
+                label={p.syllabusButton}
+                tracking={{ event: EVENTS.programCtaClick, eventProps: { location: "home_programs_preview", cta: p.syllabusCta } }}
                 className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-navy px-3 py-2 text-center text-sm leading-snug font-extrabold text-white! transition-colors hover:bg-brand hover:text-white! focus-visible:bg-brand focus-visible:text-white! focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 <FileText size={18} aria-hidden="true" className="shrink-0 text-current" />
                 {p.syllabusButton}
-              </TrackedLink>
+              </PdfViewLink>
               <TrackedLink
                 href={p.curriculumHref}
                 event={EVENTS.programCtaClick}
