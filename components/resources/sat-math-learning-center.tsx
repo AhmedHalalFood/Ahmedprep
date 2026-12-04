@@ -4,9 +4,9 @@ import localFont from "next/font/local"
 import { connection } from "next/server"
 import { ArrowUpRight, ChartLine, ChevronDown, ClipboardList } from "lucide-react"
 import { DigitalSATWeeklyQuiz } from "@/components/weekly-practice/digital-sat-weekly-quiz"
-import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, isReadyEdition, SAT_MATH_DOMAINS, SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
+import { formatDigitalSATEditionDate, getPublishedDigitalSATEditionList, isReadyEdition, SAT_MATH_CHALLENGE_PATH, SAT_MATH_PATH } from "@/lib/digital-sat-weekly-quiz"
 import { SATDesmosMasteryAcademy } from "@/components/resources/sat-desmos-mastery-academy"
-import { academyTechniques } from "@/lib/sat-desmos-curriculum"
+import { academyDomainGroups, academyTechniques, getAcademyDomain } from "@/lib/sat-desmos-curriculum"
 import { satMathEditions } from "@/lib/sat-math-editions"
 
 import { desmosPublicationApproval, getPublishedDesmosStudentPublications } from "@/lib/sat-desmos-publications"
@@ -24,7 +24,7 @@ const resourceLinkClass = "inline-flex min-h-11 items-center justify-center roun
 const desmosPdfPath = (filename: string) => `/resources/desmos/${filename}`
 
 type Props = {
-  searchParams: Promise<{ edition?: string | string[] }>
+  searchParams: Promise<{ edition?: string | string[]; domain?: string | string[] }>
   children: ReactNode
   enrollment: ReactNode
   resources: ReactNode
@@ -32,7 +32,15 @@ type Props = {
 
 export async function SATMathLearningCenter({ searchParams, children, enrollment, resources }: Props) {
   await connection()
-  const { edition } = await searchParams
+  const { edition, domain: requestedDomain } = await searchParams
+  const domain = getAcademyDomain(requestedDomain)
+  const domainHref = (id?: string) => {
+    const params = new URLSearchParams()
+    if (typeof edition === "string") params.set("edition", edition)
+    if (id) params.set("domain", id)
+    const query = params.toString()
+    return `${SAT_MATH_PATH}${query ? `?${query}` : ""}#desmos-academy`
+  }
   const studentPublications = getPublishedDesmosStudentPublications()
   const editions = getPublishedDigitalSATEditionList(satMathEditions)
   const selected = edition === undefined ? editions[0] : editions.find(({ date }) => date === edition)
@@ -89,12 +97,14 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           <h2 id="desmos-printables-heading" className="text-lg font-extrabold text-navy">Free Study Materials</h2>
           {studentPublications.length ? (
             <>
-              <ul className="mt-3 grid gap-3 md:grid-cols-2">
+              <ul className="mt-1 divide-y divide-line">
                 {studentPublications.map(({ title, filename, pages, navigationLabel }) => (
-                  <li key={filename} className="flex min-w-0 flex-col gap-1 rounded-lg border border-line bg-white p-3">
+                  <li key={filename} className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
+                    <div className="min-w-0 flex-1 basis-40">
                     <h3 className="text-sm font-extrabold text-navy">{navigationLabel === "Free Student Workbook" ? "Desmos Workbook" : navigationLabel.replace(/^Free /, "")}</h3>
-                    <p className="text-xs text-subtle">{pages} pages · Printable PDF</p>
-                    <div className="mt-2 grid grid-cols-2 gap-2">
+                    <p className="text-xs text-subtle">{pages} pages · PDF</p>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
                       <a className="inline-flex min-h-11 items-center justify-center rounded-md bg-navy px-2 py-2 text-center text-sm font-bold text-white! hover:bg-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy" href={`${desmosPdfPath(filename)}#page=1`} target="_blank" rel="noopener noreferrer" aria-label={`View ${title}, opens in new tab`}>View PDF</a>
                       <a className={resourceLinkClass} href={desmosPdfPath(filename)} download aria-label={`Download ${title}`}>Download</a>
                     </div>
@@ -108,16 +118,19 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           )}
         </section>
 
-        <section aria-labelledby="sat-math-domains-heading" className="rounded-lg border border-line bg-warm px-3 py-2.5 sm:px-4">
-          <h2 id="sat-math-domains-heading" className="text-xs font-bold uppercase tracking-wider text-navy">SAT Math domains</h2>
-          <ul className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-1 text-sm font-semibold leading-snug text-ink md:flex md:flex-wrap md:gap-x-5">
-            {SAT_MATH_DOMAINS.map((domain) => (
-              <li key={domain} className="flex items-baseline gap-1.5">
-                <span className="relative -top-0.5 size-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
-                {domain}
+        <section id="sat-math-domains" aria-labelledby="sat-math-domains-heading" className="scroll-mt-24 rounded-lg border border-line bg-warm px-3 py-2.5 sm:px-4">
+          <h2 id="sat-math-domains-heading" className="text-xs font-bold uppercase tracking-wider text-navy">Explore SAT Math by Domain</h2>
+          <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+            {academyDomainGroups.map((group) => (
+              <li key={group.id} className="min-w-0">
+                <a href={domainHref(group.id)} aria-current={domain?.id === group.id ? "true" : undefined} className={`flex min-h-11 items-center justify-between gap-2 rounded-md border px-3 py-2 text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${domain?.id === group.id ? "border-navy bg-white" : "border-line bg-white hover:border-navy"}`}>
+                  <span className="min-w-0"><span className="block text-sm font-bold">{group.title}</span><span className="block text-xs text-subtle">{group.summary}</span></span>
+                  <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+                </a>
               </li>
             ))}
           </ul>
+          <p className="mt-2 text-xs text-subtle">Browse existing Desmos lessons by topic. {domain && <a href={domainHref()} className="font-bold text-navy underline underline-offset-2">Show all 32 techniques</a>}</p>
         </section>
 
         <section id="weekly-challenge" aria-labelledby="weekly-math-heading" className="scroll-mt-24 rounded-xl border border-line bg-white p-4 sm:p-6">
@@ -154,7 +167,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           </details>
         </section>
 
-        <SATDesmosMasteryAcademy reviewer={desmosPublicationApproval?.reviewer} />
+        <SATDesmosMasteryAcademy key={domain?.id ?? "all"} reviewer={desmosPublicationApproval?.reviewer} domainId={domain?.id} />
 
 
         <details className="group rounded-xl border border-line bg-white px-4 open:pb-4 sm:px-6">
