@@ -53,8 +53,13 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
     <article className={`${lato.className} bg-white pb-10 [--brand:#A6192E] [--navy:#0D2D4D]`}>
       <header className="border-b border-[#A6192E] bg-white py-4 text-center sm:py-5">
         <div className="container max-w-4xl">
-          <h1 className="text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Math 800 Learning Center</h1>
-          <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Free Digital SAT Math practice. Practice smarter. Aim for 800.</p>
+          <p className="text-xs font-bold uppercase tracking-wider text-subtle">Digital SAT Learning Center</p>
+          <h1 className="mt-1 text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Math 800 Learning Center</h1>
+          <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Learn. Practice. Improve. Aim for 800.</p>
+          <div aria-label="Digital SAT learning areas" className="mx-auto mt-3 grid max-w-xl grid-cols-2 gap-2 text-sm">
+            <div className="flex min-h-11 flex-col items-center justify-center rounded-md bg-navy px-2 py-2 font-bold text-white!">Math 800<span className="text-xs font-normal text-white/90">Available now</span></div>
+            <div className="flex min-h-11 flex-col items-center justify-center rounded-md border border-line bg-warm px-2 py-2 font-bold text-navy">Reading &amp; Writing 800<span className="text-xs font-normal text-subtle">In development</span></div>
+          </div>
         </div>
       </header>
 
@@ -86,7 +91,7 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
             </div>
             <p className="mt-2 text-sm leading-relaxed text-ink">{academyTechniques.length} practical techniques with shortcuts and worked examples.</p>
             <div className="mt-auto pt-3">
-              <a href="#desmos-academy" className="button button-navy-outline w-fit">
+              <a href={domainHref()} className="button button-navy-outline w-fit">
                 Explore lessons <ArrowUpRight size={16} aria-hidden="true" />
               </a>
             </div>
@@ -117,6 +122,8 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
             <p className="mt-1 text-sm text-subtle">The handbook and student workbook will be available here after academic approval.</p>
           )}
         </section>
+
+        {enrollment}
 
         <section id="sat-math-domains" aria-labelledby="sat-math-domains-heading" className="scroll-mt-24 rounded-lg border border-line bg-warm px-3 py-2.5 sm:px-4">
           <h2 id="sat-math-domains-heading" className="text-xs font-bold uppercase tracking-wider text-navy">Desmos Strategies by SAT Math Domain</h2>
@@ -187,7 +194,6 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
           <div className="space-y-3 border-t border-line pt-3">{resources}</div>
         </details>
 
-        {enrollment}
         <p className="px-1 text-sm leading-relaxed text-subtle">AhmedPrep creates independent practice and is not affiliated with College Board. Math 800 is a study goal.</p>
       </div>
     </article>
