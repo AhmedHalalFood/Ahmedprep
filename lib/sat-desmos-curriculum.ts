@@ -227,3 +227,15 @@ export function getAcademyLevels() {
     return { ...level, lessons }
   })
 }
+
+/** Navigation groupings of existing techniques; not a complete SAT domain syllabus. */
+export const academyDomainGroups = [
+  { id: "algebra", title: "Algebra", summary: "Linear equations, systems and inequalities", techniques: [2, 3, 4, 6, 7, 8, 9, 10, 24] },
+  { id: "advanced-math", title: "Advanced Math", summary: "Quadratics, nonlinear equations and functions", techniques: [11, 12, 13, 14, 15, 16, 17, 18, 19, 23, 24, 31] },
+  { id: "data-analysis", title: "Problem-Solving and Data Analysis", summary: "Ratios, statistics, probability and regression", techniques: [5, 20, 21, 22, 24, 28, 29] },
+  { id: "geometry-trigonometry", title: "Geometry and Trigonometry", summary: "Circles, coordinate geometry and trigonometry", techniques: [25, 26, 27] },
+] as const
+
+export function getAcademyDomain(id: unknown) {
+  return academyDomainGroups.find((group) => group.id === id)
+}
