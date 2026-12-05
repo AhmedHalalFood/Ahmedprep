@@ -56,6 +56,18 @@ State what to enter in Desmos, where to read the answer, and when an algebraic m
 
 Offer approved student PDFs directly and free of charge, without requiring registration, payment or email. Keep review drafts and instructor keys outside public download paths. For Desmos, record Mr. Ahmed’s approval for the exact reviewed revision in the publication registry and add only the approved handbook and workbook in the same release change. Check direct file URLs and verify that the web and PDF content match. Owner authorization is required before deployment.
 
+### Digital SAT academic excellence and retention standard (owner-approved December 5, 2026)
+
+Apply to both Math and Reading & Writing, including weekly challenges, interactive lessons, handbooks, workbooks and assessments.
+
+- Aim for mastery of the hardest authentic SAT-aligned reasoning, including difficult multi-step problems, subtle distractors and advanced applications. Provide a progression from prerequisites to exam-level and upper-end challenge questions; difficulty must come from reasoning, not ambiguous wording, excessive arithmetic or off-syllabus content. Never guarantee an 800 or 1600 score.
+- Cover every official exam domain and skill through reviewed curriculum development. Write original questions; distinguish independent AhmedPrep practice from official College Board materials. Verify current exam specifications before developing new material.
+- For each worked question, provide a concise learning clue, correct answer, clear step-by-step reasoning, a useful memory cue or mnemonic when appropriate, and the likely exam trap. Explain why incorrect choices fail when instructive. In Math, compare algebraic and Desmos methods where useful; in Reading & Writing, identify textual evidence or the governing language rule.
+- Promote durable retention through retrieval practice, spaced review (suggested intervals: 1, 3, 7 and 14 days), cumulative mixed practice, error correction and transfer to unfamiliar questions. Keep learning enjoyable through short challenges, optional timed drills, immediate feedback after attempts and mastery milestones; avoid distracting decorations or pressure-based gamification.
+- Use sharp scalable Lato web typography, SVG/vector diagrams and semantic mathematical notation. All printed materials must follow the approved AhmedPrep identity, embedded vector fonts, searchable mathematical text, fine rules, balanced textbook layout and high-quality printing. Maintain readable type, accessible controls and no horizontal clipping; avoid repeating the name and motto inside a web page when the global header already displays them. Keep the red institutional signature on every academic PDF page.
+- Organize the Digital SAT Learning Center around Math 800 and Reading & Writing 800, with the latter labeled in development until approved and actually available. Retain existing Math routes, free resources and academic approvals. Keep the compact enrollment invitation after the free study materials and before the domain lessons, with approved delivery details and existing tracked links.
+- Future curriculum development must undergo independent answer verification, difficulty and explanation review, accessibility and print-quality checks, and Mr. Ahmed's approval of the exact revision before publication. This standard does not retroactively certify new or revised questions or authorize a production deployment.
+
 ### Exam-specific resource navigation (December 2, 2026)
 
 - Digital SAT-specific links must lead directly to Digital SAT content, and SHSAT-specific links must lead directly to SHSAT content. Shared resource directories must clearly distinguish the two exams.
