@@ -72,9 +72,9 @@ export default async function ResourcePage({ params, searchParams }: { params: P
   )
   const satEnrollment = !isShsat && isTermActive("winter") && (
     <section aria-labelledby="sat-winter-enrollment-title" className={mathCenter
-      ? "rounded-xl border-l-4 border-gold bg-navy p-4 text-white sm:p-5"
+      ? "rounded-xl border-l-4 border-gold bg-navy px-4 py-3 text-white"
       : "mt-8 rounded-xl border border-gold/50 bg-warm p-5 sm:p-6"}>
-      <div className={mathCenter ? "flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between" : undefined}>
+      <div className={mathCenter ? "flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between" : undefined}>
         <div className="min-w-0">
           {!mathCenter && <p className="text-xs font-extrabold uppercase tracking-wider text-brand">Winter 2027 · Digital SAT classes</p>}
           <h2 id="sat-winter-enrollment-title" className={mathCenter ? "text-lg font-extrabold leading-snug text-gold" : "mt-1 text-xl font-extrabold text-navy"}>
@@ -82,7 +82,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
           </h2>
           <p className={mathCenter ? "mt-1 text-sm leading-relaxed text-white/90" : "mt-2 text-sm leading-relaxed text-ink"}>
             {mathCenter ? (
-              <>Weekday classes are live on Zoom. Weekend classes meet in person in Astoria. Up to {MAX_CLASS_SIZE} students per class.</>
+              <>Live weekday Zoom classes · In-person weekends in Astoria · Up to {MAX_CLASS_SIZE} students per class.</>
             ) : (
               <>Live online weekday and in-person Astoria weekend Digital SAT preparation.
                 Small groups of up to 12 students, with Math and Reading &amp; Writing practice.</>
