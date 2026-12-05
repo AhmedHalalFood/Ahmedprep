@@ -51,11 +51,10 @@ export async function SATMathLearningCenter({ searchParams, children, enrollment
 
   return (
     <article className={`${lato.className} bg-white pb-10 [--brand:#A6192E] [--navy:#0D2D4D]`}>
-      <header className="border-b border-[#A6192E] bg-white py-4 text-center sm:py-5">
+      <header className="border-b border-[#A6192E] bg-white py-3 text-center sm:py-4">
         <div className="container max-w-4xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-subtle">Digital SAT Learning Center</p>
-          <h1 className="mt-1 text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Math 800 Learning Center</h1>
-          <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Learn. Practice. Improve. Aim for 800.</p>
+          <h1 className="text-balance text-[1.75rem] leading-tight font-extrabold tracking-tight text-navy sm:text-[2rem]">Digital SAT Learning Center</h1>
+          <p className="mt-1 text-sm leading-5 text-ink sm:text-base">Learn. Practice. Improve. Aim for 1600.</p>
           <div aria-label="Digital SAT learning areas" className="mx-auto mt-3 grid max-w-xl grid-cols-2 gap-2 text-sm">
             <div className="flex min-h-11 flex-col items-center justify-center rounded-md bg-navy px-2 py-2 font-bold text-white!">Math 800<span className="text-xs font-normal text-white/90">Available now</span></div>
             <div className="flex min-h-11 flex-col items-center justify-center rounded-md border border-line bg-warm px-2 py-2 font-bold text-navy">Reading &amp; Writing 800<span className="text-xs font-normal text-subtle">In development</span></div>
