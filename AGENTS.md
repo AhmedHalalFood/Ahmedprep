@@ -9,6 +9,13 @@ Apply these owner-approved standards in Codex, v0, and all other repository deve
 - Apply the same standard to SHSAT and Digital SAT curricula, portals, testing tools, syllabi, worksheets, quizzes, mock exams, guides, handbooks, answer keys, marketing, and institutional communications.
 - Preserve approved pricing, schedules, enrollment, payments, and other program policies. Keep free learning resources accessible without registration or payment.
 
+## Digital SAT academic rigor and retention
+
+- Apply the Master Plan's Digital SAT academic excellence and retention standard to both Math and Reading & Writing. Build toward the hardest authentic exam-aligned reasoning with clear explanations, useful learning clues, memorable mnemonics where suitable, and verified solutions; never inflate difficulty with ambiguity or guarantee scores.
+- Teach transfer and retention with retrieval practice, spaced review, cumulative questions, error analysis and enjoyable short challenges. Explain traps, distractors and efficient methods. Compare Desmos and algebra in Math; cite textual evidence or the governing language rule in Reading & Writing.
+- Maintain sharp scalable Lato typography, semantic mathematics, SVG/vector illustrations and fine-print PDF quality. Avoid duplicated branding on web pages where the main header already supplies it; preserve the institutional signature on every academic PDF page.
+- Keep Math 800 and Reading & Writing 800 organized as complementary learning areas. Label unreleased material in development; do not link to nonexistent courses. Require independent academic verification and Mr. Ahmed's approval of each exact new revision before publication.
+
 ## Academic materials and release checks
 
 - Apply the Master Plan's academic print standard to all current and future handbooks, workbooks, answer keys, syllabi, worksheets and mock exams. Stack the Lato AhmedPrep wordmark and exact motto in `#A6192E`. Use `#0D2D4D` for academic titles and headings, a white background, fine red rules, compact spacing, consistent margins and page numbers.
