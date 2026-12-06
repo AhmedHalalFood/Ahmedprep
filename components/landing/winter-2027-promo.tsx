@@ -42,10 +42,10 @@ export function Winter2027Promo() {
   if (!winterCohorts.length) return null
   return (
     <section id="top" aria-labelledby="winter-2027-promo-title" className="overflow-hidden bg-navy text-cream">
-      <div className="container grid items-center gap-5 py-5 md:py-6 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-7">
-        <div className="flex min-w-0 flex-col gap-3 py-1">
-          <div className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-center gap-2">
+      <div className="container grid items-center gap-3 py-4 sm:gap-5 sm:py-5 md:py-6 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-7">
+        <div className="flex min-w-0 flex-col gap-2.5 py-1 text-center sm:gap-3 sm:text-left">
+          <div className="flex flex-col gap-2 sm:gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               <span className="inline-flex w-fit items-center gap-2 rounded-full bg-gold px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-navy">
                 <Snowflake size={14} aria-hidden="true" />
                 Winter 2027
@@ -55,26 +55,30 @@ export function Winter2027Promo() {
                 Enrollment Open
               </span>
             </div>
-          <div className="space-y-2">
-            <h1 id="winter-2027-promo-title" className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-cream sm:text-4xl lg:text-[2.4rem]">
+          <div className="space-y-1.5 sm:space-y-2">
+            <h1 id="winter-2027-promo-title" className="text-balance text-[1.75rem] font-extrabold leading-tight tracking-tight text-cream sm:text-4xl lg:text-[2.4rem]">
               {shsatOpen && satOpen ? "Winter SHSAT & Digital SAT Prep" : shsatOpen ? "Winter SHSAT Prep" : "Winter Digital SAT Prep"}
             </h1>
             <BrandMotto tone="dark" size="lg" className="py-1" />
-            <p className="text-pretty text-sm leading-relaxed text-cream/85 sm:text-base">
-              Mr. Ahmed, our founder, teaches both Winter weekend cohorts himself.
-            </p>
-            <p className="text-pretty text-sm leading-relaxed text-cream/85">
-              During February–March, qualified weekday instructors are planned to accommodate Ramadan, under his academic guidance.
-            </p>
-            <p className="text-sm font-semibold leading-snug text-cream">
-              Astoria classes in person · Weekday Digital SAT on Zoom
-            </p>
+            <div className="mx-auto max-w-md space-y-1 sm:mx-0 sm:max-w-none sm:space-y-2">
+              <p className="text-pretty text-sm leading-snug text-cream/85 sm:text-base sm:leading-relaxed">
+                <span className="sm:hidden">Founder Mr. Ahmed personally teaches both Winter weekend cohorts.</span>
+                <span className="hidden sm:inline">Mr. Ahmed, our founder, teaches both Winter weekend cohorts himself.</span>
+              </p>
+              <p className="text-pretty text-sm leading-snug text-cream/85 sm:leading-relaxed">
+                <span className="sm:hidden">Feb–Mar: qualified weekday instructors planned for Ramadan, under his academic guidance.</span>
+                <span className="hidden sm:inline">During February–March, qualified weekday instructors are planned to accommodate Ramadan, under his academic guidance.</span>
+              </p>
+              <p className="rounded-md bg-white/5 px-2 py-1.5 text-sm font-semibold leading-snug text-cream sm:rounded-none sm:bg-transparent sm:p-0">
+                <span className="block sm:inline">Astoria classes in person</span><span className="hidden sm:inline"> · </span><span className="block sm:inline">Weekday Digital SAT on Zoom</span>
+              </p>
+            </div>
           </div>
           </div>
 
           <ul className="grid min-w-0 grid-cols-3 gap-2 border-y border-gold/25 py-2 sm:gap-4">
             {STATS.map(({ icon: Icon, value, detail }) => (
-              <li key={value} className="flex min-w-0 items-start gap-2">
+              <li key={value} className="flex min-w-0 items-start justify-center gap-2 sm:justify-start">
                 <Icon size={17} className="mt-0.5 hidden shrink-0 text-gold sm:block" aria-hidden="true" />
                 <div className="min-w-0">
                   <span className="block break-words text-sm font-extrabold leading-tight text-cream sm:text-base">{value}</span>
@@ -85,7 +89,7 @@ export function Winter2027Promo() {
           </ul>
 
 
-          <TrackedLink href="/programs-2027" event={EVENTS.programCtaClick} eventProps={{ location: "home_winter_promo", cta: "explore_winter_programs" }} className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-bold text-cream! underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">View Winter programs <ArrowRight size={16} aria-hidden="true" /></TrackedLink>
+          <TrackedLink href="/programs-2027" event={EVENTS.programCtaClick} eventProps={{ location: "home_winter_promo", cta: "explore_winter_programs" }} className="inline-flex min-h-11 w-fit items-center gap-2 self-center text-sm font-bold text-cream! sm:self-start underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">View Winter programs <ArrowRight size={16} aria-hidden="true" /></TrackedLink>
         </div>
 
         <div className="relative flex min-w-0 flex-col rounded-xl border border-gold/45 bg-cream px-5 py-4 text-navy shadow-lg sm:px-6">
