@@ -125,6 +125,28 @@ const DUPLICATE_ERRORS = new Set(["invalid_idempotent_request", "concurrent_idem
 // Resend's own test inboxes. Submissions from these never reach a real person, so the admin copy goes there too.
 const isTestAddress = (email: string) => /@resend\.dev$/i.test(email)
 
+type EmailClient = ReturnType<typeof createEmailClient>
+type SendArgs = Parameters<EmailClient["emails"]["send"]>
+type SafeSendResult = { data: { id: string } | null; error: { name: string; message: string } | null }
+
+export const TRANSPORT_EXCEPTION = "transport_exception"
+
+/**
+ * Resend normally reports failures as `{ error }`, but a network fault, timeout, or SDK bug can throw instead. A throw
+ * here would skip the failure bookkeeping below and leave a saved lead looking "pending", so it becomes an ordinary
+ * delivery error.
+ */
+async function safeSend(client: EmailClient, scope: string, ...args: SendArgs): Promise<SafeSendResult> {
+  try {
+    const { data, error } = await client.emails.send(...args)
+    return { data: data ?? null, error: error ? { name: error.name, message: error.message } : null }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err)
+    console.error(`[${scope}] Email transport threw:`, message)
+    return { data: null, error: { name: TRANSPORT_EXCEPTION, message } }
+  }
+}
+
 export async function deliverLead({
   scope,
   fromLocalPart,
@@ -207,7 +229,9 @@ ${allRows
 
   const testMode = isTestAddress(replyTo)
   const resend = createEmailClient(apiKey)
-  const { data: sent, error } = await resend.emails.send(
+  const { data: sent, error } = await safeSend(
+    resend,
+    scope,
     {
       from: INTERNAL_SENDER,
       to: [testMode ? "delivered@resend.dev" : RECIPIENT],
@@ -238,7 +262,9 @@ ${allRows
   if (confirmation) {
     // AhmedPrep already has the lead, so a failed confirmation keeps the registration and is reported, not treated as a failed registration.
     // The confirmation body is deterministic, so a repeat submission reuses the same key and Resend never sends it twice.
-    const { data: confirmed, error: confirmError } = await resend.emails.send(
+    const { data: confirmed, error: confirmError } = await safeSend(
+      resend,
+      scope,
       {
         from: FAMILY_SENDER,
         to: [confirmation.to],
@@ -254,7 +280,9 @@ ${allRows
     } else {
       confirmationStatus = "failed"
       console.error(`[${scope}] Confirmation email failed:`, confirmError?.name, confirmError?.message)
-      const { error: alertError } = await resend.emails.send(
+      const { error: alertError } = await safeSend(
+        resend,
+        scope,
         {
           from: INTERNAL_SENDER,
           to: [testMode ? "delivered@resend.dev" : RECIPIENT],
@@ -300,7 +328,9 @@ export async function sendAdminAlert({
   const domain = process.env.RESEND_EMAIL_DOMAIN
   if (!apiKey || !domain) return false
   const testMode = isTestAddress(replyTo)
-  const { error } = await createEmailClient(apiKey).emails.send(
+  const { error } = await safeSend(
+    createEmailClient(apiKey),
+    scope,
     {
       from: INTERNAL_SENDER,
       to: [testMode ? "delivered@resend.dev" : RECIPIENT],
@@ -322,7 +352,9 @@ export async function sendConfirmationEmail(confirmation: Confirmation, fromLoca
   const apiKey = process.env.RESEND_API_KEY
   const domain = process.env.RESEND_EMAIL_DOMAIN
   if (!apiKey || !domain) return { ok: false as const, error: "Email delivery is not configured." }
-  const { data, error } = await createEmailClient(apiKey).emails.send(
+  const { data, error } = await safeSend(
+    createEmailClient(apiKey),
+    "confirmation-resend",
     {
       from: FAMILY_SENDER,
       to: [confirmation.to],

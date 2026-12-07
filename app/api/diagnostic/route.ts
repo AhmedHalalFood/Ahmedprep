@@ -1,6 +1,7 @@
 import { EMAIL_PATTERN, PROGRAMS, clean, fail, hasPhoneDigits, readBody, screenSubmission } from "@/lib/lead-delivery"
 import { saveAndDeliverLead } from "@/lib/lead-storage"
 import { buildDiagnosticConfirmation } from "@/lib/diagnostic-confirmation"
+import { isValidPreferredDate } from "@/lib/preferred-date"
 
 export async function POST(request: Request) {
   const body = await readBody(request)
@@ -29,10 +30,12 @@ export async function POST(request: Request) {
     !hasPhoneDigits(data.parentPhone) ||
     !EMAIL_PATTERN.test(data.parentEmail) ||
     !PROGRAMS.has(data.program) ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(data.preferredDate) ||
-    Number.isNaN(Date.parse(data.preferredDate))
+    !data.preferredDate
   ) {
     return fail(400, "Please complete all required fields.")
+  }
+  if (!isValidPreferredDate(data.preferredDate)) {
+    return fail(400, "Please choose a valid preferred date that is today or later.")
   }
 
   return saveAndDeliverLead({
