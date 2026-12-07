@@ -57,11 +57,14 @@ export type Confirmation = {
   subject: string
   heading: string
   paragraphs: string[]
+  /** Opt-in branding for the diagnostic acknowledgment; other emails keep their existing layout. */
+  branding?: "diagnostic"
   /** Optional button inserted after the paragraph at `afterParagraph`. Only https links are rendered. */
   link?: { label: string; href: string; afterParagraph: number }
 }
 
-function confirmationBody({ heading, paragraphs, link }: Confirmation) {
+function confirmationBody({ heading, paragraphs, link, branding }: Confirmation) {
+  const diagnostic = branding === "diagnostic"
   const safeLink = link && /^https:\/\//i.test(link.href) ? link : undefined
   const textParts = ["AhmedPrep.com", heading, ...paragraphs]
   const htmlParts = paragraphs.map((p) => `<p style="margin:0 0 14px;white-space:pre-wrap">${escapeHtml(p)}</p>`)
@@ -70,14 +73,14 @@ function confirmationBody({ heading, paragraphs, link }: Confirmation) {
     htmlParts.splice(
       safeLink.afterParagraph + 1,
       0,
-      `<p style="margin:0 0 18px"><a href="${escapeHtml(safeLink.href)}" style="display:inline-block;background:#f2b31a;color:#0b1d35;font-weight:bold;text-decoration:none;padding:12px 20px">${escapeHtml(safeLink.label)}</a></p>`,
+      `<p style="margin:0 0 18px"><a href="${escapeHtml(safeLink.href)}" style="display:inline-block;background:${diagnostic ? "#A6192E" : "#f2b31a"};color:${diagnostic ? "#ffffff" : "#0b1d35"};font-weight:bold;text-decoration:none;padding:12px 20px">${escapeHtml(safeLink.label)}</a></p>`,
     )
   }
   return {
     text: textParts.join("\n\n"),
-    html: `<div style="font-family:Arial,sans-serif;color:#0b1d35;line-height:1.6;max-width:560px;border-top:4px solid #f2b31a">
-<p style="margin:0;padding:16px 0 4px;font-size:20px;font-weight:800;letter-spacing:-0.02em"><a href="https://ahmedprep.com" style="color:#0b1d35;text-decoration:none">AhmedPrep<span style="color:#1d4ed8">.com</span></a></p>
-<h2 style="margin:0 0 16px">${escapeHtml(heading)}</h2>
+    html: `<div style="font-family:Arial,sans-serif;color:#0b1d35;line-height:1.6;max-width:560px;border-top:4px solid ${diagnostic ? "#A6192E" : "#f2b31a"}">
+${diagnostic ? `<p style="margin:16px 0 4px"><img src="https://ahmedprep.com/ahmedprep-logo-256.png" width="72" height="72" alt="AhmedPrep College Readiness" style="display:block;width:72px;height:72px;max-width:100%;border:0"></p><p style="margin:0;font-size:24px;font-weight:bold;color:#A6192E">AhmedPrep</p><p style="margin:0 0 16px;color:#A6192E;font-size:14px">World-Class Prep at an Affordable Price.</p>` : `<p style="margin:0;padding:16px 0 4px;font-size:20px;font-weight:800;letter-spacing:-0.02em"><a href="https://ahmedprep.com" style="color:#0b1d35;text-decoration:none">AhmedPrep<span style="color:#1d4ed8">.com</span></a></p>`}
+<h2 style="margin:0 0 16px;color:${diagnostic ? "#0D2D4D" : "#0b1d35"}">${escapeHtml(heading)}</h2>
 ${htmlParts.join("\n")}
 <p style="margin:24px 0 0;padding-top:12px;border-top:1px solid #e5e7eb;font-size:12px;color:#5b6474">AhmedPrep.com · SHSAT &amp; Digital SAT Prep</p>
 </div>`,
@@ -121,6 +124,28 @@ const DUPLICATE_ERRORS = new Set(["invalid_idempotent_request", "concurrent_idem
 
 // Resend's own test inboxes. Submissions from these never reach a real person, so the admin copy goes there too.
 const isTestAddress = (email: string) => /@resend\.dev$/i.test(email)
+
+type EmailClient = ReturnType<typeof createEmailClient>
+type SendArgs = Parameters<EmailClient["emails"]["send"]>
+type SafeSendResult = { data: { id: string } | null; error: { name: string; message: string } | null }
+
+export const TRANSPORT_EXCEPTION = "transport_exception"
+
+/**
+ * Resend normally reports failures as `{ error }`, but a network fault, timeout, or SDK bug can throw instead. A throw
+ * here would skip the failure bookkeeping below and leave a saved lead looking "pending", so it becomes an ordinary
+ * delivery error.
+ */
+async function safeSend(client: EmailClient, scope: string, ...args: SendArgs): Promise<SafeSendResult> {
+  try {
+    const { data, error } = await client.emails.send(...args)
+    return { data: data ?? null, error: error ? { name: error.name, message: error.message } : null }
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err)
+    console.error(`[${scope}] Email transport threw:`, message)
+    return { data: null, error: { name: TRANSPORT_EXCEPTION, message } }
+  }
+}
 
 export async function deliverLead({
   scope,
@@ -204,7 +229,9 @@ ${allRows
 
   const testMode = isTestAddress(replyTo)
   const resend = createEmailClient(apiKey)
-  const { data: sent, error } = await resend.emails.send(
+  const { data: sent, error } = await safeSend(
+    resend,
+    scope,
     {
       from: INTERNAL_SENDER,
       to: [testMode ? "delivered@resend.dev" : RECIPIENT],
@@ -235,7 +262,9 @@ ${allRows
   if (confirmation) {
     // AhmedPrep already has the lead, so a failed confirmation keeps the registration and is reported, not treated as a failed registration.
     // The confirmation body is deterministic, so a repeat submission reuses the same key and Resend never sends it twice.
-    const { data: confirmed, error: confirmError } = await resend.emails.send(
+    const { data: confirmed, error: confirmError } = await safeSend(
+      resend,
+      scope,
       {
         from: FAMILY_SENDER,
         to: [confirmation.to],
@@ -251,7 +280,9 @@ ${allRows
     } else {
       confirmationStatus = "failed"
       console.error(`[${scope}] Confirmation email failed:`, confirmError?.name, confirmError?.message)
-      const { error: alertError } = await resend.emails.send(
+      const { error: alertError } = await safeSend(
+        resend,
+        scope,
         {
           from: INTERNAL_SENDER,
           to: [testMode ? "delivered@resend.dev" : RECIPIENT],
@@ -297,7 +328,9 @@ export async function sendAdminAlert({
   const domain = process.env.RESEND_EMAIL_DOMAIN
   if (!apiKey || !domain) return false
   const testMode = isTestAddress(replyTo)
-  const { error } = await createEmailClient(apiKey).emails.send(
+  const { error } = await safeSend(
+    createEmailClient(apiKey),
+    scope,
     {
       from: INTERNAL_SENDER,
       to: [testMode ? "delivered@resend.dev" : RECIPIENT],
@@ -319,7 +352,9 @@ export async function sendConfirmationEmail(confirmation: Confirmation, fromLoca
   const apiKey = process.env.RESEND_API_KEY
   const domain = process.env.RESEND_EMAIL_DOMAIN
   if (!apiKey || !domain) return { ok: false as const, error: "Email delivery is not configured." }
-  const { data, error } = await createEmailClient(apiKey).emails.send(
+  const { data, error } = await safeSend(
+    createEmailClient(apiKey),
+    "confirmation-resend",
     {
       from: FAMILY_SENDER,
       to: [confirmation.to],

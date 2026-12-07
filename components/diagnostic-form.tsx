@@ -6,6 +6,7 @@ import { Honeypot, ProgramRadios, RequiredNote, SelectField, SubmitButton, TextA
 import { useLeadForm } from "@/components/forms/use-lead-form"
 import { EVENTS, trackEvent } from "@/lib/analytics"
 import { BUSINESS } from "@/lib/business"
+import { isRealCalendarDate, todayInBusinessTimeZone } from "@/lib/preferred-date"
 
 export type Program = "SHSAT" | "Digital SAT"
 
@@ -36,10 +37,8 @@ function validate(d: DiagnosticData) {
   else if (!EMAIL_PATTERN.test(d.parentEmail.trim())) errors.parentEmail = "Please enter a valid email address."
   if (!d.program) errors.program = "Please choose SHSAT or Digital SAT."
   if (!d.preferredDate) errors.preferredDate = "Please choose a preferred date."
-  else {
-    const today = new Date().toLocaleDateString("en-CA")
-    if (d.preferredDate < today) errors.preferredDate = "Please choose a future date."
-  }
+  else if (!isRealCalendarDate(d.preferredDate)) errors.preferredDate = "Please choose a valid date."
+  else if (d.preferredDate < todayInBusinessTimeZone()) errors.preferredDate = "Please choose today or a later date."
   return errors
 }
 
