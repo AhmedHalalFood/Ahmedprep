@@ -57,11 +57,14 @@ export type Confirmation = {
   subject: string
   heading: string
   paragraphs: string[]
+  /** Opt-in branding for the diagnostic acknowledgment; other emails keep their existing layout. */
+  branding?: "diagnostic"
   /** Optional button inserted after the paragraph at `afterParagraph`. Only https links are rendered. */
   link?: { label: string; href: string; afterParagraph: number }
 }
 
-function confirmationBody({ heading, paragraphs, link }: Confirmation) {
+function confirmationBody({ heading, paragraphs, link, branding }: Confirmation) {
+  const diagnostic = branding === "diagnostic"
   const safeLink = link && /^https:\/\//i.test(link.href) ? link : undefined
   const textParts = ["AhmedPrep.com", heading, ...paragraphs]
   const htmlParts = paragraphs.map((p) => `<p style="margin:0 0 14px;white-space:pre-wrap">${escapeHtml(p)}</p>`)
@@ -70,14 +73,14 @@ function confirmationBody({ heading, paragraphs, link }: Confirmation) {
     htmlParts.splice(
       safeLink.afterParagraph + 1,
       0,
-      `<p style="margin:0 0 18px"><a href="${escapeHtml(safeLink.href)}" style="display:inline-block;background:#f2b31a;color:#0b1d35;font-weight:bold;text-decoration:none;padding:12px 20px">${escapeHtml(safeLink.label)}</a></p>`,
+      `<p style="margin:0 0 18px"><a href="${escapeHtml(safeLink.href)}" style="display:inline-block;background:${diagnostic ? "#A6192E" : "#f2b31a"};color:${diagnostic ? "#ffffff" : "#0b1d35"};font-weight:bold;text-decoration:none;padding:12px 20px">${escapeHtml(safeLink.label)}</a></p>`,
     )
   }
   return {
     text: textParts.join("\n\n"),
-    html: `<div style="font-family:Arial,sans-serif;color:#0b1d35;line-height:1.6;max-width:560px;border-top:4px solid #f2b31a">
-<p style="margin:0;padding:16px 0 4px;font-size:20px;font-weight:800;letter-spacing:-0.02em"><a href="https://ahmedprep.com" style="color:#0b1d35;text-decoration:none">AhmedPrep<span style="color:#1d4ed8">.com</span></a></p>
-<h2 style="margin:0 0 16px">${escapeHtml(heading)}</h2>
+    html: `<div style="font-family:Arial,sans-serif;color:#0b1d35;line-height:1.6;max-width:560px;border-top:4px solid ${diagnostic ? "#A6192E" : "#f2b31a"}">
+${diagnostic ? `<p style="margin:16px 0 4px"><img src="https://ahmedprep.com/ahmedprep-logo-256.png" width="72" height="72" alt="AhmedPrep College Readiness" style="display:block;width:72px;height:72px;max-width:100%;border:0"></p><p style="margin:0;font-size:24px;font-weight:bold;color:#A6192E">AhmedPrep</p><p style="margin:0 0 16px;color:#A6192E;font-size:14px">World-Class Prep at an Affordable Price.</p>` : `<p style="margin:0;padding:16px 0 4px;font-size:20px;font-weight:800;letter-spacing:-0.02em"><a href="https://ahmedprep.com" style="color:#0b1d35;text-decoration:none">AhmedPrep<span style="color:#1d4ed8">.com</span></a></p>`}
+<h2 style="margin:0 0 16px;color:${diagnostic ? "#0D2D4D" : "#0b1d35"}">${escapeHtml(heading)}</h2>
 ${htmlParts.join("\n")}
 <p style="margin:24px 0 0;padding-top:12px;border-top:1px solid #e5e7eb;font-size:12px;color:#5b6474">AhmedPrep.com · SHSAT &amp; Digital SAT Prep</p>
 </div>`,
