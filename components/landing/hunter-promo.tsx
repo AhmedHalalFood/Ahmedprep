@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
+import { nyCalendarDate } from "@/lib/program-retirement"
 
 export function HunterPromo() {
   return (
@@ -9,9 +10,12 @@ export function HunterPromo() {
         <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8">
           <div className="min-w-0 border-l-4 border-gold pl-4 sm:pl-5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex rounded-full bg-gold px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-navy shadow-sm">
-                New
-              </span>
+              {nyCalendarDate() < "2026-12-26" && (
+                <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#85D6AE] bg-[#DCFCE7] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#11603A]">
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#159957]" aria-hidden="true" />
+                  Now Enrolling
+                </span>
+              )}
               <span className="text-xs font-extrabold uppercase tracking-[0.09em] text-[#145A96] sm:text-sm">
                 Hunter Final Intensive
               </span>
