@@ -5,6 +5,9 @@ import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
 import { BUSINESS, SITE_URL } from "@/lib/business"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
+import { connection } from "next/server"
+import { HunterEnrollmentForm } from "@/components/landing/hunter-enrollment-form"
+import { isHunterEnrollmentOpen } from "@/lib/hunter-inquiry"
 
 export const metadata: Metadata = {
   title: "Hunter College High School Entrance Exam Prep | AhmedPrep",
@@ -37,7 +40,9 @@ const learning = [
   "Progress guidance based on actual weaknesses",
 ]
 
-export default function HunterPage() {
+export default async function HunterPage() {
+  await connection()
+  const enrollmentOpen = isHunterEnrollmentOpen()
   return (
     <>
       <Breadcrumbs items={[{ label: "Hunter Prep", href: "/hunter" }]} />
@@ -66,7 +71,7 @@ export default function HunterPage() {
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <TrackedLink
-                href="/contact"
+                href="#enroll"
                 event={EVENTS.hunterEnrollClick}
                 eventProps={{ location: "hunter_hero", cta: "enroll" }}
                 className="button button-gold button-lg"
@@ -163,7 +168,7 @@ export default function HunterPage() {
             </div>
             <div className="flex flex-col justify-center gap-3">
               <TrackedLink
-                href="/contact"
+                href="#enroll"
                 event={EVENTS.hunterEnrollClick}
                 eventProps={{ location: "hunter_bottom", cta: "enroll" }}
                 className="button button-gold"
@@ -185,6 +190,8 @@ export default function HunterPage() {
           AhmedPrep is an independent tutoring provider and is not affiliated with or endorsed by Hunter College High School.
         </p>
       </Section>
+
+      <HunterEnrollmentForm open={enrollmentOpen} />
 
       <JsonLd
         data={{
