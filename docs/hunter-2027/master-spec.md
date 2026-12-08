@@ -10,9 +10,8 @@ Branch: codex/hunter-2027-master-spec
 - Time: 10:00 AM–1:00 PM ET
 - Format: Live online
 - Instruction: 18 live hours
-- Class cap: 12 students
 - Tuition: $695 total
-- Positioning: premium, small-group, high-attention preparation for serious Hunter applicants
+- Positioning: premium, live, structured, high-attention preparation for serious Hunter applicants
 - AhmedPrep is an independent tutoring provider and is not affiliated with or endorsed by Hunter College High School.
 
 ## 2. AhmedPrep Way of Learning
@@ -23,7 +22,7 @@ Standards:
 - Clear, concise, precise, parent-friendly communication
 - Hard, original questions
 - Every mistake becomes a learning opportunity
-- Small-group, high-attention instruction
+- Live, high-attention instruction with structured practice, detailed feedback, and progress guidance
 - Progress is measured by skill, error pattern, pacing, writing quality, and mock performance
 - No exaggerated promises, fake admissions predictions, fake scores, copied questions, or unnecessary marketing language
 
@@ -234,10 +233,10 @@ December 26–31, 2026
 Live Online
 18 Hours
 Reading • Math • Writing
-Maximum 12 Students
 Tuition: $695
 
 Use one price only. No early-bird or mixed pricing.
+Do not advertise a fixed student cap for this live online intensive. Enrollment may scale as long as instructional quality, writing feedback, student support, and progress guidance remain at the AhmedPrep standard.
 
 ## 14. Quality-control checklist
 
