@@ -195,9 +195,8 @@ export async function deliverLead({
   }
 
   const apiKey = process.env.RESEND_API_KEY
-  const domain = process.env.RESEND_EMAIL_DOMAIN
-  if (!apiKey || !domain) {
-    console.error(`[${scope}] Email delivery is not configured: RESEND_API_KEY or RESEND_EMAIL_DOMAIN is missing`)
+  if (!apiKey) {
+    console.error(`[${scope}] Email delivery is not configured: RESEND_API_KEY is missing`)
     await record({ stage: "admin", ok: false, error: "email_not_configured" })
     if (persisted) return savedButNotNotified("email_not_configured", `${scope}-notify-failed/${persisted.label}`)
     return fail(500, "Delivery unavailable.")
@@ -325,8 +324,7 @@ export async function sendAdminAlert({
   idempotencyKey: string
 }) {
   const apiKey = process.env.RESEND_API_KEY
-  const domain = process.env.RESEND_EMAIL_DOMAIN
-  if (!apiKey || !domain) return false
+  if (!apiKey) return false
   const testMode = isTestAddress(replyTo)
   const { error } = await safeSend(
     createEmailClient(apiKey),
@@ -350,8 +348,7 @@ export async function sendAdminAlert({
 /** Sends only the parent confirmation (used by the admin resend). The caller supplies a per-attempt idempotency key. */
 export async function sendConfirmationEmail(confirmation: Confirmation, fromLocalPart: string, idempotencyKey: string) {
   const apiKey = process.env.RESEND_API_KEY
-  const domain = process.env.RESEND_EMAIL_DOMAIN
-  if (!apiKey || !domain) return { ok: false as const, error: "Email delivery is not configured." }
+  if (!apiKey) return { ok: false as const, error: "Email delivery is not configured." }
   const { data, error } = await safeSend(
     createEmailClient(apiKey),
     "confirmation-resend",

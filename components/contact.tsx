@@ -20,7 +20,7 @@ type FormData = {
   message: string
 }
 type FieldKey = keyof FormData
-type Status = "idle" | "submitting" | "success" | "error"
+type Status = "idle" | "submitting" | "success" | "warning" | "error"
 
 const initialData: FormData = { name: "", grade: "", email: "", phone: "", program: "", level: "", goal: "", message: "" }
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -92,7 +92,7 @@ export function Contact() {
       const result = await response.json().catch(() => null)
       if (!response.ok || result?.success !== true) throw new Error("Delivery not confirmed")
       submissionIdRef.current = ""
-      setStatus("success")
+      setStatus(result?.notified === false ? "warning" : "success")
       trackEvent(EVENTS.consultationSubmitted, { location: LOCATION, program: data.program })
       setData(initialData)
       startedAtRef.current = Date.now()
@@ -137,18 +137,23 @@ export function Contact() {
           </dl>
         </div>
 
-        {status === "success" ? (
+        {status === "success" || status === "warning" ? (
           <div
             ref={successRef}
             tabIndex={-1}
             role="status"
             className="border border-[#d9d3c8] border-t-[3px] border-t-[#c9a45c] bg-white p-6 outline-none sm:p-9"
           >
-            <p className="eyebrow blue">Request received</p>
-            <h3 className="mt-4 text-2xl font-extrabold text-[#0b2b50]">Thank you. We&apos;ll be in touch shortly.</h3>
+            <p className="eyebrow blue">{status === "warning" ? "Request saved" : "Request received"}</p>
+            <h3 className="mt-4 text-2xl font-extrabold text-[#0b2b50]">
+              {status === "warning" ? "Your request was saved, but the notification email did not go through." : "Thank you. We&apos;ll be in touch shortly."}
+            </h3>
             <p className="mt-4 leading-relaxed text-[#536174]">
-              Your consultation request has been sent. Expect a reply by email or phone to schedule a time. For anything urgent, call{" "}
-              <a href="tel:+13474795020" onClick={trackPhoneClick} className="font-semibold text-[#0b2b50] underline underline-offset-4">(347) 479-5020</a>.
+              {status === "warning" ? (
+                <>Please call or text <a href="tel:+13474795020" onClick={trackPhoneClick} className="font-semibold text-[#0b2b50] underline underline-offset-4">(347) 479-5020</a> so we can follow up right away.</>
+              ) : (
+                <>Your consultation request has been sent. A confirmation email is also being sent to the address you provided. Expect a reply by email or phone to schedule a time.</>
+              )}
             </p>
             <button
               type="button"
@@ -197,6 +202,7 @@ export function Contact() {
                   <option value="">Select a program</option>
                   <option value="SHSAT">SHSAT</option>
                   <option value="Digital SAT">Digital SAT</option>
+                  <option value="Hunter College High School Prep">Hunter College High School Prep</option>
                 </select>
                 {errors.program && <p id="contact-program-error" className="mt-1.5 text-xs text-[#b42318]">{errors.program}</p>}
               </div>
