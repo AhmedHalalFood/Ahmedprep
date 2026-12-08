@@ -174,8 +174,8 @@ Program summary:
 - Live Online
 - 18 Hours
 - Reading • Math • Writing
-- Maximum 12 Students
 - Tuition: $695
+- Live online enrollment is not publicly capped; maintain AhmedPrep-quality feedback and student support as enrollment grows.
 
 ## UX requirements
 
