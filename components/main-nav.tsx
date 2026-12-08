@@ -17,6 +17,7 @@ export const NAV_LINKS: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "SHSAT Prep", href: "/shsat-prep", prominent: true },
   { label: "Digital SAT Prep", href: "/digital-sat-prep", prominent: true },
+  { label: "Hunter Prep", href: "/hunter", prominent: true },
   { label: "Programs & Pricing", href: "/programs-2027" },
   { label: "Free Diagnostic", href: "/free-diagnostic" },
   { label: "Free Resources", href: "/resources" },

@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/enroll-2027", priority: 0.9 },
     { path: "/programs-2027", priority: 0.9 },
     { path: "/digital-sat-prep", priority: 0.9 },
+    { path: "/hunter", priority: 0.9 },
     ...(isSatIntensiveEnrollmentOpen() ? [{ path: SAT_INTENSIVE_PATH, priority: 0.9 }] : []),
     { path: "/free-sunday-classes", priority: 0.8 },
     { path: "/free-diagnostic", priority: 0.8 },
