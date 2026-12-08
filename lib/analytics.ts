@@ -44,6 +44,8 @@ export const EVENTS = {
   weeklyPracticeClick: "weekly_practice_click",
   practiceDiagnosticCta: "practice_diagnostic_cta",
   practiceSundayCta: "practice_sunday_cta",
+  hunterPromoClick: "hunter_promo_click",
+  hunterEnrollClick: "hunter_enroll_click",
 } as const
 
 export type EventName = (typeof EVENTS)[keyof typeof EVENTS]
