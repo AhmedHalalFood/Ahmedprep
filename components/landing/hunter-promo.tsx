@@ -1,56 +1,52 @@
-import { ArrowRight, BookOpenCheck, CalendarDays, Clock3, Laptop2 } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
 
 export function HunterPromo() {
   return (
-    <aside aria-label="Hunter College High School Final Intensive" className="border-b border-gold/50 bg-[#FFF8E7]">
-      <div className="container grid gap-4 py-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-        <div className="flex min-w-0 items-start gap-3">
-          <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-navy text-gold shadow-sm" aria-hidden="true">
-            <BookOpenCheck size={22} strokeWidth={2} />
-          </span>
-
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="inline-flex shrink-0 rounded-full bg-gold px-2.5 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-navy shadow-sm">
+    <aside aria-label="Hunter College High School Final Intensive" className="border-b border-gold/45 bg-[#FFF9EA]">
+      <div className="container py-5 md:py-6">
+        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-8">
+          <div className="min-w-0 border-l-4 border-gold pl-4 sm:pl-5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex rounded-full bg-gold px-3 py-1 text-[11px] font-black uppercase tracking-[0.14em] text-navy shadow-sm">
                 New
               </span>
-              <p className="text-[0.95rem] font-black uppercase tracking-[0.025em] text-[#145A96] md:text-base">
-                Hunter College High School Entrance Exam Prep
-              </p>
+              <span className="text-xs font-extrabold uppercase tracking-[0.09em] text-[#145A96] sm:text-sm">
+                Hunter Final Intensive
+              </span>
             </div>
 
-            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-extrabold text-navy md:text-[0.98rem]">
-              <span className="whitespace-nowrap">Hunter Final Intensive</span>
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                <CalendarDays size={15} className="text-brand" aria-hidden="true" />
-                Dec 26–31
-              </span>
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                <Laptop2 size={15} className="text-brand" aria-hidden="true" />
-                Live Online
-              </span>
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                <Clock3 size={15} className="text-brand" aria-hidden="true" />
-                10 AM–1 PM ET · 18 Hours
-              </span>
-              <span className="whitespace-nowrap">Reading, Math &amp; Writing</span>
-              <span className="inline-flex shrink-0 whitespace-nowrap rounded-md bg-white px-2.5 py-1 font-black text-navy ring-1 ring-inset ring-gold/70">
-                Tuition $695
-              </span>
+            <h2 className="mt-2 text-balance text-xl font-black leading-tight tracking-[-0.02em] text-navy sm:text-2xl">
+              Hunter College High School Prep
+            </h2>
+
+            <p className="mt-1 text-sm font-bold leading-relaxed text-[#294B6B] sm:text-[0.98rem]">
+              Final Intensive for the January Entrance Exam
+            </p>
+
+            <p className="mt-2 text-sm font-semibold leading-relaxed text-navy/85">
+              Dec 26–31 · Live Online · 10 AM–1 PM ET · 18 Hours · Reading • Math • Writing
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:justify-end">
+            <div className="min-w-[150px] rounded-xl border border-gold/55 bg-white px-5 py-3 text-center shadow-sm">
+              <p className="whitespace-nowrap text-3xl font-black leading-none tracking-[-0.03em] text-navy">$695</p>
+              <p className="mt-1 text-xs font-bold uppercase tracking-[0.08em] text-[#52677B]">Total Tuition</p>
             </div>
+
+            <TrackedLink
+              href="/hunter"
+              event={EVENTS.hunterPromoClick}
+              eventProps={{ location: "home_hunter_promo" }}
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-gold px-5 py-3 text-sm font-black text-navy shadow-sm transition-colors hover:bg-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            >
+              Explore Hunter Prep
+              <ArrowRight size={18} strokeWidth={2.3} aria-hidden="true" />
+            </TrackedLink>
           </div>
         </div>
-
-        <TrackedLink
-          href="/hunter"
-          event={EVENTS.hunterPromoClick}
-          eventProps={{ location: "home_hunter_promo" }}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-navy/15 bg-white px-4 py-2.5 font-black text-navy shadow-sm transition-colors hover:bg-[#FFFDF7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
-        >
-          Explore Hunter Prep <ArrowRight size={17} strokeWidth={2.2} aria-hidden="true" />
-        </TrackedLink>
       </div>
     </aside>
   )
