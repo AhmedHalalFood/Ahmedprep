@@ -132,8 +132,8 @@ export default async function HunterPage() {
 
       <section aria-labelledby="hunter-tuition-title" className="bg-site-canvas pb-8">
         <div className="container">
-          <div className="grid gap-5 rounded-lg border border-line bg-white p-4 md:grid-cols-2 md:p-5">
-            <div>
+          <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
+            <div className="min-w-0 rounded-lg border border-line bg-white p-4 sm:p-5">
               <h2 id="hunter-tuition-title" className="text-xl font-bold text-navy md:text-2xl">Tuition</h2>
               <dl className="mt-3 divide-y divide-line text-sm">
                 {pricing.map((row) => (
@@ -145,7 +145,7 @@ export default async function HunterPage() {
               </dl>
               <p className="mt-3 text-xs leading-relaxed text-subtle">All quotes are provisional. The discounted rate requires AhmedPrep verification of confirmed, fully paid Phase 1 enrollment.</p>
             </div>
-            <div>
+            <div className="min-w-0 rounded-lg border border-line bg-white p-4 sm:p-5">
               <h2 id="hunter-test-day" className="scroll-mt-4 text-xl font-bold text-navy md:text-2xl">Practice test schedule</h2>
               <p className="mt-2 text-sm text-subtle">Three-hour test at home. All times Eastern.</p>
               <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
@@ -167,15 +167,15 @@ export default async function HunterPage() {
                   <li key={e.date} className="rounded border border-line px-2 py-2 text-center text-xs font-semibold text-navy">{e.short}</li>
                 ))}
               </ul>
-              <div className="mt-4 flex flex-wrap gap-2">
+            </div>
+          </div>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                 <TrackedLink href="#enroll" event={EVENTS.hunterEnrollClick} eventProps={{ location: "hunter_bottom", cta: "enroll" }} className="button button-gold min-h-11">
                   Request Hunter Enrollment <ArrowUpRight size={16} aria-hidden="true" />
                 </TrackedLink>
                 <TrackedLink href={BUSINESS.phoneHref} event={EVENTS.phoneClick} eventProps={{ location: "hunter_bottom" }} className="button button-outline min-h-11">Call {BUSINESS.phoneDisplay}</TrackedLink>
-              </div>
-            </div>
           </div>
-          <p className="mt-3 text-xs leading-relaxed text-subtle">AhmedPrep is an independent tutoring provider and is not affiliated with or endorsed by Hunter College High School.</p>
+          <p className="mt-3 text-center text-xs leading-relaxed text-subtle">AhmedPrep is an independent tutoring provider and is not affiliated with or endorsed by Hunter College High School.</p>
         </div>
       </section>
 
