@@ -25,8 +25,12 @@ export const HUNTER_MOCK_DAY = {
 } as const
 export const HUNTER_MOCK_CLOCK_RULE =
   "Once you start the test, GradeCam will not allow you to stop the clock, so you must finish the test in one sitting."
+export const HUNTER_MOCK_START_RULE =
+  `The practice test will be available by ${HUNTER_MOCK_DAY.available} Eastern. You must start no later than ${HUNTER_MOCK_DAY.latestStart} Eastern to allow the full three hours for completion.`
+export const HUNTER_MOCK_SUBMIT_RULE =
+  `Submit your completed test by ${HUNTER_MOCK_DAY.submitBy} Eastern.`
 export const HUNTER_MOCK_FORMAT =
-  `Three-hour practice test at home. Available by ${HUNTER_MOCK_DAY.available} Eastern; start no later than ${HUNTER_MOCK_DAY.latestStart} Eastern. ${HUNTER_MOCK_CLOCK_RULE} Submit by ${HUNTER_MOCK_DAY.submitBy} Eastern.`
+  `Three-hour practice test at home. ${HUNTER_MOCK_START_RULE} ${HUNTER_MOCK_CLOCK_RULE} ${HUNTER_MOCK_SUBMIT_RULE}`
 export const HUNTER_MOCK_REVIEW = `One-hour same-day live Zoom review, ${HUNTER_MOCK_DAY.review} Eastern`
 
 export const HUNTER_MOCK_EXAMS = [
