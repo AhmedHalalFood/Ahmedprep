@@ -9,6 +9,8 @@ import { connection } from "next/server"
 import { HunterEnrollmentForm } from "@/components/landing/hunter-enrollment-form"
 import {
   HUNTER_MOCK_EXAMS,
+  HUNTER_MOCK_FORMAT,
+  HUNTER_MOCK_REVIEW,
   HUNTER_OFFICIAL_EXAM,
   HUNTER_PRICES,
   availableMockExams,
@@ -36,7 +38,6 @@ const pricing = [
   { label: "Mock examination, verified Phase 1 student", value: `${usd(P.mockWithPhase1)} each` },
   { label: "Mock examination, standalone", value: `${usd(P.mockStandalone)} each` },
   { label: "All eight mock examinations, Phase 1 student", value: usd(P.mockWithPhase1 * ALL) },
-  { label: "All eight mock examinations, standalone", value: usd(P.mockStandalone * ALL) },
   { label: "Phase 1 plus all eight mock examinations", value: usd(P.phase1 + P.mockWithPhase1 * ALL), strong: true },
 ]
 
@@ -146,7 +147,7 @@ export default async function HunterPage() {
             </div>
             <div>
               <h2 className="text-xl font-bold text-navy md:text-2xl">Mock exam schedule</h2>
-              <p className="mt-2 text-sm leading-relaxed text-subtle">Choose individual dates or all eight. Complete each three-hour test at home; submit by 4 PM ET. Same-day live Zoom review: 7–8 PM ET.</p>
+              <p className="mt-2 text-sm leading-relaxed text-subtle">Choose individual dates or all eight. {HUNTER_MOCK_FORMAT} {HUNTER_MOCK_REVIEW}.</p>
               <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Mock examination dates">
                 {HUNTER_MOCK_EXAMS.map((e) => (
                   <li key={e.date} className="rounded border border-line px-2 py-2 text-center text-xs font-semibold text-navy">{e.short}</li>
