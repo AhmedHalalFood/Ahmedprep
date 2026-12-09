@@ -72,15 +72,24 @@ export default async function HunterPage() {
             </article>
             <article className="min-w-0 rounded-lg border border-white/25 bg-white/5 p-4">
               <p className="text-xs font-bold uppercase tracking-wide text-gold">Phase 2{openExamDates.length === 0 && " · Closed"}</p>
-              <h2 className="mt-1 text-lg font-bold text-white">January Mock Exam Academy</h2>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-white">{usd(P.mockWithPhase1)} / {usd(P.mockStandalone)} <span className="text-sm font-medium">per exam</span></p>
-              <p className="mt-2 text-sm leading-relaxed text-white/85">Jan 2–24, 2027 · Eight weekend mock exams</p>
-              <p className="text-sm leading-relaxed text-white/85">Three-hour home test · Live review 7–8 PM ET</p>
+              <h2 className="mt-1 text-lg font-bold text-white">January Hunter Practice Test Academy</h2>
+              <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <dt className="text-xs font-semibold text-white/85">Phase 1 students</dt>
+                  <dd className="text-xl font-bold tabular-nums text-white">{usd(P.mockWithPhase1)} <span className="text-sm font-medium">per exam</span></dd>
+                </div>
+                <div className="min-w-0">
+                  <dt className="text-xs font-semibold text-white/85">Standalone students</dt>
+                  <dd className="text-xl font-bold tabular-nums text-white">{usd(P.mockStandalone)} <span className="text-sm font-medium">per exam</span></dd>
+                </div>
+              </dl>
+              <p className="mt-2 border-t border-white/20 pt-2 text-xs leading-relaxed text-white/85">
+                {usd(P.mockWithPhase1)} per exam for verified, fully paid Phase 1 students; {usd(P.mockStandalone)} per standalone exam.
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-white/85">Jan 2–24, 2027 · Eight weekend practice tests</p>
+              <p className="text-sm leading-relaxed text-white/85">Each price includes a three-hour home test and a one-hour live review, 7–8 PM ET.</p>
             </article>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-white/85">
-            {usd(P.mockWithPhase1)} per exam for verified, fully paid Phase 1 students; {usd(P.mockStandalone)} per standalone exam.
-          </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <TrackedLink href="#enroll" event={EVENTS.hunterEnrollClick} eventProps={{ location: "hunter_hero", cta: "enroll" }} className="button button-gold min-h-11">
               Request Hunter Enrollment <ArrowUpRight size={16} aria-hidden="true" />
