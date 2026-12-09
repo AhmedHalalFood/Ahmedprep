@@ -13,9 +13,9 @@ import {
   getPracticeSplit,
 } from "@/lib/weekly-practice"
 
-const TITLE = "Free SHSAT & Digital SAT Practice | AhmedPrep"
+const TITLE = "Free SHSAT, Digital SAT & Hunter Practice | AhmedPrep"
 const DESCRIPTION =
-  "Try free weekly SHSAT and Digital SAT practice questions from AhmedPrep with answers, explanations and test-taking strategies."
+  "Try free weekly SHSAT, Digital SAT and Hunter practice questions from AhmedPrep with answers, explanations and test-taking strategies."
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -50,9 +50,16 @@ export default function WeeklyPracticePage() {
         id="weekly-practice-title"
         eyebrow="Free weekly practice"
         title="AhmedPrep Weekly Practice"
-        intro="Choose your test below. Try a new Digital SAT or SHSAT challenge each week, then review the answer, explanation and strategy."
+        intro="Choose your test below. Try Digital SAT, SHSAT or Hunter challenges each week, then review the answer, explanation and strategy."
       />
       <PracticeNav current={WEEKLY_PRACTICE_PATH} />
+      <section aria-labelledby="hunter-weekly-card" className="bg-white py-6">
+        <div className="container max-w-3xl"><div className="rounded-xl border border-gold bg-cream p-5">
+          <h2 id="hunter-weekly-card" className="text-xl font-extrabold text-navy">Free Hunter Weekly Challenge</h2>
+          <p className="mt-2 text-ink">Five advanced reading and five no-calculator math questions, with instant scoring and detailed explanations.</p>
+          <Link href="/weekly-practice/hunter" className="text-link mt-3">Explore Hunter practice <ArrowUpRight size={15} aria-hidden="true" /></Link>
+        </div></div>
+      </section>
 
       <section id="digital-sat" aria-labelledby="digital-sat-section-title" className="scroll-mt-24 bg-warm py-14">
         <div className="container flex max-w-3xl flex-col gap-6">
