@@ -303,6 +303,7 @@ const NAV_ITEMS = [
   { href: WEEKLY_PRACTICE_PATH, label: "All Practice" },
   { href: WEEKLY_PRACTICE_SHSAT_PATH, label: "SHSAT" },
   { href: WEEKLY_PRACTICE_DIGITAL_SAT_PATH, label: "Digital SAT" },
+  { href: "/weekly-practice/hunter", label: "Hunter" },
 ] as const
 
 export function PracticeNav({ current }: { current: (typeof NAV_ITEMS)[number]["href"] }) {
