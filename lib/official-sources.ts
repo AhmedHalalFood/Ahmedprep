@@ -81,7 +81,7 @@ export const SOURCE_CHECKS: SourceCheck[] = [
       { fact: "Spring 2026 NYS Math minimum 497", pattern: /math\s*=\s*497/ },
     ],
     trackedKeywords: /deadline|entrance exam|qualifying exam|application/,
-    knownDates: ["december 18, 2026", "january 27, 2027", "december 21, 2026", "september 23", "september 23, 2026"],
+    knownDates: ["december 18, 2026", "january 27, 2027", "december 21, 2026", "september 1", "september 23", "september 23, 2026"],
   },
   {
     sourceId: "nycps-high-school",
