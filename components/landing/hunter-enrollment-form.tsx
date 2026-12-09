@@ -47,31 +47,21 @@ const newSubmissionId = () =>
 export function HunterEnrollmentForm({ phase1Open, openExamDates }: Availability) {
   const open = phase1Open || openExamDates.length > 0
   return (
-    <section id="enroll" aria-labelledby="hunter-enroll-title" className="scroll-mt-4 bg-warm py-12 md:py-16">
-      <div className="container grid gap-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
-        <div className="flex flex-col gap-4">
+    <section id="enroll" aria-labelledby="hunter-enroll-title" className="scroll-mt-4 bg-warm py-8 md:py-10">
+      <div className="container grid max-w-4xl gap-4">
+        <div className="flex flex-col gap-2">
           {open && (
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#85D6AE] bg-[#DCFCE7] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#11603A]">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#159957]" aria-hidden="true" />
               Now Enrolling
             </span>
           )}
-          <h2 id="hunter-enroll-title" className="text-balance text-3xl font-extrabold tracking-tight text-navy md:text-4xl">
-            Hunter enrollment inquiry
+          <h2 id="hunter-enroll-title" className="text-balance text-2xl font-bold tracking-tight text-navy md:text-3xl">
+            Request Hunter enrollment
           </h2>
-          <p className="text-pretty leading-relaxed text-subtle">
-            For parents and guardians. Choose Phase 1, individual Phase 2 mock examinations, or both. Tariq Ahmed will contact you
-            personally about registration and payment.
+          <p className="text-sm leading-relaxed text-subtle">
+            Select your programs below. Tariq Ahmed will contact you about registration and payment.
           </p>
-          <dl className="grid gap-3 rounded-xl border border-gold/45 bg-cream p-5 text-sm sm:grid-cols-2 lg:grid-cols-1">
-            <Fact label="Phase 1 · Final Intensive" value={`${HUNTER_DATES} · ${usd(HUNTER_PRICES.phase1)}`} />
-            <Fact label="Phase 1 schedule" value={`${HUNTER_TIME} · live online · 18 hours`} />
-            <Fact label="Phase 2 · Mock examinations" value="Eight dates, January 2–24, 2027" />
-            <Fact
-              label="Per mock examination"
-              value={`${usd(HUNTER_PRICES.mockWithPhase1)} verified Phase 1 · ${usd(HUNTER_PRICES.mockStandalone)} standalone`}
-            />
-          </dl>
         </div>
 
         {open ? <InquiryForm phase1Open={phase1Open} openExamDates={openExamDates} /> : <ClosedPanel />}
@@ -193,14 +183,14 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
       onSubmit={submit}
       aria-labelledby="hunter-form-title"
       aria-describedby={formError ? "hunter-form-error" : undefined}
-      className="relative flex flex-col gap-6 rounded-2xl border border-line bg-paper p-5 shadow-sm sm:p-7"
+      className="relative flex flex-col gap-4 rounded-lg border border-line bg-paper p-4 sm:p-5"
     >
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="hunter-website">Leave this field empty</label>
         <input id="hunter-website" name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <h3 id="hunter-form-title" className="text-xl font-extrabold text-navy">
-        Request Hunter enrollment
+        Program selection
       </h3>
 
       <fieldset
@@ -210,7 +200,7 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
         aria-describedby={programsError ? "hunter-programs-error" : undefined}
         className="flex flex-col gap-4 outline-none"
       >
-        <legend className="mb-3 text-sm font-bold text-navy">Programs</legend>
+        <legend className="sr-only">Programs</legend>
 
         <label
           className={`flex items-start gap-3 rounded-xl border-2 p-4 ${fields.phase1 === "true" ? "border-navy bg-cream" : "border-line"} ${phase1Open ? "cursor-pointer" : "cursor-not-allowed opacity-60"}`}
@@ -237,9 +227,9 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
         <div className="flex flex-col gap-3 rounded-xl border-2 border-line p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-col gap-0.5">
-              <p className="font-extrabold text-navy">Phase 2 · Mock examinations</p>
+              <p className="font-bold text-navy">Phase 2 · January Hunter Practice Test Academy</p>
               <p className="text-sm leading-relaxed text-subtle">
-                Three-hour test at home, any start time, submitted by 4 PM ET. Live Zoom review 7–8 PM ET the same day.
+                Select your test dates. <a href="#hunter-test-day" className="font-semibold text-navy underline">View test-day schedule and rules.</a>
               </p>
             </div>
             {openExamDates.length > 0 && (
@@ -280,7 +270,7 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
             })}
           </ul>
           <p className="text-xs leading-relaxed text-subtle">
-            Each date closes at 12:00 AM Eastern on the examination day. Later dates remain open, subject to availability.
+            Register before midnight ET preceding each test date.
           </p>
         </div>
 
@@ -460,15 +450,6 @@ function ClosedPanel() {
         </a>
         .
       </p>
-    </div>
-  )
-}
-
-function Fact({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex flex-col gap-0.5">
-      <dt className="text-xs font-bold uppercase tracking-wider text-subtle">{label}</dt>
-      <dd className="font-bold text-navy">{value}</dd>
     </div>
   )
 }
