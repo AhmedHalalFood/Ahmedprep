@@ -1,7 +1,7 @@
 .strip {
   position: relative;
   z-index: 11;
-  background: #fff;
+  background: #fffdf7;
   color: var(--navy, #0b1d35);
   border-bottom: 1px solid var(--line, #d8e0e7);
 }
@@ -14,12 +14,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  padding-block: 3px;
   font-size: 0.8125rem;
   line-height: 1.4;
 }
 
 .announce {
   display: inline-flex;
+  min-width: 0;
   min-height: 34px;
   align-items: center;
   gap: 8px;
@@ -29,6 +31,7 @@
 }
 
 .tag {
+  flex-shrink: 0;
   padding: 2px 7px;
   border: 1px solid var(--gold, #e2b84b);
   background: var(--gold, #e2b84b);
@@ -52,8 +55,11 @@
 
 .contact {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 16px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line, #d8e0e7);
 }
 
 .phone,
@@ -62,6 +68,7 @@
   min-height: 34px;
   align-items: center;
   gap: 6px;
+  white-space: nowrap;
   color: var(--navy, #0b1d35);
   text-decoration: none;
 }
@@ -89,7 +96,7 @@
   outline-offset: 2px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 800px) {
   .inner {
     justify-content: center;
   }
@@ -100,5 +107,12 @@
 
   .announce {
     font-size: 0.75rem;
+    justify-content: center;
   }
+}
+
+.announce > svg,
+.phone > svg,
+.text > svg {
+  flex-shrink: 0;
 }
