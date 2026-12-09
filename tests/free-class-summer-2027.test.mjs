@@ -9,16 +9,16 @@ import {
 } from "../lib/free-class.ts"
 
 test("free Sunday Zoom classes run Winter/Spring 2027 only and are suspended July–August", () => {
-  assert.equal(SCHEDULE_2027_LAST_SUNDAY, "2027-06-27")
-  assert.equal(scheduleForDate("2027-06-27"), "biweekly_2027")
-  for (const sunday of ["2027-07-11", "2027-07-25", "2027-08-08", "2027-08-22", "2027-09-05"]) {
+  assert.equal(SCHEDULE_2027_LAST_SUNDAY, "2027-06-20")
+  assert.equal(scheduleForDate("2027-06-20"), "biweekly_2027")
+  for (const sunday of ["2027-06-27", "2027-07-04", "2027-07-11", "2027-07-25", "2027-08-08", "2027-08-22", "2027-09-05"]) {
     assert.equal(scheduleForDate(sunday), null, `${sunday} has no free class`)
   }
 })
 
 test("no summer or unapproved fall date can be listed or booked", () => {
   const fromMidJune = getUpcomingSundays(8, new Date("2027-06-14T16:00:00Z")).map((d) => d.isoDate)
-  assert.deepEqual(fromMidJune, ["2027-06-27"])
+  assert.deepEqual(fromMidJune, ["2027-06-20"])
   assert.deepEqual(getUpcomingSundays(8, new Date("2027-07-10T16:00:00Z")), [])
   assert.equal(getSessionByDate("2027-07-11", "shsat"), undefined)
 })

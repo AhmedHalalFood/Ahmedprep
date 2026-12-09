@@ -139,7 +139,8 @@ These roadmap entries do not grant approval to publish a draft, modify an approv
 - Offer annual-package **inquiries only** until contractual and operational signoff. No stacking with seasonal discounts. The proposed 144-hour Digital SAT two-season $2,592 package is **not approved for advertising**.
 
 ## Free Sunday classes
-- Every other Sunday from Jan 10, 2027: SHSAT 6–6:45 PM ET and Digital SAT 7–7:45 PM ET, both live Zoom, separate RSVP forms.
+- Suspended through Jan 27, 2027 (Hunter Final Intensive and January Mock Exam Academy); RSVPs reopen Jan 28.
+- Every other Sunday from Jan 31, 2027: SHSAT 6–6:45 PM ET and Digital SAT 7–7:45 PM ET, both live Zoom, separate RSVP forms.
 - Both free classes paused July–August 2027; Fall restart unannounced. Public free classes do not count as paid cohorts.
 
 ## Instruction, assessment, progress
