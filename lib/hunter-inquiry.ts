@@ -18,7 +18,7 @@ export const HUNTER_PRICES = { phase1: 695, mockWithPhase1: 100, mockStandalone:
 
 export const HUNTER_PHASE2_NAME = "AhmedPrep Hunter Phase 2 Mock Examinations"
 export const HUNTER_MOCK_FORMAT =
-  "Three-hour full-length timed practice test, completed independently at home. Choose your own start time; answers are due by 4 PM Eastern."
+  "Three-hour full-length timed practice test at home. Available by 9 AM Eastern; start no later than 1 PM Eastern. Once started, the timer must run continuously without pauses, and the test must be completed in one sitting. Submit within three hours of starting and by 4 PM Eastern."
 export const HUNTER_MOCK_REVIEW = "One-hour same-day live Zoom review, 7–8 PM Eastern"
 
 export const HUNTER_MOCK_EXAMS = [
