@@ -53,7 +53,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: false, error: "Please check the highlighted fields.", errors }, { status: 400 })
   }
 
-  return saveAndDeliverLead({
+  const response = await saveAndDeliverLead({
     formType: "contact",
     submissionId: body.submissionId,
     record: {
@@ -74,4 +74,7 @@ export async function POST(request: Request) {
       confirmation: buildHunterConfirmation(input),
     },
   })
+  if (!response.ok) return response
+  const result = await response.json()
+  return NextResponse.json({ ...result, preview: process.env.VERCEL_ENV !== "production" })
 }
