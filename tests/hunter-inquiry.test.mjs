@@ -175,7 +175,7 @@ test("parent acknowledgment is personalized, provisional, and never confirms a s
   assert.equal(c.branding, "hunter")
   const body = c.paragraphs.join("\n")
   for (const needle of ["Dear Sample Parent", "Sample Student", "December 26–31, 2026", "10 AM–1 PM Eastern", "$695",
-    "8 × $100 = $800", "Saturday, January 2, 2027", "Available by 9 AM Eastern", "start no later than 1 PM Eastern", "without pauses", "one sitting", "within three hours of starting", "4 PM Eastern", "7–8 PM Eastern", "Provisional tuition quote: $1,495",
+    "8 × $100 = $800", "Saturday, January 2, 2027", "Available by 9 AM Eastern", "start no later than 1 PM Eastern", "GradeCam will not allow you to stop the clock", "one sitting", "4 PM Eastern", "7–8 PM Eastern", "Provisional tuition quote: $1,495",
     "conditional until AhmedPrep confirms fully paid Phase 1 enrollment", "$249 per examination applies ($2,687)",
     "provisional until approved by AhmedPrep", "does not reserve or confirm a seat",
     "Warm regards,\nTariq Ahmed\nFounder & Instructor, AhmedPrep\n(347) 479-5020"]) {
