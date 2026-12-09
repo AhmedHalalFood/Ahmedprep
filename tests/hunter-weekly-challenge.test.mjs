@@ -12,7 +12,8 @@ function load(path, imports = {}) {
   return exports
 }
 const core=load("lib/hunter-weekly-challenge.ts")
-const registry=load("lib/hunter-weekly-challenge-editions.ts",{"./hunter-weekly-challenge":core})
+// The VM context is server-side; supply the marker only here so the real package still guards client bundles.
+const registry=load("lib/hunter-weekly-challenge-editions.ts",{"server-only":{},"./hunter-weekly-challenge":core})
 const at=s=>new Date(s)
 const release=at("2026-12-14T05:00:00Z")
 const edition=registry.getPublishedHunterEditions(release)[0]

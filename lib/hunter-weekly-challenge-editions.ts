@@ -1,3 +1,4 @@
+import "server-only"
 import { publishedHunterEditions, type HunterEdition } from "./hunter-weekly-challenge"
 
 // Server routes alone import this registry. Future editions must be reviewed before release.
@@ -26,7 +27,7 @@ const EDITIONS: readonly HunterEdition[] = [
       "Imani found the observation irritating. Every improvement she proposed seemed to produce another objection. If neither the ledger nor the dockworker's testimony was sufficient, perhaps the safest label would say nothing beyond the object's name.",
       "Yet, as she reread her notes, she realized that Mrs. Vale had never dismissed either piece of evidence. The difficulty lay in the distance between what the evidence established and what Imani wanted it to establish.",
       "Her third label was longer:",
-      "Brass harbor whistle. Maintenance records show that it was tested at noon in 1912. Later dockworkers remembered its use as a signal for arriving vessels. Its other uses have not yet been established.",
+      "Brass harbor whistle. Maintenance records show that it was tested at noon in 1912. A retired dockworker recalled its use as a signal for arriving vessels. Its other uses have not yet been established.",
       "Mrs. Vale studied the final sentence.",
       "“Would it be shorter without ‘yet’?” she asked.",
       "“Yes,” Imani replied. “But it would mean something different.”",
