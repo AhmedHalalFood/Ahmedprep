@@ -20,7 +20,7 @@ export async function POST(request: Request) {
     message: clean(body.message, 2000),
   }
 
-  if (!data.name || !data.grade || !EMAIL_PATTERN.test(data.email) || !PROGRAMS.has(data.program) || !hasPhoneDigits(data.phone)) {
+  if (!data.name || !data.grade || !EMAIL_PATTERN.test(data.email) || !(PROGRAMS.has(data.program) || data.program === "Hunter Test Prep") || !hasPhoneDigits(data.phone)) {
     return fail(400, "Please complete all required fields.")
   }
 
