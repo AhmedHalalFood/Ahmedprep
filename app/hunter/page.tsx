@@ -1,4 +1,7 @@
 import type { Metadata } from "next"
+import Link from "next/link"
+import { HUNTER_CHALLENGE_PATH } from "@/lib/hunter-weekly-challenge"
+import { getPublishedHunterEditions } from "@/lib/hunter-weekly-challenge-editions"
 import { ArrowUpRight, BookOpen, MessageSquare, PenLine, Target } from "lucide-react"
 import { Breadcrumbs, JsonLd } from "@/components/landing/primitives"
 import { TrackedLink } from "@/components/tracked-link"
@@ -43,6 +46,7 @@ const pricing = [
 
 export default async function HunterPage() {
   await connection()
+  const challengeAvailable = getPublishedHunterEditions().length > 0
   const phase1Open = isHunterEnrollmentOpen()
   const openExamDates = availableMockExams().map((e) => e.date)
   return (
@@ -108,7 +112,9 @@ export default async function HunterPage() {
         <div className="container">
           <p className="eyebrow blue">Free academic resources</p>
           <h2 id="hunter-challenge-title" className="mt-1 text-xl font-bold text-navy md:text-2xl">Free Hunter Weekly Challenge</h2>
-          <p className="mt-2 text-sm leading-relaxed text-subtle">Coming soon: 10 original questions, five advanced Reading and five no-calculator Math, with detailed explanations after submission.</p>
+          <p className="mt-2 text-sm leading-relaxed text-subtle">10 original questions, five advanced Reading and five no-calculator Math, with detailed explanations after submission. Free, no registration required.</p>
+          {!challengeAvailable && <p className="mt-2 text-sm font-semibold text-navy">First edition launches December 14, 2026, at midnight Eastern.</p>}
+          <Link href={HUNTER_CHALLENGE_PATH} className="button button-gold mt-3">{challengeAvailable ? "Take the free Hunter challenge" : "Explore the Hunter challenge"} <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
 

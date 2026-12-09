@@ -5,6 +5,8 @@ import type { MetadataRoute } from "next"
 // prerendered robots.txt and updates/feed.xml routes.
 export const revalidate = 3600
 import { SITE_URL } from "@/lib/business"
+import { HUNTER_CHALLENGE_PATH } from "@/lib/hunter-weekly-challenge"
+import { getPublishedHunterEditions } from "@/lib/hunter-weekly-challenge-editions"
 import { RESOURCES } from "@/lib/resources"
 import { SAT_INTENSIVE_PATH, isSatIntensiveEnrollmentOpen } from "@/lib/sat-final-intensive"
 import { INTENSIVE_PATH, isIntensivePromoActive } from "@/lib/shsat-intensive"
@@ -58,6 +60,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.7,
       }
     }),
+    { url: `${SITE_URL}${HUNTER_CHALLENGE_PATH}`, changeFrequency: "weekly" as const, priority: 0.7 },
+    ...getPublishedHunterEditions().map(e => ({ url: `${SITE_URL}${HUNTER_CHALLENGE_PATH}/${e.date}`, lastModified: e.date, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${SITE_URL}/updates`, lastModified: latestUpdateModified(), changeFrequency: "weekly" as const, priority: 0.8 },
     ...UPDATES.map((u) => ({
       url: `${SITE_URL}/updates/${u.slug}`,

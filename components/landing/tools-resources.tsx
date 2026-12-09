@@ -9,6 +9,7 @@ const ITEMS: { title: string; href: string; event: EventName; Icon: LucideIcon }
   { title: "SAT Math & Desmos", href: "/resources/digital-sat-math-practice", event: EVENTS.toolOpen, Icon: FileText },
   { title: "SAT Reading & Writing", href: "/resources/digital-sat-reading-writing", event: EVENTS.toolOpen, Icon: Target },
   { title: "Digital SAT Score Planner", href: toolPath("digital-sat-score-planner"), event: EVENTS.toolOpen, Icon: TrendingUp },
+  { title: "Free Hunter Weekly Challenge", href: "/weekly-practice/hunter", event: EVENTS.toolOpen, Icon: FileText },
   { title: "Free Sunday Zoom Classes", href: "/free-sunday-classes", event: EVENTS.sundayClassCtaClick, Icon: Video },
 ]
 
