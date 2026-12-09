@@ -32,7 +32,7 @@ const EMPTY: HunterInquiryInput = {
   phase1Status: "",
 }
 
-type Received = { parentEmail: string; confirmationSent: boolean }
+type Received = { parentEmail: string; confirmationSent: boolean; preview: boolean }
 type Availability = { phase1Open: boolean; openExamDates: string[] }
 
 const FOCUS_TARGET: Partial<Record<keyof HunterInquiryInput, string>> = {
@@ -142,7 +142,7 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
         phase1: fields.phase1 === "true",
         mock_exams: fields.mockExams.length,
       })
-      setReceived({ parentEmail: fields.parentEmail, confirmationSent: data.confirmation === "sent" })
+      setReceived({ parentEmail: fields.parentEmail, confirmationSent: data.confirmation === "sent", preview: data.preview === true })
       submissionId.current = null
       requestAnimationFrame(() => panelRef.current?.focus())
     } catch {
@@ -167,9 +167,11 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
           AhmedPrep, and your inquiry does not reserve or confirm a seat.
         </p>
         <p className="text-sm leading-relaxed text-subtle">
-          {received.confirmationSent
-            ? `A confirmation email was sent to ${received.parentEmail}.`
-            : `Your confirmation email may be delayed. Questions? Call or text ${BUSINESS.phoneDisplay}.`}
+          {received.preview
+            ? "This is a test inquiry. Preview emails are redirected to a test inbox."
+            : received.confirmationSent
+              ? `A confirmation email was sent to ${received.parentEmail}.`
+              : `Your confirmation email may be delayed. Questions? Call or text ${BUSINESS.phoneDisplay}.`}
         </p>
       </div>
     )
