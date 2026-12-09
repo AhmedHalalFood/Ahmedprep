@@ -9,8 +9,8 @@ import { connection } from "next/server"
 import { HunterEnrollmentForm } from "@/components/landing/hunter-enrollment-form"
 import {
   HUNTER_MOCK_EXAMS,
-  HUNTER_MOCK_FORMAT,
-  HUNTER_MOCK_REVIEW,
+  HUNTER_MOCK_DAY,
+  HUNTER_MOCK_CLOCK_RULE,
   HUNTER_OFFICIAL_EXAM,
   HUNTER_PRICES,
   availableMockExams,
@@ -85,10 +85,10 @@ export default async function HunterPage() {
                 </div>
               </dl>
               <p className="mt-2 border-t border-white/20 pt-2 text-xs leading-relaxed text-white/85">
-                {usd(P.mockWithPhase1)} per exam for verified, fully paid Phase 1 students; {usd(P.mockStandalone)} per standalone exam.
+                The {usd(P.mockWithPhase1)} rate requires verified, fully paid Phase 1 enrollment.
               </p>
               <p className="mt-2 text-sm leading-relaxed text-white/85">Jan 2–24, 2027 · Eight weekend practice tests</p>
-              <p className="text-sm leading-relaxed text-white/85">Each price includes a three-hour home test and a one-hour live review, 7–8 PM ET.</p>
+              <p className="text-sm leading-relaxed text-white/85">Includes a three-hour test and one-hour live review.</p>
             </article>
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
@@ -98,7 +98,7 @@ export default async function HunterPage() {
             <TrackedLink href={BUSINESS.smsHref} event={EVENTS.textClick} eventProps={{ location: "hunter_hero" }} className="button button-outline min-h-11">
               Text AhmedPrep <MessageSquare size={16} aria-hidden="true" />
             </TrackedLink>
-            <a href="#hunter-challenge" className="button button-gold min-h-11">Free Hunter Challenge <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a href="#hunter-challenge" className="button button-outline min-h-11">Free Hunter Challenge <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
           <p className="mt-4 border-t border-white/20 pt-3 text-sm font-semibold text-gold">Diagnose. Teach. Practice. Correct. Master.</p>
         </div>
@@ -146,8 +146,22 @@ export default async function HunterPage() {
               <p className="mt-3 text-xs leading-relaxed text-subtle">All quotes are provisional. The discounted rate requires AhmedPrep verification of confirmed, fully paid Phase 1 enrollment.</p>
             </div>
             <div>
-              <h2 className="text-xl font-bold text-navy md:text-2xl">Mock exam schedule</h2>
-              <p className="mt-2 text-sm leading-relaxed text-subtle">Choose individual dates or all eight. {HUNTER_MOCK_FORMAT} {HUNTER_MOCK_REVIEW}.</p>
+              <h2 id="hunter-test-day" className="scroll-mt-4 text-xl font-bold text-navy md:text-2xl">Practice test schedule</h2>
+              <p className="mt-2 text-sm text-subtle">Three-hour test at home. All times Eastern.</p>
+              <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+                {[
+                  { label: "Test available by", time: HUNTER_MOCK_DAY.available },
+                  { label: "Start no later than", time: HUNTER_MOCK_DAY.latestStart },
+                  { label: "Submit by", time: HUNTER_MOCK_DAY.submitBy },
+                  { label: "Live Zoom review", time: HUNTER_MOCK_DAY.review },
+                ].map(({ label, time }) => (
+                  <div key={label} className="flex flex-col border-b border-line py-1.5">
+                    <dt className="text-xs text-subtle">{label}</dt>
+                    <dd className="font-bold tabular-nums text-navy">{time}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-2 text-sm leading-relaxed text-subtle">{HUNTER_MOCK_CLOCK_RULE}</p>
               <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Mock examination dates">
                 {HUNTER_MOCK_EXAMS.map((e) => (
                   <li key={e.date} className="rounded border border-line px-2 py-2 text-center text-xs font-semibold text-navy">{e.short}</li>
