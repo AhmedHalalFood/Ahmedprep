@@ -10,6 +10,8 @@ import {
   HUNTER_GRADES,
   HUNTER_LIMITS,
   HUNTER_MOCK_EXAMS,
+  HUNTER_MOCK_FORMAT,
+  HUNTER_MOCK_REVIEW,
   HUNTER_PRICES,
   HUNTER_TIME,
   hunterQuote,
@@ -239,7 +241,7 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
             <div className="flex flex-col gap-0.5">
               <p className="font-extrabold text-navy">Phase 2 · Mock examinations</p>
               <p className="text-sm leading-relaxed text-subtle">
-                Three-hour test at home, any start time, submitted by 4 PM ET. Live Zoom review 7–8 PM ET the same day.
+                {HUNTER_MOCK_FORMAT} {HUNTER_MOCK_REVIEW}.
               </p>
             </div>
             {openExamDates.length > 0 && (
