@@ -2,7 +2,7 @@ import { ArrowRight, MessageSquare, Phone } from "lucide-react"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
 import { BUSINESS } from "@/lib/business"
-import { scheduleSummary } from "@/lib/free-class"
+import { PAUSE_ANNOUNCEMENT, scheduleSummary } from "@/lib/free-class"
 import styles from "./top-contact-bar.module.css"
 
 export function TopContactBar() {
@@ -18,7 +18,11 @@ export function TopContactBar() {
         >
           <span className={styles.tag}>Free</span>
           {summary.paused ? (
-            <span>{summary.upcomingChange}</span>
+            <span>
+              {summary.upcomingChange === PAUSE_ANNOUNCEMENT ? (
+                <>Sunday SHSAT &amp; Digital SAT classes resume <strong>Jan 31, 2027</strong>.</>
+              ) : summary.upcomingChange}
+            </span>
           ) : summary.schedule === "weekly_2026" ? (
             <span>
               Live SHSAT & Digital SAT Zoom Classes — Sundays 4:00–5:00 PM ET{" "}
@@ -27,9 +31,8 @@ export function TopContactBar() {
             </span>
           ) : (
             <span>
-              Free SHSAT & Digital SAT Zoom Classes — Every Other Sunday{" "}
-              <span className={styles.sep} aria-hidden="true">•</span> SHSAT (Math and ELA): 6:00–6:45 PM ET{" "}
-              <span className={styles.sep} aria-hidden="true">•</span> Digital SAT (Math and Reading/Writing): 7:00–7:45 PM ET{" "}
+              SHSAT &amp; Digital SAT Zoom classes every other Sunday{" "}
+              <span className={styles.sep} aria-hidden="true">•</span> {summary.timesShort}{" "}
               <span className={styles.sep} aria-hidden="true">•</span> RSVP
             </span>
           )}
