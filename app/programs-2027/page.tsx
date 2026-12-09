@@ -268,7 +268,7 @@ export default async function Programs2027Page({ searchParams }: { searchParams:
                 <p><strong className="text-navy">Digital SAT · 7:00–7:45 PM ET:</strong> Focused Math and Reading/Writing practice.</p>
               </div>
               <p className="mt-3 text-sm font-semibold leading-relaxed text-navy">A separate RSVP is required for each program.</p>
-              <p className="mt-3 text-sm leading-relaxed text-subtle">The last session before summer break is June 27, 2027; there are no free Sunday sessions in July or August 2027, and Fall 2027 restart dates have not been announced.</p>
+              <p className="mt-3 text-sm leading-relaxed text-subtle">The last session before summer break is June 20, 2027; there are no free Sunday sessions in July or August 2027, and Fall 2027 restart dates have not been announced.</p>
             </article>
           </div>
           <div aria-label="Important 2027 program reminders" className="grid gap-3 sm:grid-cols-2">

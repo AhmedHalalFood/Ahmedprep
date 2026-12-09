@@ -55,7 +55,7 @@ export const RSVP_PROGRAMS: { value: RsvpProgram; label: string }[] = [
  * Two schedules, chosen by class date (never by today's date), so every stored registration keeps the time it was
  * booked under:
  * - weekly_2026: every Sunday through Dec 27, 2026, one class 4:00–5:00 PM ET, program by the Sunday's place in the month.
- * - biweekly_2027: every other Sunday from January 10, 2027, SHSAT 6:00–6:45 PM ET then Digital SAT 7:00–7:45 PM ET.
+ * - biweekly_2027: every other Sunday from January 31, 2027, SHSAT 6:00–6:45 PM ET then Digital SAT 7:00–7:45 PM ET.
  *
  * Booking is a separate rule from the schedule. Class dates inside FREE_CLASS_PAUSE are canceled: they still rebuild
  * through getSessionByDate so stored registrations keep their original details, but they are never listed or bookable.
@@ -64,17 +64,25 @@ export const RSVP_PROGRAMS: { value: RsvpProgram; label: string }[] = [
  */
 export type ScheduleId = "weekly_2026" | "biweekly_2027"
 export const SCHEDULE_2026_LAST_SUNDAY = "2026-12-27"
-export const SCHEDULE_2027_FIRST_SUNDAY: string | null = "2027-01-10"
+export const SCHEDULE_2027_FIRST_SUNDAY: string | null = "2027-01-31"
+/** The original 2027 anchor. Only used to rebuild canceled January 10 and 24 sessions for stored registrations. */
+export const CANCELED_2027_ANCHOR = "2027-01-10"
 /** Winter and Spring only: both programs are suspended for July and August 2027, and no Fall date is approved. */
-export const SCHEDULE_2027_LAST_SUNDAY = "2027-06-27"
+export const SCHEDULE_2027_LAST_SUNDAY = "2027-06-20"
 export const SUMMER_2027_SUSPENSION = { start: "2027-07-01", end: "2027-08-31" } as const
 export const SUMMER_SUSPENSION_ANNOUNCEMENT =
   "Free Sunday Zoom classes run in Winter and Spring only. Both free classes are suspended during July and August 2027; Fall 2027 dates have not been announced."
 const BIWEEKLY_INTERVAL_DAYS = 14
 
-export const FREE_CLASS_PAUSE = { start: "2026-11-05", end: "2027-01-09" } as const
-export const RSVP_2027_OPENS = "2026-12-13"
-export const PAUSE_ANNOUNCEMENT = "Free Sunday Zoom Classes Resume January 10, 2027. RSVPs open December 13."
+/**
+ * Free classes are suspended through January 27, 2027 (Hunter Final Intensive and January Mock Exam Academy).
+ * January 10 and 24 were on the original cadence; they stay inside the pause so any stored registration still
+ * rebuilds through getSessionByDate, but they are never listed, bookable, or resent.
+ */
+export const FREE_CLASS_PAUSE = { start: "2026-11-05", end: "2027-01-27" } as const
+export const RSVP_2027_OPENS = "2027-01-28"
+export const PAUSE_ANNOUNCEMENT =
+  "Free Sunday SHSAT and Digital SAT classes are temporarily paused during our Hunter Final Intensive and January Mock Exam Academy. Classes resume Sunday, January 31, 2027."
 
 /** A class date inside the pause window. Its session is canceled; stored registrations for it stay readable. */
 export function isPausedClassDate(isoDate: string) {
@@ -97,7 +105,7 @@ export const BIWEEKLY_2027_TIMES: Record<RsvpProgram, SessionTime> = {
 }
 
 export const SCHEDULE_2027_ANNOUNCEMENT =
-  "Beginning Sunday, January 10, 2027, free Sunday classes meet every other Sunday: Free SHSAT Class 6:00–6:45 PM ET, then Free Digital SAT Class 7:00–7:45 PM ET. RSVPs open December 13. RSVP separately for each class, or for both."
+  "Beginning Sunday, January 31, 2027, free Sunday classes meet every other Sunday: Free SHSAT Class 6:00–6:45 PM ET, then Free Digital SAT Class 7:00–7:45 PM ET. RSVPs are expected to open January 28, 2027. RSVP separately for each class, or for both."
 
 /** One class session: a single program at a single time. Sundays on the 2027 schedule have two. */
 export type SundayClass = {
@@ -170,10 +178,17 @@ function newYorkOffset(date: Date) {
 
 export function scheduleForDate(isoDate: string): ScheduleId | null {
   if (isoDate <= SCHEDULE_2026_LAST_SUNDAY) return "weekly_2026"
-  if (!SCHEDULE_2027_FIRST_SUNDAY || isoDate < SCHEDULE_2027_FIRST_SUNDAY) return null
-  if (isoDate > SCHEDULE_2027_LAST_SUNDAY) return null
-  const days = Math.round((Date.parse(isoDate) - Date.parse(SCHEDULE_2027_FIRST_SUNDAY)) / DAY_MS)
+  if (!SCHEDULE_2027_FIRST_SUNDAY || isoDate > SCHEDULE_2027_LAST_SUNDAY) return null
+  const anchor = biweeklyAnchorFor(isoDate)
+  if (!anchor) return null
+  const days = Math.round((Date.parse(isoDate) - Date.parse(anchor)) / DAY_MS)
   return days % BIWEEKLY_INTERVAL_DAYS === 0 ? "biweekly_2027" : null
+}
+
+/** Jan 31 onward uses the approved anchor; Jan 10–30 keeps the canceled anchor so stored sessions still rebuild. */
+function biweeklyAnchorFor(isoDate: string) {
+  if (SCHEDULE_2027_FIRST_SUNDAY && isoDate >= SCHEDULE_2027_FIRST_SUNDAY) return SCHEDULE_2027_FIRST_SUNDAY
+  return isoDate >= CANCELED_2027_ANCHOR ? CANCELED_2027_ANCHOR : null
 }
 
 /** 2026: program from the Sunday's position in the month (1st/3rd SHSAT, 2nd/4th Digital SAT, 5th workshop). */
@@ -195,7 +210,7 @@ function weeklyTopicFor(type: ClassType, year: number, month: number, day: numbe
 
 /** 2027 topics advance one step per class Sunday, independently for each program. */
 function biweeklyTopicFor(type: RsvpProgram, isoDate: string) {
-  const n = Math.round((Date.parse(isoDate) - Date.parse(SCHEDULE_2027_FIRST_SUNDAY ?? isoDate)) / DAY_MS / BIWEEKLY_INTERVAL_DAYS)
+  const n = Math.round((Date.parse(isoDate) - Date.parse(biweeklyAnchorFor(isoDate) ?? isoDate)) / DAY_MS / BIWEEKLY_INTERVAL_DAYS)
   const list = type === "shsat" ? SHSAT_MATH_TOPICS : DIGITAL_SAT_MATH_TOPICS
   return list[n % list.length]
 }
@@ -348,10 +363,10 @@ export function scheduleSummary(now = new Date()) {
     schedule: "biweekly_2027" as ScheduleId,
     paused: paused || suspended,
     cadence: paused
-      ? "Every other Sunday from January 10, 2027"
+      ? "Every other Sunday from January 31, 2027"
       : suspended
         ? "Winter and Spring only; suspended July–August 2027"
-        : "Every other Sunday through June 27, 2027",
+        : "Every other Sunday through June 20, 2027",
     times: `SHSAT ${BIWEEKLY_2027_TIMES.shsat.label.replace(" ET", "")} · Digital SAT ${BIWEEKLY_2027_TIMES.digital_sat.label}`,
     timesShort: "SHSAT 6 PM · Digital SAT 7 PM ET",
     format: "Free SHSAT and Digital SAT classes are both taught on every class Sunday, one after the other",

@@ -13,6 +13,7 @@ import { BUSINESS, SITE_URL } from "@/lib/business"
 import {
   FREE_CLASS,
   PAID_PROGRAMS_NOTE,
+  PAUSE_ANNOUNCEMENT,
   SUMMER_SUSPENSION_ANNOUNCEMENT,
   RSVP_PROGRAMS,
   classMatchesProgram,
@@ -33,7 +34,7 @@ export function generateMetadata(): Metadata {
   const description = summary.paused && summary.upcomingChange
     ? summary.upcomingChange
     : summary.schedule === "weekly_2026"
-      ? "AhmedPrep's 2026 free Sunday sessions are paused. Starting January 10, 2027: every other Sunday, SHSAT (Math and ELA) 6:00–6:45 PM ET and Digital SAT (Math and Reading/Writing) 7:00–7:45 PM ET; separate RSVPs open December 13."
+      ? "AhmedPrep's 2026 free Sunday sessions are paused. Starting January 31, 2027: every other Sunday, SHSAT (Math and ELA) 6:00–6:45 PM ET and Digital SAT (Math and Reading/Writing) 7:00–7:45 PM ET; separate RSVPs are expected to open January 28, 2027."
       : "Free live online SHSAT and Digital SAT classes from AhmedPrep, every other Sunday: SHSAT (Math and ELA) 6:00–6:45 PM ET, Digital SAT (Math and Reading/Writing) 7:00–7:45 PM ET. RSVP required."
   return {
     title: { absolute: title },
@@ -58,19 +59,19 @@ const expectationsFor = (mathOnly: boolean) => [
 
 const SCHEDULE_FAQ_2026: FaqItem = {
   q: "How does the schedule work?",
-  a: "The 2026 free Sunday classes are paused. From January 10, 2027, free classes meet every other Sunday: SHSAT 6:00–6:45 PM ET and Digital SAT 7:00–7:45 PM ET. Each session requires a separate RSVP; signups open December 13, 2026.",
+  a: "The 2026 free Sunday classes are paused. From January 31, 2027, free classes meet every other Sunday: SHSAT 6:00–6:45 PM ET and Digital SAT 7:00–7:45 PM ET. Each session requires a separate RSVP; signups are expected to open January 28, 2027.",
 }
 const SCHEDULE_FAQ_2027: FaqItem = {
   q: "How does the schedule work?",
-  a: "Beginning Sunday, January 10, 2027, free classes meet every other Sunday. Each class Sunday has two sessions: the Free SHSAT Class from 6:00–6:45 PM ET, then the Free Digital SAT Class from 7:00–7:45 PM ET. Free classes run in Winter and Spring only; the last 2027 class Sunday is June 27, and both classes are suspended during July and August 2027. Fall 2027 dates have not been announced. Seats are subject to registration and available capacity.",
+  a: "Beginning Sunday, January 31, 2027, free classes meet every other Sunday. Each class Sunday has two sessions: the Free SHSAT Class from 6:00–6:45 PM ET, then the Free Digital SAT Class from 7:00–7:45 PM ET. Free classes run in Winter and Spring only; the last 2027 class Sunday is June 20, and both classes are suspended during July and August 2027. Fall 2027 dates have not been announced. Seats are subject to registration and available capacity.",
 }
 const SCHEDULE_FAQ_PAUSED: FaqItem = {
   q: "When do the free Sunday classes resume?",
-  a: "Free Sunday Zoom classes are paused while we prepare our January programs. They resume Sunday, January 10, 2027, and meet every other Sunday: the Free SHSAT Class from 6:00–6:45 PM ET, then the Free Digital SAT Class from 7:00–7:45 PM ET. RSVPs open December 13, 2026. Each class needs its own RSVP.",
+  a: `${PAUSE_ANNOUNCEMENT} They meet every other Sunday: the Free SHSAT Class from 6:00–6:45 PM ET, then the Free Digital SAT Class from 7:00–7:45 PM ET. RSVPs are expected to open January 28, 2027. Each class needs its own RSVP. Regular paid SHSAT and Digital SAT classes continue as scheduled.`,
 }
 const SUBJECTS_FAQ: FaqItem = {
   q: "Do the free classes cover ELA or Reading & Writing?",
-  a: `From January 10, 2027, the free SHSAT class covers focused Math and ELA practice, and the free Digital SAT class covers focused Math and Reading/Writing practice. ${PAID_PROGRAMS_NOTE}`,
+  a: `From January 31, 2027, the free SHSAT class covers focused Math and ELA practice, and the free Digital SAT class covers focused Math and Reading/Writing practice. ${PAID_PROGRAMS_NOTE}`,
 }
 
 const faqs = (scheduleFaq: FaqItem): FaqItem[] => [

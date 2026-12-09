@@ -47,7 +47,7 @@ export const PROGRAMS: Program[] = [
     audience: "SHSAT and Digital SAT students who want structured, regular practice.",
     format: `Live online, taught by ${FREE_CLASS.instructor}. RSVP required.`,
     benefits: ["One focused topic each class", "Strategy and worked examples", "A low-pressure way to meet AhmedPrep"],
-    schedule: "Paused until January. Resumes Sunday, January 10, 2027: every other Sunday, SHSAT (Math and ELA) 6:00–6:45 PM ET and Digital SAT (Math and Reading/Writing) 7:00–7:45 PM ET. RSVPs open December 13, 2026; RSVP separately for each class. The last class before the summer break is June 27, 2027; there are no Sunday classes in July or August 2027",
+    schedule: "Temporarily paused during our Hunter Final Intensive and January Mock Exam Academy. Resumes Sunday, January 31, 2027: every other Sunday, SHSAT (Math and ELA) 6:00–6:45 PM ET and Digital SAT (Math and Reading/Writing) 7:00–7:45 PM ET. RSVPs are expected to open January 28, 2027; RSVP separately for each class. The last class before the summer break is June 20, 2027; there are no Sunday classes in July or August 2027",
     price: "Free",
     cta: { label: "Reserve a Free Seat", href: `${FREE_CLASS.path}#rsvp` },
   },

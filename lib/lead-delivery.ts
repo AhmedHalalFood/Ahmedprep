@@ -57,14 +57,18 @@ export type Confirmation = {
   subject: string
   heading: string
   paragraphs: string[]
-  /** Opt-in branding for the diagnostic acknowledgment; other emails keep their existing layout. */
-  branding?: "diagnostic"
+  /**
+   * Opt-in institutional letterhead. "diagnostic" is the approved PR #137 layout; "hunter" reuses that letterhead with
+   * a Hunter-specific footer. Other emails keep their existing layout.
+   */
+  branding?: "diagnostic" | "hunter"
   /** Optional button inserted after the paragraph at `afterParagraph`. Only https links are rendered. */
   link?: { label: string; href: string; afterParagraph: number }
 }
 
 function confirmationBody({ heading, paragraphs, link, branding }: Confirmation) {
-  const diagnostic = branding === "diagnostic"
+  const diagnostic = branding === "diagnostic" || branding === "hunter"
+  const footer = branding === "hunter" ? "AhmedPrep.com · Hunter College High School Preparation" : "AhmedPrep.com · SHSAT &amp; Digital SAT Prep"
   const safeLink = link && /^https:\/\//i.test(link.href) ? link : undefined
   const textParts = ["AhmedPrep.com", heading, ...paragraphs]
   const htmlParts = paragraphs.map((p) => `<p style="margin:0 0 14px;white-space:pre-wrap">${escapeHtml(p)}</p>`)
@@ -82,7 +86,7 @@ function confirmationBody({ heading, paragraphs, link, branding }: Confirmation)
 ${diagnostic ? `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="width:100%;border-collapse:collapse;margin:0"><tr><td width="64" valign="middle" style="width:64px;padding:16px 12px 16px 0;vertical-align:middle"><img src="https://ahmedprep.com/ahmedprep-logo-256.png" width="64" height="64" alt="AhmedPrep College Readiness" style="display:block;width:64px;height:64px;border:0"></td><td valign="middle" style="padding:16px 0;vertical-align:middle"><p style="margin:0;font-size:28px;line-height:1.15;font-weight:bold;color:#A6192E">AhmedPrep</p><p style="margin:4px 0 0;color:#A6192E;font-size:13px;line-height:1.4">World-Class Prep at an Affordable Price.</p></td></tr></table><div style="border-top:1px solid #e5e7eb;margin:0 0 16px"></div>` : `<p style="margin:0;padding:16px 0 4px;font-size:20px;font-weight:800;letter-spacing:-0.02em"><a href="https://ahmedprep.com" style="color:#0b1d35;text-decoration:none">AhmedPrep<span style="color:#1d4ed8">.com</span></a></p>`}
 <h2 style="margin:0 0 16px;color:${diagnostic ? "#0D2D4D" : "#0b1d35"}">${escapeHtml(heading)}</h2>
 ${htmlParts.join("\n")}
-<p style="margin:24px 0 0;padding-top:12px;border-top:1px solid #e5e7eb;font-size:12px;color:#5b6474">AhmedPrep.com · SHSAT &amp; Digital SAT Prep</p>
+<p style="margin:24px 0 0;padding-top:12px;border-top:1px solid #e5e7eb;font-size:12px;color:#5b6474">${footer}</p>
 </div>`,
   }
 }
