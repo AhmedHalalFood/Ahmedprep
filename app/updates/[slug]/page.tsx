@@ -47,8 +47,9 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
 
   const source = getSource(update.sourceId)
   const url = `${SITE_URL}/updates/${update.slug}`
+  const isHunter = update.sourceId === "hunter-eligibility-2027"
   const isSat = update.filter === "digital-sat"
-  const programHref = isSat ? "/digital-sat-prep" : "/shsat-prep"
+  const programHref = isHunter ? "/hunter" : isSat ? "/digital-sat-prep" : "/shsat-prep"
   const related = updatesChronological().filter((u) => u.slug !== update.slug).slice(0, 4)
 
   return (
@@ -131,7 +132,7 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
                 ))}
                 <li>
                   <Link href="/updates" className="text-link">
-                    All SHSAT & SAT updates <ArrowUpRight size={15} aria-hidden="true" />
+                    All admissions and test prep updates <ArrowUpRight size={15} aria-hidden="true" />
                   </Link>
                 </li>
               </ul>
@@ -139,19 +140,19 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
           </div>
 
           <aside className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start" aria-label="Official dates and next steps">
-            <OfficialDates />
+            {!isHunter && <OfficialDates />}
             <div className="border border-line border-t-4 border-t-gold bg-warm p-6">
-              <p className="text-lg font-extrabold text-navy">Find out where your student stands</p>
+              <p className="text-lg font-extrabold text-navy">{isHunter ? "Prepare for the Hunter entrance exam" : "Find out where your student stands"}</p>
               <p className="mt-2 text-sm leading-relaxed text-subtle">
-                A free {isSat ? "Digital SAT" : "SHSAT"} diagnostic at our Astoria location shows strengths, gaps, and a realistic plan.
+                {isHunter ? "Explore live online winter break preparation and January practice tests with same-day review." : `A free ${isSat ? "Digital SAT" : "SHSAT"} diagnostic at our Astoria location shows strengths, gaps, and a realistic plan.`}
               </p>
               <TrackedLink
-                href={`${programHref}#diagnostic`}
-                event={isSat ? EVENTS.digitalSatCtaClick : EVENTS.shsatCtaClick}
+                href={`${programHref}${isHunter ? "#enroll" : "#diagnostic"}`}
+                event={isHunter ? EVENTS.hunterEnrollClick : isSat ? EVENTS.digitalSatCtaClick : EVENTS.shsatCtaClick}
                 eventProps={{ location: `update_${update.slug}` }}
                 className="button button-gold mt-5 w-full justify-center"
               >
-                Book a Free Diagnostic <ArrowUpRight size={16} aria-hidden="true" />
+                {isHunter ? "Request Hunter Enrollment" : "Book a Free Diagnostic"} <ArrowUpRight size={16} aria-hidden="true" />
               </TrackedLink>
               <div className="mt-4">
                 <CallTextLinks location={`update_${update.slug}`} />
