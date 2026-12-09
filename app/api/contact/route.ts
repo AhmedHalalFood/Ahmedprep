@@ -40,6 +40,18 @@ export async function POST(request: Request) {
       heading: "New consultation request",
       subject: `New consultation request: ${data.program} (${data.name})`,
       replyTo: data.email,
+      confirmation: {
+        to: data.email,
+        subject: "AhmedPrep | Consultation Request Received",
+        heading: "Consultation request received",
+        branding: data.program === "Hunter Test Prep" ? "hunter" : "diagnostic",
+        paragraphs: [
+          "Dear Parent/Guardian,",
+          `Thank you for your interest in AhmedPrep. We have received your consultation request for ${data.program} and will contact you shortly to discuss your child’s academic goals and preparation needs.`,
+          "For immediate assistance, please call or text (347) 479-5020.",
+          "Warm regards,\nTariq Ahmed\nFounder & Instructor, AhmedPrep",
+        ],
+      },
       rows: [
         ["Parent / Student Name", data.name],
         ["Student Grade", data.grade],
