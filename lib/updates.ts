@@ -41,6 +41,64 @@ export type Update = {
 
 export const UPDATES: Update[] = [
   {
+    "slug": "hunter-college-high-school-2027-admissions",
+    "filter": "nyc-admissions",
+    "topic": "Application Deadlines",
+    "featured": true,
+    "title": "Hunter College High School 2027 Admissions: Application Deadline, Eligibility and Entrance Exam",
+    "metaTitle": "Hunter High School 2027 Admissions: Deadline and Eligibility",
+    "description": "Hunter College High School applications close December 18, 2026. Review seventh-grade entry requirements, qualifying scores and the January 27, 2027 entrance exam.",
+    "summary": "Hunter has extended its fall 2027 application deadline to December 18, 2026. Eligible sixth graders are preparing for the January 27, 2027 entrance exam.",
+    "keyDates": [
+      {
+        "label": "Hunter application deadline",
+        "date": "2026-12-18"
+      },
+      {
+        "label": "Hunter entrance exam",
+        "date": "2027-01-27"
+      }
+    ],
+    "sourceId": "hunter-eligibility-2027",
+    "datePublished": "2026-12-09",
+    "dateModified": "2026-12-09",
+    "sections": [
+      {
+        "heading": "Important dates for fall 2027 entry",
+        "list": [
+          "Application deadline: Friday, December 18, 2026.",
+          "Entrance examination: Wednesday, January 27, 2027."
+        ],
+        "paragraphs": [
+          "The Hunter application is separate from AhmedPrep enrollment. Eligible families can apply without an invitation or application fee. Use the official Hunter admissions link on this page to check requirements and submit the school application."
+        ]
+      },
+      {
+        "heading": "Who can apply?",
+        "paragraphs": [
+          "For seventh-grade entry, applicants must be current sixth graders who meet Hunter's schooling, NYC primary-residence and academic qualification requirements. Residency must satisfy the school's September 1 rule. Families should review the official documentation requirements, including those for homeschooled students."
+        ]
+      },
+      {
+        "heading": "Qualifying test scores",
+        "list": [
+          "Spring 2026 fifth-grade NYS ELA: minimum scale score of 478.",
+          "Spring 2026 fifth-grade NYS Math: minimum scale score of 497."
+        ],
+        "paragraphs": [
+          "Both scores are required for the standard NYS pathway. Hunter also describes eligibility through approved alternative exams for students without NYS results, a pathway for students without approved fifth-grade tests, and the Academic Insights Profile (AIP) for certain near-cutoff applicants. Check the official criteria for your child's circumstances."
+        ]
+      },
+      {
+        "heading": "Preparing after you apply",
+        "paragraphs": [
+          "Practice close reading, written organization and multi-step mathematics without a calculator. Review mistakes before attempting another timed practice set.",
+          "AhmedPrep's [Hunter test prep program](/hunter) offers live online winter break classes December 26–31 and eight January practice tests with same-day review. See the [Hunter enrollment inquiry](/hunter#enroll) for dates and tuition. AhmedPrep is independent of Hunter College High School; tutoring enrollment does not establish school eligibility or guarantee admission."
+        ]
+      }
+    ]
+  },
+  {
     slug: "shsat-2026-registration-closes-october-30",
     filter: "shsat",
     topic: "Registration",
