@@ -35,9 +35,9 @@ export const metadata: Metadata = {
 
 const pricing = [
   { label: "Phase 1 Winter Break Final Intensive", value: usd(P.phase1) },
-  { label: "Mock examination, verified Phase 1 student", value: `${usd(P.mockWithPhase1)} each` },
-  { label: "Mock examination, standalone", value: `${usd(P.mockStandalone)} each` },
-  { label: "All eight mock examinations, Phase 1 student", value: usd(P.mockWithPhase1 * ALL) },
+  { label: "Practice test · Verified Phase 1 student", value: `${usd(P.mockWithPhase1)} each` },
+  { label: "Practice test · Standalone student", value: `${usd(P.mockStandalone)} each` },
+  { label: "All eight tests · Verified Phase 1 student", value: usd(P.mockWithPhase1 * ALL) },
   { label: "Phase 1 plus all eight mock examinations", value: usd(P.phase1 + P.mockWithPhase1 * ALL), strong: true },
 ]
 
@@ -133,49 +133,66 @@ export default async function HunterPage() {
       <section aria-labelledby="hunter-tuition-title" className="bg-site-canvas pb-8">
         <div className="container">
           <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
-            <div className="min-w-0 rounded-lg border border-line bg-white p-4 sm:p-5">
-              <h2 id="hunter-tuition-title" className="text-xl font-bold text-navy md:text-2xl">Tuition</h2>
-              <dl className="mt-3 divide-y divide-line text-sm">
-                {pricing.map((row) => (
-                  <div key={row.label} className="flex items-baseline justify-between gap-3 py-2">
-                    <dt className={row.strong ? "font-bold text-navy" : "text-ink"}>{row.label}</dt>
-                    <dd className={`shrink-0 whitespace-nowrap tabular-nums text-navy ${row.strong ? "text-lg font-bold" : "font-semibold"}`}>{row.value}</dd>
+            <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-line bg-white p-4 sm:p-5">
+              <header className="flex flex-col gap-1 border-b border-line pb-3">
+                <h2 id="hunter-tuition-title" className="text-xl font-bold text-navy md:text-2xl">Tuition</h2>
+                <p className="text-sm text-subtle">Choose Phase 1, practice tests, or both.</p>
+              </header>
+              <dl className="divide-y divide-line text-sm">
+                {pricing.filter((row) => !row.strong).map((row) => (
+                  <div key={row.label} className="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt className="min-w-0 text-ink">{row.label}</dt>
+                    <dd className="shrink-0 whitespace-nowrap font-semibold tabular-nums text-navy">{row.value}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-3 text-xs leading-relaxed text-subtle">All quotes are provisional. The discounted rate requires AhmedPrep verification of confirmed, fully paid Phase 1 enrollment.</p>
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border border-gold/40 bg-cream px-4 py-3">
+                <div className="flex min-w-0 flex-col gap-1">
+                  <p className="text-xs font-bold uppercase tracking-wide text-navy">Complete program</p>
+                  <p className="text-sm text-ink">Phase 1 + all eight practice tests</p>
+                </div>
+                <p className="text-2xl font-bold tabular-nums text-navy">{usd(P.phase1 + P.mockWithPhase1 * ALL)}</p>
+              </div>
+              <p className="text-xs leading-relaxed text-subtle">All quotes are provisional. The discounted rate requires AhmedPrep verification of confirmed, fully paid Phase 1 enrollment.</p>
             </div>
-            <div className="min-w-0 rounded-lg border border-line bg-white p-4 sm:p-5">
-              <h2 id="hunter-test-day" className="scroll-mt-4 text-xl font-bold text-navy md:text-2xl">Practice test schedule</h2>
-              <p className="mt-2 text-sm text-subtle">Three-hour test at home. All times Eastern.</p>
-              <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1 text-sm">
+            <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-line bg-white p-4 sm:p-5">
+              <header className="flex flex-col gap-1 border-b border-line pb-3">
+                <h2 id="hunter-test-day" className="scroll-mt-4 text-xl font-bold text-navy md:text-2xl">Practice test schedule</h2>
+                <p className="text-sm text-subtle">Three-hour test at home. All times Eastern.</p>
+              </header>
+              <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-line bg-[#d8e0e7] text-sm">
                 {[
                   { label: "Test available by", time: HUNTER_MOCK_DAY.available },
                   { label: "Start no later than", time: HUNTER_MOCK_DAY.latestStart },
                   { label: "Submit by", time: HUNTER_MOCK_DAY.submitBy },
                   { label: "Live Zoom review", time: HUNTER_MOCK_DAY.review },
                 ].map(({ label, time }) => (
-                  <div key={label} className="flex flex-col border-b border-line py-1.5">
+                  <div key={label} className="flex min-w-0 flex-col gap-1 bg-cream px-3 py-2.5">
                     <dt className="text-xs text-subtle">{label}</dt>
-                    <dd className="font-bold tabular-nums text-navy">{time}</dd>
+                    <dd className="text-base font-bold tabular-nums text-navy">{time}</dd>
                   </div>
                 ))}
               </dl>
-              <p className="mt-2 text-sm leading-relaxed text-subtle">{HUNTER_MOCK_CLOCK_RULE}</p>
-              <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Mock examination dates">
-                {HUNTER_MOCK_EXAMS.map((e) => (
-                  <li key={e.date} className="rounded border border-line px-2 py-2 text-center text-xs font-semibold text-navy">{e.short}</li>
-                ))}
-              </ul>
+              <div className="flex flex-col gap-2">
+                <p className="text-sm font-bold text-navy">January 2027 · Test dates</p>
+                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Mock examination dates">
+                  {HUNTER_MOCK_EXAMS.map((e) => (
+                    <li key={e.date} className="rounded border border-line px-2 py-2 text-center text-xs font-semibold text-navy">{e.short}</li>
+                  ))}
+                </ul>
+              </div>
+              <p className="border-l-2 border-gold pl-3 text-xs leading-relaxed text-subtle">{HUNTER_MOCK_CLOCK_RULE}</p>
             </div>
           </div>
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-                <TrackedLink href="#enroll" event={EVENTS.hunterEnrollClick} eventProps={{ location: "hunter_bottom", cta: "enroll" }} className="button button-gold min-h-11">
-                  Request Hunter Enrollment <ArrowUpRight size={16} aria-hidden="true" />
-                </TrackedLink>
-                <TrackedLink href={BUSINESS.phoneHref} event={EVENTS.phoneClick} eventProps={{ location: "hunter_bottom" }} className="button button-outline min-h-11">Call {BUSINESS.phoneDisplay}</TrackedLink>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <TrackedLink href="#enroll" event={EVENTS.hunterEnrollClick} eventProps={{ location: "hunter_bottom", cta: "enroll" }} className="button button-gold min-h-11">
+              Request Hunter Enrollment <ArrowUpRight size={16} aria-hidden="true" />
+            </TrackedLink>
+            <TrackedLink href={BUSINESS.phoneHref} event={EVENTS.phoneClick} eventProps={{ location: "hunter_bottom" }} className="button button-outline min-h-11">Call {BUSINESS.phoneDisplay}</TrackedLink>
           </div>
-          <p className="mt-3 text-center text-xs leading-relaxed text-subtle">AhmedPrep is an independent tutoring provider and is not affiliated with or endorsed by Hunter College High School.</p>
+          <div className="pt-3">
+            <p className="text-center text-xs leading-relaxed text-subtle">AhmedPrep is an independent tutoring provider and is not affiliated with or endorsed by Hunter College High School.</p>
+          </div>
         </div>
       </section>
 
