@@ -197,6 +197,7 @@ export function Contact() {
                   <option value="">Select a program</option>
                   <option value="SHSAT">SHSAT</option>
                   <option value="Digital SAT">Digital SAT</option>
+                  <option value="Hunter Test Prep">Hunter Test Prep</option>
                 </select>
                 {errors.program && <p id="contact-program-error" className="mt-1.5 text-xs text-[#b42318]">{errors.program}</p>}
               </div>
