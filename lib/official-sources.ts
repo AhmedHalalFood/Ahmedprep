@@ -8,7 +8,7 @@
  * whenever a reviewed change is published.
  */
 
-export type SourceId = "nycps-high-school" | "nycps-specialized" | "college-board-sat-dates" | "ahmedprep"
+export type SourceId = "nycps-high-school" | "nycps-specialized" | "college-board-sat-dates" | "hunter-eligibility-2027" | "ahmedprep"
 
 export type OfficialSource = {
   id: SourceId
@@ -53,6 +53,14 @@ export const SOURCES: Record<SourceId, OfficialSource> = {
     lastVerified: "2026-10-11",
     official: true,
   },
+  "hunter-eligibility-2027": {
+    id: "hunter-eligibility-2027",
+    name: "Hunter College Campus Schools: Eligibility for Fall 2027 Entry",
+    publisher: "Hunter College Campus Schools",
+    url: "https://www.hunterschools.org/high-school/admissions/eligibility-for-fall-2027-entry",
+    lastVerified: "2026-12-09",
+    official: true,
+  },
   ahmedprep: {
     id: "ahmedprep",
     name: "AhmedPrep",
@@ -64,6 +72,17 @@ export const SOURCES: Record<SourceId, OfficialSource> = {
 }
 
 export const SOURCE_CHECKS: SourceCheck[] = [
+  {
+    sourceId: "hunter-eligibility-2027",
+    expectations: [
+      { fact: "Hunter application deadline extended to December 18, 2026", pattern: /deadline to apply[^\n]{0,100}extended[^\n]{0,80}(december 18,? 2026|12\/18\/2026)/ },
+      { fact: "Hunter entrance exam January 27, 2027", pattern: /entrance exam on january 27,? 2027/ },
+      { fact: "Spring 2026 NYS ELA minimum 478", pattern: /ela\s*=\s*478/ },
+      { fact: "Spring 2026 NYS Math minimum 497", pattern: /math\s*=\s*497/ },
+    ],
+    trackedKeywords: /deadline|entrance exam|qualifying exam|application/,
+    knownDates: ["december 18, 2026", "january 27, 2027", "december 21, 2026", "september 1", "september 23", "september 23, 2026"],
+  },
   {
     sourceId: "nycps-high-school",
     expectations: [

@@ -44,6 +44,8 @@ export function Contact() {
   const [data, setData] = useState<FormData>(initialData)
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({})
   const [status, setStatus] = useState<Status>("idle")
+  const [confirmationSent, setConfirmationSent] = useState(false)
+  const [previewMode, setPreviewMode] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
   const successRef = useRef<HTMLDivElement>(null)
   const honeypotRef = useRef<HTMLInputElement>(null)
@@ -92,6 +94,8 @@ export function Contact() {
       const result = await response.json().catch(() => null)
       if (!response.ok || result?.success !== true) throw new Error("Delivery not confirmed")
       submissionIdRef.current = ""
+      setConfirmationSent(result.confirmation === "sent")
+      setPreviewMode(result.preview === true)
       setStatus("success")
       trackEvent(EVENTS.consultationSubmitted, { location: LOCATION, program: data.program })
       setData(initialData)
@@ -147,7 +151,7 @@ export function Contact() {
             <p className="eyebrow blue">Request received</p>
             <h3 className="mt-4 text-2xl font-extrabold text-[#0b2b50]">Thank you. We&apos;ll be in touch shortly.</h3>
             <p className="mt-4 leading-relaxed text-[#536174]">
-              Your consultation request has been sent. Expect a reply by email or phone to schedule a time. For anything urgent, call{" "}
+              Your consultation request has been received. {previewMode ? "This is a test submission; Preview emails are redirected to a test inbox." : confirmationSent ? "A confirmation email has been sent. We will follow up by email or phone." : "Your confirmation email may be delayed. Please contact us if you need assistance."} For anything urgent, call{" "}
               <a href="tel:+13474795020" onClick={trackPhoneClick} className="font-semibold text-[#0b2b50] underline underline-offset-4">(347) 479-5020</a>.
             </p>
             <button
@@ -197,6 +201,7 @@ export function Contact() {
                   <option value="">Select a program</option>
                   <option value="SHSAT">SHSAT</option>
                   <option value="Digital SAT">Digital SAT</option>
+                  <option value="Hunter Test Prep">Hunter Test Prep</option>
                 </select>
                 {errors.program && <p id="contact-program-error" className="mt-1.5 text-xs text-[#b42318]">{errors.program}</p>}
               </div>

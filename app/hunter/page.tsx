@@ -22,13 +22,13 @@ const ALL = HUNTER_MOCK_EXAMS.length
 const P = HUNTER_PRICES
 
 export const metadata: Metadata = {
-  title: "Hunter College High School Entrance Exam Prep | AhmedPrep",
-  description: `AhmedPrep Hunter prep. Phase 1 Final Intensive: live online December 26–31, 2026, 10 AM–1 PM ET, 18 hours, ${usd(P.phase1)}. Phase 2: eight mock exams with same-day live review, ${usd(P.mockWithPhase1)} each for verified Phase 1 students or ${usd(P.mockStandalone)} each standalone.`,
+  title: "Hunter College High School Test Prep NYC",
+  description: "Prepare for the January 27, 2027 Hunter entrance exam with live online winter break classes, eight full-length practice tests and same-day Zoom review.",
   alternates: { canonical: absoluteUrl("/hunter") },
   openGraph: {
     ...baseOpenGraph,
     url: absoluteUrl("/hunter"),
-    title: "Hunter College High School Entrance Exam Prep | AhmedPrep",
+    title: "Hunter College High School Test Prep NYC | AhmedPrep",
     description: `Phase 1 Final Intensive, December 26–31 (${usd(P.phase1)}). Phase 2 mock exams January 2–24 with live Zoom review: ${usd(P.mockWithPhase1)} per exam for Phase 1 students, ${usd(P.mockStandalone)} standalone.`,
   },
 }
@@ -165,7 +165,7 @@ export default async function HunterPage() {
                   { label: "Test available by", time: HUNTER_MOCK_DAY.available },
                   { label: "Start no later than", time: HUNTER_MOCK_DAY.latestStart },
                   { label: "Submit by", time: HUNTER_MOCK_DAY.submitBy },
-                  { label: "Live Zoom review", time: HUNTER_MOCK_DAY.review },
+                  { label: "Same-day Zoom review", time: HUNTER_MOCK_DAY.review },
                 ].map(({ label, time }) => (
                   <div key={label} className="flex min-w-0 flex-col gap-1 bg-cream px-3 py-2.5">
                     <dt className="text-xs text-subtle">{label}</dt>
@@ -181,7 +181,10 @@ export default async function HunterPage() {
                   ))}
                 </ul>
               </div>
-              <p className="border-l-2 border-gold pl-3 text-xs leading-relaxed text-subtle">{HUNTER_MOCK_CLOCK_RULE}</p>
+              <div className="rounded-md border border-line bg-site-canvas px-3 py-3 text-sm leading-relaxed text-subtle">
+                <h3 className="font-bold text-navy">Test-day instructions</h3>
+                <p className="mt-1">Start by the stated cutoff to allow the full three hours. {HUNTER_MOCK_CLOCK_RULE}</p>
+              </div>
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
