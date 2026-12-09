@@ -12,6 +12,7 @@ const PROGRAM_LINKS = [
   { href: "/programs-2027", label: "Programs & Pricing" },
   { href: "/shsat-prep", label: "SHSAT Prep" },
   { href: "/digital-sat-prep", label: "Digital SAT Prep" },
+  { href: "/hunter", label: "Hunter Test Prep" },
   { href: "/free-sunday-classes", label: "Free Sunday Classes" },
   { href: "/free-diagnostic", label: "Free Diagnostic" },
   { href: "/programs-2027#more-options", label: "Private Tutoring" },
