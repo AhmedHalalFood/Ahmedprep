@@ -11,6 +11,9 @@ import {
   HUNTER_MOCK_EXAMS,
   HUNTER_MOCK_DAY,
   HUNTER_MOCK_CLOCK_RULE,
+  HUNTER_MOCK_START_RULE,
+  HUNTER_MOCK_SUBMIT_RULE,
+  HUNTER_MOCK_REVIEW,
   HUNTER_OFFICIAL_EXAM,
   HUNTER_PRICES,
   availableMockExams,
@@ -181,7 +184,12 @@ export default async function HunterPage() {
                   ))}
                 </ul>
               </div>
-              <p className="border-l-2 border-gold pl-3 text-xs leading-relaxed text-subtle">{HUNTER_MOCK_CLOCK_RULE}</p>
+              <div className="space-y-2 border-l-2 border-gold pl-3 text-sm leading-relaxed text-subtle">
+                <h3 className="font-bold text-navy">Important test-day instructions</h3>
+                <p>{HUNTER_MOCK_START_RULE}</p>
+                <p>{HUNTER_MOCK_CLOCK_RULE} {HUNTER_MOCK_SUBMIT_RULE}</p>
+                <p>{HUNTER_MOCK_REVIEW}.</p>
+              </div>
             </div>
           </div>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
