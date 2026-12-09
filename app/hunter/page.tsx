@@ -11,9 +11,6 @@ import {
   HUNTER_MOCK_EXAMS,
   HUNTER_MOCK_DAY,
   HUNTER_MOCK_CLOCK_RULE,
-  HUNTER_MOCK_START_RULE,
-  HUNTER_MOCK_SUBMIT_RULE,
-  HUNTER_MOCK_REVIEW,
   HUNTER_OFFICIAL_EXAM,
   HUNTER_PRICES,
   availableMockExams,
@@ -168,7 +165,7 @@ export default async function HunterPage() {
                   { label: "Test available by", time: HUNTER_MOCK_DAY.available },
                   { label: "Start no later than", time: HUNTER_MOCK_DAY.latestStart },
                   { label: "Submit by", time: HUNTER_MOCK_DAY.submitBy },
-                  { label: "Live Zoom review", time: HUNTER_MOCK_DAY.review },
+                  { label: "Same-day Zoom review", time: HUNTER_MOCK_DAY.review },
                 ].map(({ label, time }) => (
                   <div key={label} className="flex min-w-0 flex-col gap-1 bg-cream px-3 py-2.5">
                     <dt className="text-xs text-subtle">{label}</dt>
@@ -184,11 +181,9 @@ export default async function HunterPage() {
                   ))}
                 </ul>
               </div>
-              <div className="space-y-2 border-l-2 border-gold pl-3 text-sm leading-relaxed text-subtle">
-                <h3 className="font-bold text-navy">Important test-day instructions</h3>
-                <p>{HUNTER_MOCK_START_RULE}</p>
-                <p>{HUNTER_MOCK_CLOCK_RULE} {HUNTER_MOCK_SUBMIT_RULE}</p>
-                <p>{HUNTER_MOCK_REVIEW}.</p>
+              <div className="rounded-md border border-line bg-site-canvas px-3 py-3 text-sm leading-relaxed text-subtle">
+                <h3 className="font-bold text-navy">Test-day instructions</h3>
+                <p className="mt-1">Start by the stated cutoff to allow the full three hours. {HUNTER_MOCK_CLOCK_RULE}</p>
               </div>
             </div>
           </div>
