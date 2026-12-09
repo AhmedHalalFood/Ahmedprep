@@ -17,9 +17,17 @@ export const HUNTER_OFFICIAL_EXAM = "January 27, 2027"
 export const HUNTER_PRICES = { phase1: 695, mockWithPhase1: 100, mockStandalone: 249 } as const
 
 export const HUNTER_PHASE2_NAME = "AhmedPrep Hunter Phase 2 Mock Examinations"
+export const HUNTER_MOCK_DAY = {
+  available: "9 AM",
+  latestStart: "1 PM",
+  submitBy: "4 PM",
+  review: "7–8 PM",
+} as const
+export const HUNTER_MOCK_CLOCK_RULE =
+  "Once you start the test, GradeCam will not allow you to stop the clock, so you must finish the test in one sitting."
 export const HUNTER_MOCK_FORMAT =
-  "Three-hour full-length timed practice test at home. Available by 9 AM Eastern; start no later than 1 PM Eastern. Once you start the test, GradeCam will not allow you to stop the clock, so you must finish the test in one sitting. Submit by 4 PM Eastern."
-export const HUNTER_MOCK_REVIEW = "One-hour same-day live Zoom review, 7–8 PM Eastern"
+  `Three-hour practice test at home. Available by ${HUNTER_MOCK_DAY.available} Eastern; start no later than ${HUNTER_MOCK_DAY.latestStart} Eastern. ${HUNTER_MOCK_CLOCK_RULE} Submit by ${HUNTER_MOCK_DAY.submitBy} Eastern.`
+export const HUNTER_MOCK_REVIEW = `One-hour same-day live Zoom review, ${HUNTER_MOCK_DAY.review} Eastern`
 
 export const HUNTER_MOCK_EXAMS = [
   { date: "2027-01-02", label: "Saturday, January 2, 2027", short: "Sat, Jan 2" },
