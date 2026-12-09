@@ -19,7 +19,7 @@ const organizationSchema = {
   logo: `${SITE_URL}/ahmedprep-logo-512.png`,
   image: `${SITE_URL}/ahmedprep-hero.jpg`,
   description:
-    'In-person SHSAT preparation in Astoria, Queens, plus live online and in-person Digital SAT classes for students in NYC and beyond, led by Tariq Ahmed.',
+    'In-person SHSAT preparation in Astoria, Queens, plus live online and in-person Digital SAT classes and live online Hunter College High School entrance exam preparation, led by Tariq Ahmed.',
   telephone: BUSINESS.phoneE164,
   email: BUSINESS.email,
   hasMap: MAPS_URL,
@@ -42,7 +42,7 @@ const organizationSchema = {
     { '@type': 'Place', name: 'Staten Island, NY' },
     { '@type': 'Place', name: 'Long Island, NY' },
   ],
-  knowsAbout: ['SHSAT preparation', 'Digital SAT preparation', 'Test preparation'],
+  knowsAbout: ['SHSAT preparation', 'Digital SAT preparation', 'Hunter College High School entrance exam preparation', 'Test preparation'],
 }
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
