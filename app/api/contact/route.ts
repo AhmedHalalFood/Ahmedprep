@@ -1,3 +1,4 @@
+import { NextResponse } from "next/server"
 import { EMAIL_PATTERN, PROGRAMS, clean, fail, hasPhoneDigits, readBody, screenSubmission } from "@/lib/lead-delivery"
 import { saveAndDeliverLead } from "@/lib/lead-storage"
 
@@ -24,7 +25,7 @@ export async function POST(request: Request) {
     return fail(400, "Please complete all required fields.")
   }
 
-  return saveAndDeliverLead({
+  const response = await saveAndDeliverLead({
     formType: "contact",
     submissionId: body.submissionId,
     record: {
@@ -64,4 +65,7 @@ export async function POST(request: Request) {
       ],
     },
   })
+  if (!response.ok) return response
+  const result = await response.json()
+  return NextResponse.json({ ...result, preview: process.env.VERCEL_ENV !== "production" })
 }
