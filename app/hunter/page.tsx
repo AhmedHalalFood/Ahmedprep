@@ -22,13 +22,13 @@ const ALL = HUNTER_MOCK_EXAMS.length
 const P = HUNTER_PRICES
 
 export const metadata: Metadata = {
-  title: "Hunter College High School Entrance Exam Prep | AhmedPrep",
-  description: `AhmedPrep Hunter prep. Phase 1 Final Intensive: live online December 26–31, 2026, 10 AM–1 PM ET, 18 hours, ${usd(P.phase1)}. Phase 2: eight mock exams with same-day live review, ${usd(P.mockWithPhase1)} each for verified Phase 1 students or ${usd(P.mockStandalone)} each standalone.`,
+  title: "Hunter College High School Test Prep NYC",
+  description: "Prepare for the January 27, 2027 Hunter entrance exam with live online winter break classes, eight full-length practice tests and same-day Zoom review.",
   alternates: { canonical: absoluteUrl("/hunter") },
   openGraph: {
     ...baseOpenGraph,
     url: absoluteUrl("/hunter"),
-    title: "Hunter College High School Entrance Exam Prep | AhmedPrep",
+    title: "Hunter College High School Test Prep NYC | AhmedPrep",
     description: `Phase 1 Final Intensive, December 26–31 (${usd(P.phase1)}). Phase 2 mock exams January 2–24 with live Zoom review: ${usd(P.mockWithPhase1)} per exam for Phase 1 students, ${usd(P.mockStandalone)} standalone.`,
   },
 }
