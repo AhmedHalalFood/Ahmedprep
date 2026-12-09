@@ -68,7 +68,7 @@ export type Confirmation = {
 
 function confirmationBody({ heading, paragraphs, link, branding }: Confirmation) {
   const diagnostic = branding === "diagnostic" || branding === "hunter"
-  const footer = branding === "hunter" ? "AhmedPrep.com · Hunter College High School Final Intensive" : "AhmedPrep.com · SHSAT &amp; Digital SAT Prep"
+  const footer = branding === "hunter" ? "AhmedPrep.com · Hunter College High School Preparation" : "AhmedPrep.com · SHSAT &amp; Digital SAT Prep"
   const safeLink = link && /^https:\/\//i.test(link.href) ? link : undefined
   const textParts = ["AhmedPrep.com", heading, ...paragraphs]
   const htmlParts = paragraphs.map((p) => `<p style="margin:0 0 14px;white-space:pre-wrap">${escapeHtml(p)}</p>`)

@@ -25,6 +25,7 @@ const { leadIdempotencyKey } = await import("../lib/lead-storage.ts")
 const body = {
   studentName: "Sample Student", studentGrade: "Grade 6", parentName: "Sample Parent", parentEmail: "parent@example.com",
   parentPhone: "3475550100", comments: "", acknowledged: true, elapsedMs: 9000, website: "",
+  phase1: true, mockExams: [], phase1Status: "",
   submissionId: "3f1c2b8e-1d2a-4c3b-9a8f-0e1d2c3b4a5f",
 }
 const response = await POST(new Request("https://ahmedprep.com/api/hunter-inquiry", {

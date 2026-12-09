@@ -11,15 +11,44 @@ export const HUNTER_TIME = "10 AM–1 PM Eastern, daily"
 export const HUNTER_FORMAT = "Live online instruction"
 export const HUNTER_HOURS = "Six days, 18 instructional hours"
 export const HUNTER_SUBJECTS = "Reading comprehension, no-calculator Mathematics and Writing"
-export const HUNTER_TUITION = "$695"
-export const HUNTER_STATUS = "Inquiry only. No seat reserved, no payment taken. Contact the family about registration and payment."
-export const HUNTER_ACKNOWLEDGMENT = "I understand that submitting this inquiry does not reserve a seat or confirm enrollment."
+export const HUNTER_OFFICIAL_EXAM = "January 27, 2027"
 
-/** Same cutoff as the homepage "Now Enrolling" badge: inquiries close at 12:00 AM Eastern on December 26, 2026. */
+/** Approved tuition (owner correction). Every quote is computed from these on the server. */
+export const HUNTER_PRICES = { phase1: 695, mockWithPhase1: 100, mockStandalone: 249 } as const
+
+export const HUNTER_PHASE2_NAME = "AhmedPrep Hunter Phase 2 Mock Examinations"
+export const HUNTER_MOCK_FORMAT =
+  "Three-hour full-length timed practice test, completed independently at home. Choose your own start time; answers are due by 4 PM Eastern."
+export const HUNTER_MOCK_REVIEW = "One-hour same-day live Zoom review, 7–8 PM Eastern"
+
+export const HUNTER_MOCK_EXAMS = [
+  { date: "2027-01-02", label: "Saturday, January 2, 2027", short: "Sat, Jan 2" },
+  { date: "2027-01-03", label: "Sunday, January 3, 2027", short: "Sun, Jan 3" },
+  { date: "2027-01-09", label: "Saturday, January 9, 2027", short: "Sat, Jan 9" },
+  { date: "2027-01-10", label: "Sunday, January 10, 2027", short: "Sun, Jan 10" },
+  { date: "2027-01-16", label: "Saturday, January 16, 2027", short: "Sat, Jan 16" },
+  { date: "2027-01-17", label: "Sunday, January 17, 2027", short: "Sun, Jan 17" },
+  { date: "2027-01-23", label: "Saturday, January 23, 2027", short: "Sat, Jan 23" },
+  { date: "2027-01-24", label: "Sunday, January 24, 2027", short: "Sun, Jan 24" },
+] as const
+export type HunterMockExam = (typeof HUNTER_MOCK_EXAMS)[number]
+
+export const HUNTER_STATUS =
+  "Inquiry only. No seat reserved, no discount authorized, no payment taken. Contact the family about registration and payment."
+export const HUNTER_ACKNOWLEDGMENT =
+  "I understand that this inquiry does not reserve a seat, confirm enrollment or authorize a discount, and that any quoted tuition is provisional until approved by AhmedPrep."
+
+/** Phase 1 inquiries close at 12:00 AM Eastern on December 26, 2026 (same cutoff as the homepage badge). */
 export const HUNTER_CLOSES_ON = "2026-12-26"
 export const isHunterEnrollmentOpen = (now: Date = new Date()) => nyCalendarDate(now) < HUNTER_CLOSES_ON
 
+/** Each mock examination closes at 12:00 AM Eastern at the beginning of its examination date. */
+export const isMockExamOpen = (date: string, now: Date = new Date()) => nyCalendarDate(now) < date
+export const availableMockExams = (now: Date = new Date()) => HUNTER_MOCK_EXAMS.filter((e) => isMockExamOpen(e.date, now))
+export const isHunterInquiryOpen = (now: Date = new Date()) => isHunterEnrollmentOpen(now) || availableMockExams(now).length > 0
+
 export const HUNTER_GRADES = ["Grade 5", "Grade 6", "Grade 7", "Other"] as const
+export const HUNTER_PHASE1_STATUSES = ["existing", "standalone"] as const
 
 export type HunterInquiryInput = {
   studentName: string
@@ -29,6 +58,12 @@ export type HunterInquiryInput = {
   parentPhone: string
   comments: string
   acknowledged: string
+  /** "true" when Phase 1 (Winter Break Final Intensive) is requested on this form. */
+  phase1: string
+  /** Selected mock examination dates (YYYY-MM-DD). */
+  mockExams: string[]
+  /** Required when mock exams are selected without Phase 1: "existing" (requests $100 rate) or "standalone". */
+  phase1Status: string
 }
 export type HunterInquiryErrors = Partial<Record<keyof HunterInquiryInput, string>>
 
@@ -37,8 +72,26 @@ export const HUNTER_LIMITS = { name: 120, email: 200, phone: 30, comments: 2000 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 const NAME = /\p{L}/u
 
-export function validateHunterInquiry(input: HunterInquiryInput): HunterInquiryErrors {
+export function validateHunterInquiry(input: HunterInquiryInput, now: Date = new Date()): HunterInquiryErrors {
   const errors: HunterInquiryErrors = {}
+  const wantsPhase1 = input.phase1 === "true"
+  const known = new Set<string>(HUNTER_MOCK_EXAMS.map((e) => e.date))
+
+  if (!wantsPhase1 && input.mockExams.length === 0) errors.phase1 = "Select Phase 1, at least one mock examination, or both."
+  else if (wantsPhase1 && !isHunterEnrollmentOpen(now)) errors.phase1 = "Phase 1 registration closed on December 26, 2026."
+
+  if (input.mockExams.length > HUNTER_MOCK_EXAMS.length || new Set(input.mockExams).size !== input.mockExams.length) {
+    errors.mockExams = "Select each mock examination date only once."
+  } else if (input.mockExams.some((d) => !known.has(d))) {
+    errors.mockExams = "One or more selected examination dates are not offered."
+  } else if (input.mockExams.some((d) => !isMockExamOpen(d, now))) {
+    errors.mockExams = "One or more selected examination dates have passed. Please choose an upcoming date."
+  }
+
+  if (!wantsPhase1 && input.mockExams.length > 0 && !(HUNTER_PHASE1_STATUSES as readonly string[]).includes(input.phase1Status)) {
+    errors.phase1Status = "Tell us whether your student is already enrolled in Phase 1."
+  }
+
   if (!input.studentName.trim() || !NAME.test(input.studentName)) errors.studentName = "Enter the student's full name."
   else if (input.studentName.length > HUNTER_LIMITS.name) errors.studentName = "Name is too long."
   if (!(HUNTER_GRADES as readonly string[]).includes(input.studentGrade)) errors.studentGrade = "Select the student's current grade."
@@ -48,32 +101,147 @@ export function validateHunterInquiry(input: HunterInquiryInput): HunterInquiryE
   const digits = input.parentPhone.replace(/\D/g, "")
   if (digits.length < 10 || digits.length > 15 || /[^\d\s()+.\-]/.test(input.parentPhone)) errors.parentPhone = "Enter a valid phone number, including area code."
   if (input.comments.length > HUNTER_LIMITS.comments) errors.comments = "Please keep comments under 2,000 characters."
-  if (input.acknowledged !== "true") errors.acknowledged = "Please confirm that an inquiry does not confirm enrollment."
+  if (input.acknowledged !== "true") errors.acknowledged = "Please confirm that an inquiry does not confirm enrollment or authorize a discount."
   return errors
 }
 
+export type HunterRateBasis = "none" | "phase1-same-form" | "phase1-existing" | "standalone"
+export type HunterQuote = {
+  phase1: boolean
+  phase1Tuition: number
+  examCount: number
+  examRate: number
+  rateBasis: HunterRateBasis
+  mockTotal: number
+  total: number
+  /** True whenever the $100 Phase 1 rate is quoted: it is conditional until AhmedPrep verifies Phase 1 enrollment. */
+  requiresVerification: boolean
+  /** Total if Phase 1 eligibility is not verified (mock exams at the standalone rate). */
+  standaloneFallbackTotal: number
+}
+
+/** Authoritative pricing. The server ignores any client-supplied amounts and recomputes from selections. */
+export function hunterQuote(input: Pick<HunterInquiryInput, "phase1" | "mockExams" | "phase1Status">): HunterQuote {
+  const phase1 = input.phase1 === "true"
+  const examCount = input.mockExams.length
+  const rateBasis: HunterRateBasis =
+    examCount === 0 ? "none" : phase1 ? "phase1-same-form" : input.phase1Status === "existing" ? "phase1-existing" : "standalone"
+  const examRate = rateBasis === "none" ? 0 : rateBasis === "standalone" ? HUNTER_PRICES.mockStandalone : HUNTER_PRICES.mockWithPhase1
+  const phase1Tuition = phase1 ? HUNTER_PRICES.phase1 : 0
+  const mockTotal = examRate * examCount
+  return {
+    phase1,
+    phase1Tuition,
+    examCount,
+    examRate,
+    rateBasis,
+    mockTotal,
+    total: phase1Tuition + mockTotal,
+    requiresVerification: rateBasis === "phase1-same-form" || rateBasis === "phase1-existing",
+    standaloneFallbackTotal: phase1Tuition + HUNTER_PRICES.mockStandalone * examCount,
+  }
+}
+
+export const usd = (n: number) => `$${n.toLocaleString("en-US")}`
+
+const RATE_BASIS_TEXT: Record<HunterRateBasis, string> = {
+  none: "No mock examinations selected",
+  "phase1-same-form": `${usd(HUNTER_PRICES.mockWithPhase1)} per examination, provisional: Phase 1 requested on this form. Conditional on confirmed, fully paid Phase 1 enrollment.`,
+  "phase1-existing": `${usd(HUNTER_PRICES.mockWithPhase1)} per examination, provisional: family states existing Phase 1 enrollment. Not verified; requires confirmation of fully paid Phase 1 enrollment.`,
+  standalone: `${usd(HUNTER_PRICES.mockStandalone)} per examination (standalone)`,
+}
+export const hunterRateBasisText = (basis: HunterRateBasis) => RATE_BASIS_TEXT[basis]
+
+export const mockExamLabels = (dates: string[]) =>
+  HUNTER_MOCK_EXAMS.filter((e) => dates.includes(e.date)).map((e) => e.label)
+
+/**
+ * Database payload: selections plus the server-computed quote, flattened to strings because the shared
+ * lead_submissions pipeline (payload jsonb + idempotency key) stores Record<string, string>.
+ */
+export function hunterPayload(input: HunterInquiryInput): Record<string, string> {
+  const q = hunterQuote(input)
+  return {
+    source: HUNTER_SOURCE,
+    program: HUNTER_PROGRAM,
+    studentName: input.studentName,
+    studentGrade: input.studentGrade,
+    parentName: input.parentName,
+    parentEmail: input.parentEmail,
+    parentPhone: input.parentPhone,
+    comments: input.comments,
+    acknowledged: input.acknowledged,
+    phase1: q.phase1 ? "true" : "false",
+    mockExams: HUNTER_MOCK_EXAMS.filter((e) => input.mockExams.includes(e.date)).map((e) => e.date).join(","),
+    phase1Status: q.phase1 ? "same-form" : input.phase1Status,
+    quoteCurrency: "USD",
+    quotePhase1Tuition: String(q.phase1Tuition),
+    quoteExamCount: String(q.examCount),
+    quoteExamRate: String(q.examRate),
+    quoteRateBasis: q.rateBasis,
+    quoteMockTotal: String(q.mockTotal),
+    quoteTotal: String(q.total),
+    quoteStandaloneFallbackTotal: String(q.standaloneFallbackTotal),
+    quoteStatus: q.requiresVerification ? "provisional-pending-verification" : "provisional",
+  }
+}
+
 export function hunterAdminRows(input: HunterInquiryInput): [string, string][] {
-  return [
-    ["Program", HUNTER_PROGRAM_NAME],
+  const q = hunterQuote(input)
+  const exams = mockExamLabels(input.mockExams)
+  const rows: [string, string][] = [
     ["Student name", input.studentName],
     ["Current grade", input.studentGrade],
     ["Parent / guardian", input.parentName],
     ["Parent email", input.parentEmail],
     ["Parent phone", input.parentPhone],
     ["Questions or comments", input.comments || "None"],
-    ["Acknowledgment", "Confirmed: an inquiry does not reserve a seat or confirm enrollment"],
-    ["Dates", HUNTER_DATES],
-    ["Schedule", HUNTER_TIME],
-    ["Format", HUNTER_FORMAT],
-    ["Instruction", HUNTER_HOURS],
-    ["Subjects", HUNTER_SUBJECTS],
-    ["Total tuition", HUNTER_TUITION],
-    ["Status", HUNTER_STATUS],
+    ["Acknowledgment", "Confirmed: an inquiry does not reserve a seat, confirm enrollment or authorize a discount"],
+    ["Phase 1 Winter Break Final Intensive", q.phase1 ? `Requested · ${usd(HUNTER_PRICES.phase1)} · ${HUNTER_DATES} · ${HUNTER_TIME}` : "Not requested"],
+    ["Phase 2 mock examinations", exams.length ? `${exams.length} selected:\n${exams.join("\n")}` : "None selected"],
   ]
+  if (q.examCount) {
+    rows.push(
+      ["Phase 1 status (parent-stated)", q.phase1 ? "Requesting Phase 1 on this form" : input.phase1Status === "existing" ? "Says student is already enrolled in Phase 1" : "Standalone"],
+      ["Mock examination rate", hunterRateBasisText(q.rateBasis)],
+      ["Mock examination subtotal", `${usd(q.mockTotal)} (${q.examCount} × ${usd(q.examRate)})`],
+    )
+  }
+  rows.push(["Provisional quote", usd(q.total)])
+  if (q.requiresVerification) {
+    rows.push(
+      ["If Phase 1 is not verified", `${usd(q.standaloneFallbackTotal)} (mock examinations at ${usd(HUNTER_PRICES.mockStandalone)} each)`],
+      ["Action required", "Tariq Ahmed must verify confirmed, fully paid Phase 1 enrollment before approving the $100 rate."],
+    )
+  }
+  rows.push(["Status", HUNTER_STATUS])
+  return rows
 }
 
 /** Parent acknowledgment, using the approved institutional letterhead with Hunter-specific wording and footer. */
-export function buildHunterConfirmation(input: Pick<HunterInquiryInput, "parentName" | "parentEmail" | "studentName">): Confirmation {
+export function buildHunterConfirmation(input: HunterInquiryInput): Confirmation {
+  const q = hunterQuote(input)
+  const exams = mockExamLabels(input.mockExams)
+  const lines: string[] = []
+  if (q.phase1) {
+    lines.push(
+      `Phase 1 · Winter Break Final Intensive: ${usd(HUNTER_PRICES.phase1)}\n${HUNTER_DATES} · ${HUNTER_TIME}\n${HUNTER_FORMAT} · ${HUNTER_HOURS}\n${HUNTER_SUBJECTS}`,
+    )
+  }
+  if (q.examCount) {
+    lines.push(
+      `Phase 2 · Mock examinations (${q.examCount} × ${usd(q.examRate)} = ${usd(q.mockTotal)}):\n${exams.join("\n")}\n${HUNTER_MOCK_FORMAT}\n${HUNTER_MOCK_REVIEW}, on each examination date.`,
+    )
+  }
+  lines.push(`Provisional tuition quote: ${usd(q.total)}`)
+
+  const conditions = [
+    q.requiresVerification
+      ? `The ${usd(HUNTER_PRICES.mockWithPhase1)} mock examination rate is for verified Phase 1 students and is conditional until AhmedPrep confirms fully paid Phase 1 enrollment. If Phase 1 enrollment cannot be verified, the standalone rate of ${usd(HUNTER_PRICES.mockStandalone)} per examination applies (${usd(q.standaloneFallbackTotal)}).`
+      : "",
+    "This quote is provisional until approved by AhmedPrep. Your inquiry does not reserve or confirm a seat, and no payment is due until we speak.",
+  ].filter(Boolean)
+
   return {
     to: input.parentEmail,
     subject: "AhmedPrep | Hunter Enrollment Inquiry Received",
@@ -81,9 +249,9 @@ export function buildHunterConfirmation(input: Pick<HunterInquiryInput, "parentN
     branding: "hunter",
     paragraphs: [
       `Dear ${input.parentName},`,
-      `Thank you for your interest in the ${HUNTER_PROGRAM_NAME}. We have received your enrollment inquiry for ${input.studentName}.`,
-      `Dates: ${HUNTER_DATES}\nSchedule: ${HUNTER_TIME}\nFormat: ${HUNTER_FORMAT}\nInstruction: ${HUNTER_HOURS}\nSubjects: ${HUNTER_SUBJECTS}\nTotal tuition: ${HUNTER_TUITION}`,
-      "I will contact you personally regarding registration and payment. Please note that this inquiry does not reserve or confirm a seat, and no payment is due until we speak.",
+      `Thank you for your interest in AhmedPrep Hunter College High School preparation. We have received your enrollment inquiry for ${input.studentName}.`,
+      lines.join("\n\n"),
+      `I will contact you personally regarding registration and payment. ${conditions.join(" ")}`,
       `Questions? Reply to this email or call or text ${BUSINESS.phoneDisplay}.`,
       `Warm regards,\nTariq Ahmed\nFounder & Instructor, AhmedPrep\n${BUSINESS.phoneDisplay}`,
     ],

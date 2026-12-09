@@ -5,9 +5,11 @@ import {
   HUNTER_LIMITS,
   HUNTER_PROGRAM,
   HUNTER_SOURCE,
+  HUNTER_MOCK_EXAMS,
   buildHunterConfirmation,
   hunterAdminRows,
-  isHunterEnrollmentOpen,
+  hunterPayload,
+  isHunterInquiryOpen,
   validateHunterInquiry,
   type HunterInquiryInput,
 } from "@/lib/hunter-inquiry"
@@ -15,13 +17,15 @@ import {
 export const dynamic = "force-dynamic"
 
 /**
- * Hunter Final Intensive enrollment inquiry. Reuses the Production-proven contact-lead pipeline (lead_submissions,
- * form_type "contact", program "Hunter Final Intensive"), so no migration is needed. The inquiry is saved before any
- * email is attempted. No seat is reserved and no payment is taken.
+ * Hunter enrollment inquiry (Phase 1 Final Intensive and/or Phase 2 mock examinations). Reuses the Production-proven
+ * contact-lead pipeline (lead_submissions, form_type "contact", program "Hunter Final Intensive"), so no migration is
+ * needed. Tuition is recomputed here from the selections; client-sent amounts are ignored. The $100 Phase 1 rate is
+ * always provisional pending manual verification. No seat is reserved, no discount authorized, no payment taken.
  */
 export async function POST(request: Request) {
-  if (!isHunterEnrollmentOpen()) {
-    return fail(410, "Hunter Final Intensive enrollment inquiries have closed. Please call or text (347) 479-5020.")
+  const now = new Date()
+  if (!isHunterInquiryOpen(now)) {
+    return fail(410, "Hunter enrollment inquiries have closed. Please call or text (347) 479-5020.")
   }
 
   const body = await readBody(request)
@@ -38,8 +42,13 @@ export async function POST(request: Request) {
     parentPhone: clean(body.parentPhone, HUNTER_LIMITS.phone),
     comments: clean(body.comments, HUNTER_LIMITS.comments + 1),
     acknowledged: body.acknowledged === true || body.acknowledged === "true" ? "true" : "",
+    phase1: body.phase1 === true || body.phase1 === "true" ? "true" : "",
+    mockExams: Array.isArray(body.mockExams)
+      ? (body.mockExams as unknown[]).slice(0, HUNTER_MOCK_EXAMS.length + 1).map((d) => clean(d, 10))
+      : [],
+    phase1Status: clean(body.phase1Status, 20),
   }
-  const errors = validateHunterInquiry(input)
+  const errors = validateHunterInquiry(input, now)
   if (Object.keys(errors).length) {
     return NextResponse.json({ success: false, error: "Please check the highlighted fields.", errors }, { status: 400 })
   }
@@ -53,13 +62,13 @@ export async function POST(request: Request) {
       contactPhone: input.parentPhone,
       studentName: input.studentName,
       program: HUNTER_PROGRAM,
-      payload: { source: HUNTER_SOURCE, program: HUNTER_PROGRAM, ...input },
+      payload: hunterPayload(input),
     },
     email: {
       scope: "hunter-inquiry",
       fromLocalPart: "consultations",
-      heading: "New Hunter Final Intensive Enrollment Inquiry",
-      subject: "New Hunter Final Intensive Enrollment Inquiry",
+      heading: "New Hunter Enrollment Inquiry",
+      subject: "New Hunter Enrollment Inquiry",
       replyTo: input.parentEmail,
       rows: hunterAdminRows(input),
       confirmation: buildHunterConfirmation(input),
