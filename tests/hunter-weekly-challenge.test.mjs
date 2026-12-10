@@ -83,3 +83,46 @@ test("routes gate editions on the server; client imports only scoring core",()=>
   assert.doesNotMatch(read("components/weekly-practice/hunter-quiz.tsx"),/hunter-weekly-challenge-editions/)
   assert.match(read("app/sitemap.ts"),/getPublishedHunterEditions\(\).map/)
 })
+
+test("edition 002 release and archive boundary, answer balance and scoring",()=>{
+  const before=registry.getPublishedHunterEditions(at("2026-12-21T04:59:59.999Z"))
+  assert.equal(before.map(e=>e.date).join(","),"2026-12-14")
+  const after=registry.getPublishedHunterEditions(at("2026-12-21T05:00:00Z"))
+  assert.equal(after.map(e=>e.date).join(","),"2026-12-21,2026-12-14")
+  const e=after[0]
+  assert.equal(core.isReadyHunterEdition(e),true)
+  assert.equal(e.questions.map(q=>q.correctIndex).join(","),"3,0,4,1,2,0,2,3,4,1")
+  for(let i=0;i<5;i++) assert.equal(e.questions.filter(q=>q.correctIndex===i).length,2)
+  assert.equal(core.scoreHunterAttempt(e,Object.fromEntries(e.questions.map(q=>[q.id,q.correctIndex]))).score.correct,10)
+  assert.equal(core.scoreHunterAttempt(e,{}).score,null)
+  assert.equal(new Set(after.flatMap(e=>e.questions.map(q=>q.id))).size,20)
+  assert.equal(core.publishedHunterEditions([{...e,approval:null}],at("2026-12-21T05:00:00Z")).length,0)
+})
+test("edition 002 mathematical answers independently verified",()=>{
+  const e=registry.getPublishedHunterEditions(at("2026-12-21T05:00:00Z"))[0]
+  const math=e.questions.slice(5)
+  const totals=[]
+  for(let r=0;r<=150;r++) for(let b=18;b<=150;b++)
+    if(5*(r+12)===3*(r+12+b)&&4*(r+12)===3*(r+12+b-18))totals.push(r+b)
+  assert.equal(totals.join(","),"78")
+  let pairs=0
+  for(let a=7;a<12;a++)for(let b=a+1;b<=42;b++)if(6*(a+b)===a*b)pairs++
+  assert.equal(pairs,4)
+  const d=math[2].diagram
+  assert.equal(d.kind,"trapezoid")
+  assert.equal(d.bottom,12);assert.equal(d.top,6);assert.equal(d.height,9)
+  const heightFromBottom=d.height*d.bottom/(d.bottom+d.top)
+  assert.equal(d.bottom*(d.height-heightFromBottom)/2,18)
+  let routes=0
+  function walk(x,y,lastUp,visited){
+    visited ||= x===3&&y===1
+    if(x===6&&y===3){if(visited)routes++;return}
+    if(x<6)walk(x+1,y,false,visited)
+    if(y<3&&!lastUp)walk(x,y+1,true,visited)
+  }
+  walk(0,0,false,false)
+  assert.equal(routes,21)
+  const b=(1/2-5/12)/5
+  assert.ok(Math.abs(b-1/60)<1e-12)
+  assert.equal(math.map(q=>q.choices[q.correctIndex]).join("|"),"78|4|18 cm²|21|60")
+})
