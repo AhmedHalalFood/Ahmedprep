@@ -24,6 +24,38 @@ function SquareDiagram() {
   )
 }
 
+function TrapezoidDiagram({ bottom, top, height }: { bottom: number; top: number; height: number }) {
+  const scale = Math.min(240 / bottom, 180 / height)
+  const a = [160-bottom*scale/2, 24+height*scale]
+  const b = [160+bottom*scale/2, a[1]]
+  const c = [160+top*scale/2, 24]
+  const d = [160-top*scale/2, 24]
+  const p = [160, a[1]-height*scale*bottom/(bottom+top)]
+  const point = (v: number[]) => v.join(",")
+  return (
+    <figure className="my-4 max-w-xs">
+      <svg viewBox="0 0 320 248" role="img" aria-label={`Trapezoid ABCD with parallel bases AB ${bottom} cm and DC ${top} cm, height ${height} cm. Diagonals AC and BD meet at P. Triangle BCP shaded.`} className="h-auto w-full text-navy">
+        <polygon points={[a,b,c,d].map(point).join(" ")} fill="none" stroke="currentColor" strokeWidth="1.5"/>
+        <polygon points={[b,c,p].map(point).join(" ")} fill="#E8B839" fillOpacity="0.35"/>
+        <path d={`M${point(a)} L${point(c)} M${point(b)} L${point(d)}`} stroke="currentColor" strokeWidth="1.8" fill="none"/>
+        <path d={`M${point(d)} V${a[1]} M${d[0]} ${a[1]-9} h9 v9`} stroke="currentColor" strokeWidth="1" strokeDasharray="4 3" fill="none"/>
+        {[a,b,c,d,p].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="3" fill="currentColor"/>)}
+        <g fill="currentColor" fontSize="13" fontWeight="600">
+          <text x={a[0]-14} y={a[1]+15}>A</text><text x={b[0]+5} y={b[1]+15}>B</text>
+          <text x={c[0]+5} y={c[1]-5}>C</text><text x={d[0]-14} y={d[1]-5}>D</text>
+          <text x={p[0]+9} y={p[1]-5}>P</text>
+        </g>
+        <g fill="currentColor" fontSize="12" textAnchor="middle">
+          <text x="160" y="16">{top} cm</text>
+          <text x="160" y={a[1]+23}>{bottom} cm</text>
+          <text x={d[0]-8} y={(a[1]+d[1])/2} transform={`rotate(-90 ${d[0]-8} ${(a[1]+d[1])/2})`}>{height} cm</text>
+        </g>
+      </svg>
+      <figcaption className="text-xs text-subtle">Triangle BCP is shaded. Diagram not required for solving.</figcaption>
+    </figure>
+  )
+}
+
 export function HunterQuiz({ edition }: { edition: HunterEdition }) {
   const [answers,setAnswers] = useState<Record<string,number>>({})
   const [submitted,setSubmitted] = useState(false)
@@ -73,6 +105,7 @@ export function HunterQuiz({ edition }: { edition: HunterEdition }) {
             <p className="mb-2 text-xs font-semibold text-subtle">{q.topic} · {q.difficulty}</p>
             <p className="font-semibold leading-relaxed text-navy">{q.prompt}</p>
             {q.diagram==="square" && <SquareDiagram/>}
+            {q.diagram && typeof q.diagram==="object" && q.diagram.kind==="trapezoid" && <TrapezoidDiagram {...q.diagram}/>}
             <div className="mt-4 flex flex-col gap-2">
               {q.choices.map((choice,j)=>(
                 <label key={j} className={"flex min-h-11 cursor-pointer items-start gap-3 rounded-lg border p-3 leading-relaxed text-ink "+(answers[q.id]===j?"border-navy bg-cream":"border-line")}>
