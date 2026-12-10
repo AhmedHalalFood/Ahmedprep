@@ -2,6 +2,7 @@ export const HUNTER_CHALLENGE_PATH = "/weekly-practice/hunter"
 export const HUNTER_CHALLENGE_MINUTES = 20
 export const HUNTER_LAUNCH_DATE = "2026-12-14"
 export const HUNTER_SECTIONS = ["Reading", "Math"] as const
+export type HunterTrapezoid = { kind: "trapezoid"; bottom: number; top: number; height: number }
 export type HunterQuestion = {
   id: string
   section: typeof HUNTER_SECTIONS[number]
@@ -13,7 +14,7 @@ export type HunterQuestion = {
   explanation: string
   analysis: readonly [string, string, string, string, string]
   strategy: string
-  diagram?: "square"
+  diagram?: "square" | HunterTrapezoid
 }
 export type HunterEdition = {
   date: string
@@ -35,7 +36,10 @@ export function isReadyHunterEdition(e: HunterEdition) {
       && q.choices.length === 5 && q.choices.every(c => !!c.trim()) && new Set(q.choices).size === 5
       && Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < 5
       && !!q.explanation.trim() && q.analysis.length === 5 && q.analysis.every(a => !!a.trim())
-      && !!q.strategy.trim())
+      && !!q.strategy.trim()
+      && (q.diagram === undefined || q.diagram === "square" || (q.diagram.kind === "trapezoid"
+        && [q.diagram.bottom,q.diagram.top,q.diagram.height].every(v => Number.isFinite(v) && v > 0)
+        && q.diagram.bottom > q.diagram.top)))
 }
 export function publishedHunterEditions(editions: readonly HunterEdition[], now = new Date()) {
   const today = new Intl.DateTimeFormat("sv-SE", {timeZone:"America/New_York"}).format(now)
