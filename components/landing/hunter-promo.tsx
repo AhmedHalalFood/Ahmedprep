@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, Download, Eye } from "lucide-react"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
 import { HUNTER_PRICES, isHunterInquiryOpen, usd } from "@/lib/hunter-inquiry"
@@ -35,6 +35,17 @@ export function HunterPromo() {
                 </div>
                 <p className="mt-2 text-sm leading-snug text-[#294B6B]">Live online · 10 AM–1 PM ET · 18 hours</p>
                 <p className="mt-1 text-xs leading-relaxed text-[#52677B]">Reading, Math &amp; Writing</p>
+                <div className="mt-3 border-t border-line pt-3">
+                  <p className="text-xs font-medium text-[#294B6B]">Explore our 6-day learning plan before enrolling.</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    <a href="/hunter/syllabus.pdf" target="_blank" rel="noopener noreferrer" aria-label="View Hunter Phase 1 parent syllabus PDF in a new tab" className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md border border-[#145A96] bg-white px-3 py-2 text-xs font-bold text-[#145A96] hover:bg-[#EFF6FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+                      <Eye size={15} aria-hidden="true" /> View syllabus
+                    </a>
+                    <a href="/hunter/syllabus.pdf?download=1" download="AhmedPrep_Hunter_Final_Intensive_2027_Parent_Syllabus.pdf" aria-label="Download Hunter Phase 1 parent syllabus PDF" className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md border border-line bg-white px-3 py-2 text-xs font-bold text-navy hover:bg-[#EFF6FC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy">
+                      <Download size={15} aria-hidden="true" /> Download PDF
+                    </a>
+                  </div>
+                </div>
               </div>
               <div className="min-w-0 rounded-lg border border-line bg-[#FFF9EA] p-3">
                 <p className="text-xs font-bold text-[#52677B]">Phase 2 · Jan 2–24</p>

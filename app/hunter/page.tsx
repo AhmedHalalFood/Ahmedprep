@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { HUNTER_CHALLENGE_PATH } from "@/lib/hunter-weekly-challenge"
 import { getPublishedHunterEditions } from "@/lib/hunter-weekly-challenge-editions"
-import { ArrowUpRight, BookOpen, MessageSquare, PenLine, Target } from "lucide-react"
+import { ArrowUpRight, BookOpen, Download, Eye, MessageSquare, PenLine, Target } from "lucide-react"
 import { Breadcrumbs, JsonLd } from "@/components/landing/primitives"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
@@ -74,6 +74,15 @@ export default async function HunterPage() {
               <p className="mt-1 text-2xl font-bold tabular-nums text-white">{usd(P.phase1)}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/85">Dec 26–31, 2026 · 10 AM–1 PM ET daily</p>
               <p className="text-sm leading-relaxed text-white/85">18 hours of live online instruction</p>
+              <p className="mt-3 text-xs font-medium text-white/90">See exactly what students learn during the six-day intensive.</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <a href="/hunter/syllabus.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-gold bg-gold px-3 py-2 text-sm font-bold text-navy hover:bg-gold-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  <Eye size={16} aria-hidden="true" /> View Phase 1 syllabus
+                </a>
+                <a href="/hunter/syllabus.pdf?download=1" download="AhmedPrep_Hunter_Final_Intensive_2027_Parent_Syllabus.pdf" className="inline-flex min-h-11 items-center gap-2 rounded-md border border-white/60 px-3 py-2 text-sm font-semibold text-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
+                  <Download size={16} aria-hidden="true" /> Download PDF
+                </a>
+              </div>
             </article>
             <article className="min-w-0 rounded-lg border border-white/25 bg-white/5 p-4">
               <p className="text-xs font-bold uppercase tracking-wide text-gold">Phase 2{openExamDates.length === 0 && " · Closed"}</p>
