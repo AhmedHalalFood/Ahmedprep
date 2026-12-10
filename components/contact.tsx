@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react"
 import { ADDRESS_LINE_1, ADDRESS_LINE_2 } from "@/lib/business"
 import { EVENTS, trackEvent } from "@/lib/analytics"
 import { newSubmissionId } from "@/components/forms/use-lead-form"
+import { consultationReceipt, type ConsultationReceipt } from "@/lib/consultation-receipt"
 
 const LOCATION = "contact_section"
 const trackPhoneClick = () => trackEvent(EVENTS.phoneClick, { location: LOCATION })
@@ -44,7 +45,7 @@ export function Contact() {
   const [data, setData] = useState<FormData>(initialData)
   const [errors, setErrors] = useState<Partial<Record<FieldKey, string>>>({})
   const [status, setStatus] = useState<Status>("idle")
-  const [confirmationSent, setConfirmationSent] = useState(false)
+  const [receipt, setReceipt] = useState<ConsultationReceipt>("confirmation_pending")
   const [previewMode, setPreviewMode] = useState(false)
   const formRef = useRef<HTMLFormElement>(null)
   const successRef = useRef<HTMLDivElement>(null)
@@ -94,7 +95,7 @@ export function Contact() {
       const result = await response.json().catch(() => null)
       if (!response.ok || result?.success !== true) throw new Error("Delivery not confirmed")
       submissionIdRef.current = ""
-      setConfirmationSent(result.confirmation === "sent")
+      setReceipt(consultationReceipt(result))
       setPreviewMode(result.preview === true)
       setStatus("success")
       trackEvent(EVENTS.consultationSubmitted, { location: LOCATION, program: data.program })
@@ -148,10 +149,11 @@ export function Contact() {
             role="status"
             className="border border-[#d9d3c8] border-t-[3px] border-t-[#c9a45c] bg-white p-6 outline-none sm:p-9"
           >
-            <p className="eyebrow blue">Request received</p>
-            <h3 className="mt-4 text-2xl font-extrabold text-[#0b2b50]">Thank you. We&apos;ll be in touch shortly.</h3>
+            <p className="eyebrow blue">{receipt === "notification_failed" ? "Request saved" : "Request received"}</p>
+            <h3 className="mt-4 text-2xl font-extrabold text-[#0b2b50]">{receipt === "notification_failed" ? "Your request has been saved." : "Thank you. Your request has been received."}</h3>
             <p className="mt-4 leading-relaxed text-[#536174]">
-              Your consultation request has been received. {previewMode ? "This is a test submission; Preview emails are redirected to a test inbox." : confirmationSent ? "A confirmation email has been sent. We will follow up by email or phone." : "Your confirmation email may be delayed. Please contact us if you need assistance."} For anything urgent, call{" "}
+              {previewMode ? "This is a test submission; Preview emails are redirected to a test inbox. " : ""}
+              {receipt === "notification_failed" ? "We encountered a temporary notification issue. Your inquiry is saved. There is no need to submit your request again. Please call " : receipt === "confirmed" ? (previewMode ? "The test confirmation was accepted by the email service. " : "A confirmation email has been sent. We will follow up by email or phone. ") + "For anything urgent, call " : "Your confirmation email may be delayed. Your inquiry is recorded. There is no need to submit your request again. For assistance, call "}
               <a href="tel:+13474795020" onClick={trackPhoneClick} className="font-semibold text-[#0b2b50] underline underline-offset-4">(347) 479-5020</a>.
             </p>
             <button
