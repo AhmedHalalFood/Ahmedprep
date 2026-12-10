@@ -279,6 +279,283 @@ const EDITIONS: readonly HunterEdition[] = [
         "strategy": "Equal time: arithmetic mean of speeds. Given distances: calculate each travel time separately."
       }
     ]
+  },
+  {
+    "date": "2026-12-21",
+    "approval": {
+      "reviewer": "Mr. Ahmed"
+    },
+    "passageTitle": "The empty shelf",
+    "passage": [
+      "When the neighborhood library reopened after renovations, Nora was put in charge of organizing the returns desk. She approached the assignment with the seriousness of someone who had been entrusted with considerably more than a collection of shelves.",
+      "By Friday, every shelf had been assigned a purpose. Fiction occupied the upper shelves, biographies the middle ones, and children's books the lower ones. Each section had a label. Each label had been printed in precisely the same typeface.",
+      "Only the bottom shelf remained empty.",
+      "Nora's supervisor, Mr. Ellis, had insisted that it stay that way.",
+      "\"An empty shelf?\" Nora asked. \"When we barely have enough room?\"",
+      "\"Especially when we barely have enough room,\" he replied.",
+      "The answer struck her as an unnecessary riddle. She had spent three afternoons eliminating wasted space, and here was someone deliberately preserving it.",
+      "On Saturday morning, a school group arrived shortly before a neighborhood book donation. Within minutes, the returns desk disappeared beneath a disorderly collection of books. A volunteer accidentally placed newly donated books among those waiting to be returned to circulation.",
+      "Nora tried to reorganize everything according to her labels. Each time she cleared one small area, another pile appeared.",
+      "Mr. Ellis quietly moved several unprocessed books onto the empty shelf. With the desk partially cleared, Nora was able to separate the donations from the returns. The volunteers resumed their work.",
+      "By noon, the bottom shelf was empty again.",
+      "Nora looked at it differently now. Throughout the morning, it had absorbed the consequences of events she could not have predicted. Its usefulness had depended entirely on its availability.",
+      "The following week, a committee visited to evaluate the renovated library. One member glanced at the returns desk and suggested that the unused shelf be removed to make room for a cabinet.",
+      "Nora found herself defending the empty space.",
+      "The committee member asked how often the shelf was used.",
+      "\"Not very often,\" she admitted.",
+      "\"Then how can we justify keeping it?\"",
+      "Nora considered the question. She could have exaggerated the number of books that had occupied the shelf. Instead, she described the morning when the entire returns system had nearly stopped functioning.",
+      "The committee member studied the shelf again.",
+      "For the first time, Nora understood why Mr. Ellis had never attempted to convince her with a diagram. Some things could be measured by what they contained. Others had to be understood by what they made possible."
+    ],
+    "questions": [
+      {
+        "id": "h002-1",
+        "section": "Reading",
+        "difficulty": "Moderate–advanced",
+        "topic": "Central idea",
+        "prompt": "Which statement best expresses the central idea of the passage?",
+        "choices": [
+          "Effective organization depends primarily on consistent classification.",
+          "Practical experience is the only reliable form of instruction.",
+          "Supervisors should explain every decision to inexperienced employees.",
+          "Resources that appear unused may provide essential flexibility during unexpected circumstances.",
+          "Institutional committees tend to undervalue the experience of employees."
+        ],
+        "correctIndex": 3,
+        "explanation": "The empty shelf initially appears wasteful, but its availability prevents the returns system from becoming overwhelmed. Nora eventually recognizes the value of spare capacity.",
+        "analysis": [
+          "Too narrow: classification alone does not solve the problem.",
+          "Unsupported absolute claim about instruction.",
+          "Misidentifies the central conflict.",
+          "Correct: spare capacity enables flexibility.",
+          "Generalizes from one committee member."
+        ],
+        "strategy": "Follow the character’s change in understanding to identify the central theme."
+      },
+      {
+        "id": "h002-2",
+        "section": "Reading",
+        "difficulty": "Hard",
+        "topic": "Dialogue and structural function",
+        "prompt": "Mr. Ellis’s response, “Especially when we barely have enough room,” primarily serves to:",
+        "choices": [
+          "introduce an apparent contradiction that the subsequent events resolve.",
+          "suggest that the library's shortage of space has been exaggerated.",
+          "demonstrate his unwillingness to consider Nora's recommendations.",
+          "predict that the library will eventually require additional shelves.",
+          "establish that efficiency is less important than traditional organizational methods."
+        ],
+        "correctIndex": 0,
+        "explanation": "Limited space appears to justify using every shelf. Mr. Ellis deliberately preserves one. The Saturday incident resolves this apparent contradiction.",
+        "analysis": [
+          "Correct: the later incident explains the surprising response.",
+          "The shortage is genuine.",
+          "His response does not establish unwillingness.",
+          "No expansion is predicted.",
+          "The passage does not reject efficiency."
+        ],
+        "strategy": "When dialogue sounds contradictory, examine whether later events explain it."
+      },
+      {
+        "id": "h002-3",
+        "section": "Reading",
+        "difficulty": "Hard",
+        "topic": "Textual significance",
+        "prompt": "What is the significance of the sentence “By noon, the bottom shelf was empty again”?",
+        "choices": [
+          "It demonstrates that the shelf was unnecessary for most of the morning.",
+          "It reveals that the volunteers had permanently solved the library's space shortage.",
+          "It indicates that Nora's original organizational system had been abandoned.",
+          "It suggests that Mr. Ellis had overestimated the number of books expected that day.",
+          "It illustrates how the shelf could provide substantial value without remaining continuously occupied."
+        ],
+        "correctIndex": 4,
+        "explanation": "The shelf returns to its empty condition after helping restore the library's operations. Its temporary use demonstrates why continuous occupancy is an inadequate measure of usefulness.",
+        "analysis": [
+          "Confuses temporary use with lack of value.",
+          "The shortage remains.",
+          "The organization system still operates.",
+          "No inaccurate prediction is established.",
+          "Correct: temporary use can deliver lasting value."
+        ],
+        "strategy": "Distinguish what a sentence literally describes from what it contributes to the passage."
+      },
+      {
+        "id": "h002-4",
+        "section": "Reading",
+        "difficulty": "Very hard",
+        "topic": "Character development and inference",
+        "prompt": "Nora's decision not to exaggerate the shelf's usage most strongly suggests that she has learned to:",
+        "choices": [
+          "avoid disagreeing with people who possess greater institutional authority.",
+          "defend a resource by explaining its practical function rather than relying on an incomplete numerical measure.",
+          "recognize that personal observations are inherently more reliable than statistics.",
+          "conceal operational difficulties from institutional decision-makers.",
+          "question whether efficiency should be considered when organizing public spaces."
+        ],
+        "correctIndex": 1,
+        "explanation": "Nora understands that the frequency of shelf use does not fully capture its operational importance. She supplies a concrete example instead of manipulating the numbers.",
+        "analysis": [
+          "She actively defends her position.",
+          "Correct: she explains function using a concrete incident.",
+          "The passage does not reject statistics generally.",
+          "She openly describes the difficulty.",
+          "She develops a more complete understanding of efficiency."
+        ],
+        "strategy": "An incomplete measurement can be accurate and still fail to capture the full value of something."
+      },
+      {
+        "id": "h002-5",
+        "section": "Reading",
+        "difficulty": "Very hard",
+        "topic": "Thematic distinction",
+        "prompt": "The final two sentences of the passage primarily establish a distinction between:",
+        "choices": [
+          "theoretical instruction and independent discovery.",
+          "permanent resources and temporary resources.",
+          "visible utilization and less visible functional value.",
+          "measurable facts and subjective personal opinions.",
+          "individual responsibility and institutional responsibility."
+        ],
+        "correctIndex": 2,
+        "explanation": "The ending contrasts how frequently a resource is visibly occupied with the broader functions that its availability enables.",
+        "analysis": [
+          "A secondary theme, not the final contrast.",
+          "Both uses involve the same permanent resource.",
+          "Correct: the ending contrasts occupancy and function.",
+          "Functional value can be objectively demonstrated.",
+          "Responsibility is not the central contrast."
+        ],
+        "strategy": "Pay particular attention to the final sentences of a reflective literary passage."
+      },
+      {
+        "id": "h002-6",
+        "section": "Math",
+        "difficulty": "Moderate–advanced",
+        "topic": "Reverse fractions and proportional reasoning",
+        "prompt": "A jar contains only red and blue beads. After 12 red beads are added, three-fifths of the beads are red. Then 18 blue beads are removed, and three-fourths of the remaining beads are red. How many beads were originally in the jar?",
+        "choices": [
+          "78",
+          "66",
+          "72",
+          "90",
+          "108"
+        ],
+        "correctIndex": 0,
+        "explanation": "Let r be the red count after adding 12. The intermediate total is (5/3)r and the final total is (4/3)r. Their difference is 18, so r/3 = 18 and r = 54. The intermediate total is 90. Subtract the 12 added beads: 78.",
+        "analysis": [
+          "Correct: 90 − 12 = 78.",
+          "Subtracts 6 from the final total, which is not the required reversal.",
+          "Gives the final total after removal.",
+          "Gives the intermediate total after adding red beads.",
+          "Adds 18 to the intermediate total."
+        ],
+        "strategy": "Hold the unchanged quantity constant."
+      },
+      {
+        "id": "h002-7",
+        "section": "Math",
+        "difficulty": "Hard",
+        "topic": "Integer relationships",
+        "prompt": "Two positive integers a and b, where a < b, satisfy 1/a + 1/b = 1/6. How many different ordered pairs (a, b) satisfy these conditions?",
+        "choices": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "correctIndex": 2,
+        "explanation": "Multiplying by 6ab gives 6a + 6b = ab, so (a − 6)(b − 6) = 36. Both factors are positive. The distinct increasing pairs are (1,36), (2,18), (3,12), (4,9), giving (7,42), (8,24), (9,18), (10,15). The equal pair (6,6) is excluded. There are 4 solutions.",
+        "analysis": [
+          "Undercounts the four valid pairs.",
+          "Undercounts the four valid pairs.",
+          "Correct: four increasing factor pairs.",
+          "Includes the equal pair, which violates a < b.",
+          "Overcounts the admissible pairs."
+        ],
+        "strategy": "Turn a reciprocal equation into a factor-pair problem."
+      },
+      {
+        "id": "h002-8",
+        "section": "Math",
+        "difficulty": "Hard",
+        "topic": "Geometry and proportional areas",
+        "prompt": "Trapezoid ABCD has parallel sides AB and DC measuring 12 centimeters and 6 centimeters, respectively. Its perpendicular height is 9 centimeters. Diagonals AC and BD intersect at P. What is the area of triangle BCP?",
+        "choices": [
+          "9 cm²",
+          "27 cm²",
+          "36 cm²",
+          "18 cm²",
+          "81 cm²"
+        ],
+        "correctIndex": 3,
+        "explanation": "Triangles ABP and CDP are similar. Their bases and heights have ratio 2:1, so their heights are 6 and 3 cm. Triangle ABP has area 12 × 6 ÷ 2 = 36 cm². Triangle ABC has area 12 × 9 ÷ 2 = 54 cm². Subtract: BCP has area 18 cm².",
+        "analysis": [
+          "Area of CDP.",
+          "Sum of CDP and BCP, not BCP alone.",
+          "Area of ABP.",
+          "Correct: 54 − 36 = 18 cm².",
+          "Area of the entire trapezoid."
+        ],
+        "strategy": "Similarity gives height ratios; subtract areas before calculating diagonal lengths.",
+        "diagram": {
+          "kind": "trapezoid",
+          "bottom": 12,
+          "top": 6,
+          "height": 9
+        }
+      },
+      {
+        "id": "h002-9",
+        "section": "Math",
+        "difficulty": "Very hard",
+        "topic": "Restricted counting and logical reasoning",
+        "prompt": "A robot starts at point (0,0) and travels to point (6,3). Each move consists of exactly one unit to the right or one unit upward. The robot must pass through point (3,1), and it may never make two consecutive upward moves. How many different routes are possible?",
+        "choices": [
+          "12",
+          "18",
+          "24",
+          "30",
+          "21"
+        ],
+        "correctIndex": 4,
+        "explanation": "The first stage uses three R moves and one U: four choices for the U. The second stage uses three R moves and two U moves: choose two of the four gaps around the R moves, giving six choices. Of the 24 combinations, three are invalid because stage one ends U and stage two begins U. Thus 24 − 3 = 21.",
+        "analysis": [
+          "Undercounts valid routes.",
+          "Undercounts valid routes.",
+          "Ignores the restriction at the joining point.",
+          "Exceeds even the 24 combinations before the joining restriction.",
+          "Correct: 21 valid routes."
+        ],
+        "strategy": "GAP: Generate arrangements; Apply restrictions; Pay attention to the joining point."
+      },
+      {
+        "id": "h002-10",
+        "section": "Math",
+        "difficulty": "Very hard",
+        "topic": "Combined work and inverse reasoning",
+        "prompt": "Two machines, A and B, working together at constant rates, can complete a manufacturing order in exactly 12 minutes. If machine A operates alone for 5 minutes, followed by machine B operating alone for 10 minutes, exactly half of the order is completed. How many minutes would machine B require to complete the entire order alone?",
+        "choices": [
+          "15",
+          "60",
+          "30",
+          "24",
+          "40"
+        ],
+        "correctIndex": 1,
+        "explanation": "Let a and b be the fractions completed per minute. a + b = 1/12 and 5a + 10b = 1/2. Subtract 5(a + b) = 5/12 from the second equation: 5b = 1/12, so b = 1/60. Machine B requires 60 minutes.",
+        "analysis": [
+          "Machine A's completion time, not B's.",
+          "Correct: B completes 1/60 of the order per minute.",
+          "Would give B twice its actual work rate.",
+          "Would give B a rate of 1/24 rather than 1/60.",
+          "Would give B a rate of 1/40 rather than 1/60."
+        ],
+        "strategy": "Eliminate the common work interval. Five minutes of combined work completes 5/12; the extra five minutes of B's work completes 1/12."
+      }
+    ]
   }
 ]
 
