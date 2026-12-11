@@ -179,7 +179,7 @@ export default async function HunterPage() {
                   { label: "Submit by", time: HUNTER_MOCK_DAY.submitBy },
                   { label: "Same-day Zoom review", time: HUNTER_MOCK_DAY.review },
                 ].map(({ label, time }) => (
-                  <div key={label} className="flex min-w-0 flex-col gap-1 bg-cream px-3 py-2.5">
+                  <div key={label} className="flex min-h-20 min-w-0 flex-col items-center justify-center gap-1 bg-cream px-3 py-3 text-center">
                     <dt className="text-xs text-subtle">{label}</dt>
                     <dd className="text-base font-bold tabular-nums text-navy">{time}</dd>
                   </div>
