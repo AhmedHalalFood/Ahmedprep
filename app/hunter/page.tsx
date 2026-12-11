@@ -144,7 +144,7 @@ export default async function HunterPage() {
 
       <section aria-labelledby="hunter-tuition-title" className="bg-site-canvas pb-8">
         <div className="container">
-          <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-4">
+          <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-4">
             <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-white p-4 sm:p-4">
               <header className="flex flex-col gap-1 border-b border-line pb-2">
                 <h2 id="hunter-tuition-title" className="text-xl font-bold text-navy md:text-2xl">Tuition</h2>
