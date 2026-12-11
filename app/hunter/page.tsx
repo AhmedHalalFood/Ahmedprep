@@ -55,7 +55,7 @@ export default async function HunterPage() {
       <Breadcrumbs items={[{ label: "Hunter Prep", href: "/hunter" }]} />
 
       <section aria-labelledby="hunter-title" className="bg-navy text-white">
-        <div className="container py-8 md:py-10">
+        <div className="container py-6 md:py-8">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="eyebrow gold">Hunter College High School Entrance Exam Prep</p>
             {(phase1Open || openExamDates.length > 0) && (
@@ -68,18 +68,18 @@ export default async function HunterPage() {
           <p className="mt-2 text-sm leading-relaxed text-white/85 md:text-base">
             Advanced Reading, no-calculator Math and timed Writing. Entrance exam: {HUNTER_OFFICIAL_EXAM}.
           </p>
-          <div className="mt-5 grid gap-3 md:grid-cols-2">
-            <article className="min-w-0 rounded-lg border border-white/25 bg-white/5 p-4">
+          <div className="mt-4 grid items-stretch gap-3 md:grid-cols-2">
+            <article className="flex min-w-0 flex-col rounded-lg border border-white/25 bg-white/5 p-4">
               <p className="text-xs font-bold uppercase tracking-wide text-gold">Phase 1{!phase1Open && " · Closed"}</p>
               <h2 className="mt-1 text-lg font-bold text-white">Winter Break Intensive</h2>
               <p className="mt-1 text-2xl font-bold tabular-nums text-white">{usd(P.phase1)}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/85">Dec 26–31, 2026 · 10 AM–1 PM ET daily</p>
-              <p className="text-sm leading-relaxed text-white/85">18 hours of live online instruction</p>
-              <div className="mt-3 border-t border-white/20 pt-3">
+              <p className="pb-3 text-sm leading-relaxed text-white/85">18 hours of live online instruction</p>
+              <div className="mt-auto border-t border-white/20 pt-3">
                 <HunterSyllabusButtons tone="navy" location="hunter_phase1_card" />
               </div>
             </article>
-            <article className="min-w-0 rounded-lg border border-white/25 bg-white/5 p-4">
+            <article className="flex min-w-0 flex-col rounded-lg border border-white/25 bg-white/5 p-4">
               <p className="text-xs font-bold uppercase tracking-wide text-gold">Phase 2{openExamDates.length === 0 && " · Closed"}</p>
               <h2 className="mt-1 text-lg font-bold text-white">January Hunter Practice Test Academy</h2>
               <dl className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -99,7 +99,7 @@ export default async function HunterPage() {
               <p className="text-sm leading-relaxed text-white/85">Includes a three-hour test and one-hour live review.</p>
             </article>
           </div>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap items-center gap-2">
             <TrackedLink href="#enroll" event={EVENTS.hunterEnrollClick} eventProps={{ location: "hunter_hero", cta: "enroll" }} className="button button-gold min-h-11">
               Request Hunter Enrollment <ArrowUpRight size={16} aria-hidden="true" />
             </TrackedLink>
@@ -112,26 +112,28 @@ export default async function HunterPage() {
         </div>
       </section>
 
-      <section id="hunter-challenge" aria-labelledby="hunter-challenge-title" className="scroll-mt-4 border-b border-line bg-cream py-6">
-        <div className="container">
+      <section id="hunter-challenge" aria-labelledby="hunter-challenge-title" className="scroll-mt-4 border-b border-line bg-cream py-5">
+        <div className="container flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div className="min-w-0">
           <p className="eyebrow blue">Free academic resources</p>
           <h2 id="hunter-challenge-title" className="mt-1 text-xl font-bold text-navy md:text-2xl">Free Hunter Weekly Challenge</h2>
           <p className="mt-2 text-sm leading-relaxed text-subtle">10 original questions, five advanced Reading and five no-calculator Math, with detailed explanations after submission. Free, no registration required.</p>
           {!challengeAvailable && <p className="mt-2 text-sm font-semibold text-navy">First edition launches December 14, 2026, at midnight Eastern.</p>}
-          <Link href={HUNTER_CHALLENGE_PATH} className="button button-gold mt-3">{challengeAvailable ? "Take the free Hunter challenge" : "Explore the Hunter challenge"} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </div>
+          <Link href={HUNTER_CHALLENGE_PATH} className="button button-gold min-h-11 w-full text-center sm:w-auto lg:shrink-0">{challengeAvailable ? "Take the free Hunter challenge" : "Explore the Hunter challenge"} <ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </section>
 
-      <section aria-labelledby="hunter-skills-title" className="bg-site-canvas py-8">
+      <section aria-labelledby="hunter-skills-title" className="bg-site-canvas py-6">
         <div className="container">
           <h2 id="hunter-skills-title" className="text-xl font-bold text-navy md:text-2xl">Academic preparation</h2>
-          <div className="mt-4 grid gap-3 md:grid-cols-3">
+          <div className="mt-3 grid items-stretch gap-3 md:grid-cols-3">
             {[
               { icon: BookOpen, title: "Reading", detail: "Inference, tone, structure, vocabulary, character motivation, evidence and distractor analysis." },
               { icon: Target, title: "Mathematics", detail: "Ratios, number theory, geometry, patterns, counting, probability and multi-step no-calculator reasoning." },
               { icon: PenLine, title: "Writing", detail: "Timed planning, organization, originality, clarity and feedback using the AhmedPrep writing rubric." },
             ].map(({ icon: Icon, title, detail }) => (
-              <article key={title} className="rounded-lg border border-line bg-white p-4">
+              <article key={title} className="flex flex-col rounded-lg border border-line bg-white p-4">
                 <h3 className="flex items-center gap-2 text-base font-bold text-navy"><Icon size={18} className="text-brand" aria-hidden="true" />{title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-subtle">{detail}</p>
               </article>
