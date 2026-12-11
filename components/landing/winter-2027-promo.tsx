@@ -60,7 +60,6 @@ export function Winter2027Promo() {
               {shsatOpen && satOpen ? "Winter SHSAT & Digital SAT Prep" : shsatOpen ? "Winter SHSAT Prep" : "Winter Digital SAT Prep"}
             </h1>
             <BrandMotto tone="dark" size="lg" className="py-1" />
-            <div aria-hidden="true" className="h-0.5 w-12 rounded-full bg-[#E9BD4B]" />
             <p className="text-pretty text-sm leading-relaxed text-cream/85 sm:text-base">
               Mr. Ahmed, our founder, teaches both Winter weekend cohorts himself.
             </p>
