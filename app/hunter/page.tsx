@@ -10,6 +10,7 @@ import { BUSINESS, SITE_URL } from "@/lib/business"
 import { absoluteUrl, baseOpenGraph } from "@/lib/seo"
 import { connection } from "next/server"
 import { HunterEnrollmentForm } from "@/components/landing/hunter-enrollment-form"
+import { HunterSyllabusButtons, HunterSyllabusSection } from "@/components/landing/hunter-syllabus"
 import {
   HUNTER_MOCK_EXAMS,
   HUNTER_MOCK_DAY,
@@ -74,6 +75,9 @@ export default async function HunterPage() {
               <p className="mt-1 text-2xl font-bold tabular-nums text-white">{usd(P.phase1)}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/85">Dec 26–31, 2026 · 10 AM–1 PM ET daily</p>
               <p className="text-sm leading-relaxed text-white/85">18 hours of live online instruction</p>
+              <div className="mt-3 border-t border-white/20 pt-3">
+                <HunterSyllabusButtons tone="navy" location="hunter_phase1_card" />
+              </div>
             </article>
             <article className="min-w-0 rounded-lg border border-white/25 bg-white/5 p-4">
               <p className="text-xs font-bold uppercase tracking-wide text-gold">Phase 2{openExamDates.length === 0 && " · Closed"}</p>
@@ -135,6 +139,8 @@ export default async function HunterPage() {
           </div>
         </div>
       </section>
+
+      <HunterSyllabusSection />
 
       <section aria-labelledby="hunter-tuition-title" className="bg-site-canvas pb-8">
         <div className="container">
