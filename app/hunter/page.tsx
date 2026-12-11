@@ -144,9 +144,9 @@ export default async function HunterPage() {
 
       <section aria-labelledby="hunter-tuition-title" className="bg-site-canvas pb-8">
         <div className="container">
-          <div className="grid items-stretch gap-4 lg:grid-cols-2 lg:gap-6">
-            <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-line bg-white p-4 sm:p-5">
-              <header className="flex flex-col gap-1 border-b border-line pb-3">
+          <div className="grid items-start gap-4 lg:grid-cols-2 lg:gap-4">
+            <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-white p-4 sm:p-4">
+              <header className="flex flex-col gap-1 border-b border-line pb-2">
                 <h2 id="hunter-tuition-title" className="text-xl font-bold text-navy md:text-2xl">Tuition</h2>
                 <p className="text-sm text-subtle">Choose Phase 1, practice tests, or both.</p>
               </header>
@@ -167,8 +167,8 @@ export default async function HunterPage() {
               </div>
               <p className="text-xs leading-relaxed text-subtle">All quotes are provisional. The discounted rate requires AhmedPrep verification of confirmed, fully paid Phase 1 enrollment.</p>
             </div>
-            <div className="flex min-w-0 flex-col gap-4 rounded-xl border border-line bg-white p-4 sm:p-5">
-              <header className="flex flex-col gap-1 border-b border-line pb-3">
+            <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-white p-4 sm:p-4">
+              <header className="flex flex-col gap-1 border-b border-line pb-2">
                 <h2 id="hunter-test-day" className="scroll-mt-4 text-xl font-bold text-navy md:text-2xl">Practice test schedule</h2>
                 <p className="text-sm text-subtle">Three-hour test at home. All times Eastern.</p>
               </header>
@@ -179,7 +179,7 @@ export default async function HunterPage() {
                   { label: "Submit by", time: HUNTER_MOCK_DAY.submitBy },
                   { label: "Same-day Zoom review", time: HUNTER_MOCK_DAY.review },
                 ].map(({ label, time }) => (
-                  <div key={label} className="flex min-h-20 min-w-0 flex-col items-center justify-center gap-1 bg-cream px-3 py-3 text-center">
+                  <div key={label} className="flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 bg-cream px-2 py-2 text-center">
                     <dt className="text-xs text-subtle">{label}</dt>
                     <dd className="text-base font-bold tabular-nums text-navy">{time}</dd>
                   </div>
@@ -187,13 +187,13 @@ export default async function HunterPage() {
               </dl>
               <div className="flex flex-col gap-2">
                 <p className="text-sm font-bold text-navy">January 2027 · Test dates</p>
-                <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Mock examination dates">
+                <ul className="grid grid-cols-2 gap-1.5 sm:grid-cols-4" aria-label="Mock examination dates">
                   {HUNTER_MOCK_EXAMS.map((e) => (
-                    <li key={e.date} className="rounded border border-line px-2 py-2 text-center text-xs font-semibold text-navy">{e.short}</li>
+                    <li key={e.date} className="rounded border border-line px-2 py-1.5 text-center text-xs font-semibold text-navy">{e.short}</li>
                   ))}
                 </ul>
               </div>
-              <div className="rounded-md border border-line bg-site-canvas px-3 py-3 text-sm leading-relaxed text-subtle">
+              <div className="rounded-md border border-line bg-site-canvas px-3 py-2 text-xs leading-relaxed text-subtle">
                 <h3 className="font-bold text-navy">Test-day instructions</h3>
                 <p className="mt-1">Start by the stated cutoff to allow the full three hours. {HUNTER_MOCK_CLOCK_RULE}</p>
               </div>
