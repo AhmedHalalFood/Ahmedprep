@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react"
 import { TrackedLink } from "@/components/tracked-link"
+import { HunterSyllabusButtons } from "@/components/landing/hunter-syllabus"
 import { EVENTS } from "@/lib/analytics"
 import { HUNTER_PRICES, isHunterInquiryOpen, usd } from "@/lib/hunter-inquiry"
 
@@ -35,6 +36,9 @@ export function HunterPromo() {
                 </div>
                 <p className="mt-2 text-sm leading-snug text-[#294B6B]">Live online · 10 AM–1 PM ET · 18 hours</p>
                 <p className="mt-1 text-xs leading-relaxed text-[#52677B]">Reading, Math &amp; Writing</p>
+                <div className="mt-3 border-t border-line pt-3">
+                  <HunterSyllabusButtons tone="light" location="home_hunter_phase1_card" />
+                </div>
               </div>
               <div className="min-w-0 rounded-lg border border-line bg-[#FFF9EA] p-3">
                 <p className="text-xs font-bold text-[#52677B]">Phase 2 · Jan 2–24</p>
