@@ -226,7 +226,12 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
           </span>
         </label>
 
-        <div className="flex flex-col gap-3 rounded-xl border-2 border-line p-4">
+        <details open={!phase1Open || fields.mockExams.length > 0 || Boolean(errors.mockExams)}
+          className="rounded-xl border-2 border-line px-4">
+          <summary className="cursor-pointer py-4 font-bold text-navy">
+            January practice tests {phase1Open && "(optional)"} · {fields.mockExams.length} selected
+          </summary>
+          <div className="flex flex-col gap-3 pb-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="flex flex-col gap-0.5">
               <p className="font-bold text-navy">Phase 2 · January Hunter Practice Test Academy</p>
@@ -274,7 +279,8 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
           <p className="text-xs leading-relaxed text-subtle">
             Register before midnight ET preceding each test date.
           </p>
-        </div>
+          </div>
+        </details>
 
         {programsError && (
           <p id="hunter-programs-error" className="text-sm font-semibold text-error">
