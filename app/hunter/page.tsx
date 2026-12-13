@@ -98,7 +98,7 @@ export default async function HunterPage() {
             {diagnosticVisible && (
               <TrackedLink href="/hunter/diagnostic" event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_quiz" }}
                 className="inline-flex min-h-11 items-center underline underline-offset-4">
-                Take the free Hunter diagnostic
+                Take the short preliminary Hunter diagnostic
               </TrackedLink>
             )}
             <Link href={HUNTER_CHALLENGE_PATH} className="inline-flex min-h-11 items-center underline underline-offset-4">Free Weekly Hunter Challenge</Link>
@@ -135,6 +135,7 @@ export default async function HunterPage() {
               <p className="text-sm leading-relaxed text-white/85">Includes a three-hour test and one-hour live review.</p>
             </article>
           </div>
+          <p className="mt-4 border-t border-white/20 pt-3 text-sm font-semibold text-gold">Diagnose. Teach. Practice. Correct. Master.</p>
         </div>
       </section>
 

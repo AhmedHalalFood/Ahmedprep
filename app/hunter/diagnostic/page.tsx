@@ -5,7 +5,7 @@ import { diagnosticAccess } from "./access"
 import { Diagnostic, type Question } from "./quiz"
 
 export const metadata = {
-  title: "Free Hunter Prep Diagnostic",
+  title: "Short Preliminary Hunter Diagnostic",
   description: "Try eight original reading and math questions with worked answers and a writing prompt. No signup required.",
   alternates: { canonical: absoluteUrl("/hunter/diagnostic") },
   robots: { index: false },
@@ -71,9 +71,9 @@ export default async function DiagnosticPage() {
   if (access === "hidden") notFound()
   return (
     <article className="mx-auto max-w-3xl space-y-5 px-5 py-8 text-ink">
-      {access === "review" && <p className="font-bold text-[#A6192E]">Review draft · Awaiting academic approval</p>}
-      <h1 className="text-3xl font-bold text-navy">Free Hunter prep diagnostic</h1>
-      <p>Allow 20 minutes for eight questions. Work without a calculator. Your answers stay on this page.
+      {access === "review" && <p className="font-bold text-[#A6192E]">Private preview · Academically approved · Awaiting release</p>}
+      <h1 className="text-3xl font-bold text-navy">Short preliminary Hunter diagnostic</h1>
+      <p>This free sample covers reading and math. Allow 20 minutes for eight questions. Work without a calculator. Your answers stay on this page.
         This independent practice sample cannot predict admission or an official score.</p>
       <h2 className="text-2xl font-bold text-navy">Reading · The count</h2>
       <div className="space-y-3 rounded-lg border-l-4 border-gold bg-cream p-5 leading-7">
