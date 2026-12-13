@@ -90,10 +90,17 @@ export default async function HunterPage() {
             </TrackedLink>
           </div>
           <div className="flex flex-wrap gap-x-5 text-sm font-bold">
-            <TrackedLink href={diagnosticVisible ? "/hunter/diagnostic" : BUSINESS.smsHref + "?body=" + encodeURIComponent("Could I ask about the free Hunter diagnostic?")}
+            <TrackedLink href={BUSINESS.smsHref + "?body=" + encodeURIComponent("Please send me the free Hunter diagnostic. Thank you!")}
               event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_hero" }} className="inline-flex min-h-11 items-center underline underline-offset-4">
-              {diagnosticVisible ? "Take the free Hunter diagnostic" : "Ask about the free Hunter diagnostic by text"}
+              <MessageSquare size={16} className="mr-2 shrink-0" aria-hidden="true" />
+              Request a Free Hunter Diagnostic<span className="sr-only"> by text at {BUSINESS.phoneDisplay}</span>
             </TrackedLink>
+            {diagnosticVisible && (
+              <TrackedLink href="/hunter/diagnostic" event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_quiz" }}
+                className="inline-flex min-h-11 items-center underline underline-offset-4">
+                Take the free Hunter diagnostic
+              </TrackedLink>
+            )}
             <Link href={HUNTER_CHALLENGE_PATH} className="inline-flex min-h-11 items-center underline underline-offset-4">Free Weekly Hunter Challenge</Link>
           </div>
           <div className="mt-4 grid items-stretch gap-3 md:grid-cols-2">
