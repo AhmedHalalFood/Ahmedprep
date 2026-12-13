@@ -1,3 +1,4 @@
+import { diagnosticAccess } from "./diagnostic/access"
 import { SOURCES } from "@/lib/official-sources"
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -53,6 +54,7 @@ const pricing = [
 
 export default async function HunterPage() {
   await connection()
+  const diagnosticVisible = diagnosticAccess() !== "hidden"
   const challengeAvailable = getPublishedHunterEditions().length > 0
   const phase1Open = isHunterEnrollmentOpen()
   const openExamDates = availableMockExams().map((e) => e.date)
@@ -88,9 +90,9 @@ export default async function HunterPage() {
             </TrackedLink>
           </div>
           <div className="flex flex-wrap gap-x-5 text-sm font-bold">
-            <TrackedLink href={BUSINESS.smsHref + "?body=" + encodeURIComponent("Please send me the free Hunter diagnostic.")}
+            <TrackedLink href={diagnosticVisible ? "/hunter/diagnostic" : BUSINESS.smsHref + "?body=" + encodeURIComponent("Could I ask about the free Hunter diagnostic?")}
               event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_hero" }} className="inline-flex min-h-11 items-center underline underline-offset-4">
-              Request a free Hunter diagnostic by text
+              {diagnosticVisible ? "Take the free Hunter diagnostic" : "Ask about the free Hunter diagnostic by text"}
             </TrackedLink>
             <Link href={HUNTER_CHALLENGE_PATH} className="inline-flex min-h-11 items-center underline underline-offset-4">Free Weekly Hunter Challenge</Link>
           </div>
