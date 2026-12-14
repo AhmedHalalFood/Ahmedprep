@@ -84,3 +84,8 @@ assert.match(form, /href="\/hunter\/diagnostic\/privacy"/)
 const privacy = await request("/hunter/diagnostic/privacy")
 assert.equal(privacy.status, 200)
 assert.match(await privacy.text(), /Hunter Diagnostic Request Privacy Policy/)
+const policyLink = form.match(/<a [^>]*href="\/hunter\/diagnostic\/privacy"[^>]*>/)?.[0]
+assert.ok(policyLink)
+assert.match(policyLink, /target="_blank"/)
+assert.match(policyLink, /rel="noopener noreferrer"/)
+assert.doesNotMatch(form, /<label[^>]*>(?:(?!<\/label>)[\s\S])*href="\/hunter\/diagnostic\/privacy"/)

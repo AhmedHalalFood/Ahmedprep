@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type FormEvent } from "react"
+import styles from "./request-form.module.css"
 import { consent, fields, grades, keys, optional, received } from "@/lib/hunter-request"
 
 const input = "mt-1 min-h-12 w-full min-w-0 rounded-md border border-slate-500 bg-white px-3 py-2 text-base font-normal text-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
@@ -76,10 +77,10 @@ export function RequestForm() {
           <div className="my-5 flex items-start gap-3 text-sm leading-6">
             <input id="parent-consent" type="checkbox" required name="consent" className="mt-1 size-5 shrink-0 accent-[#A6192E]" />
             <div>
-              <label htmlFor="parent-consent"><strong>Parent consent and privacy acknowledgment. </strong>{consent}</label>{" "}
+              <label htmlFor="parent-consent"><strong>Parent consent and privacy acknowledgment. </strong>{consent}</label>
               <a href="/hunter/diagnostic/privacy" target="_blank" rel="noopener noreferrer"
-                className="font-bold text-[#A6192E] underline underline-offset-2">
-                Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+                className={styles.policyLink}>
+                Privacy Policy<span aria-hidden="true"> ↗</span><span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>
           </div>
