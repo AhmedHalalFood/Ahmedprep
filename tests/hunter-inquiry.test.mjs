@@ -300,3 +300,10 @@ test("unreachable database returns 503 without sending the parent email; duplica
   assert.equal(result.sameKeyForRetry, true)
   assert.equal(result.differentKeyForNewForm, true)
 })
+
+test("the sticky shortcut targets the Hunter form only on the Hunter landing page", () => {
+  const bar = read("../components/mobile-cta-bar.tsx")
+  assert.match(bar, /const isHunter = pathname === "\/hunter"/)
+  assert.match(bar, /href=\{isHunter \? "\/hunter#enroll" : showEnrollment \? ENROLLMENT_2027.requestHref : "\/free-diagnostic"\}/)
+  assert.match(read("../components/landing/hunter-enrollment-form.tsx"), /<section id="enroll"/)
+})
