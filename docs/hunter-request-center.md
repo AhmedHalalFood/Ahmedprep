@@ -1,0 +1,5 @@
+# Hunter Diagnostic Request Center · private preview proposal
+
+Reserve /hunter/diagnostic for the parent request form. Move the existing assessment to /hunter/diagnostic/assessment behind the existing server-side diagnosticAccess check and retain its questions, scoring and answers unchanged. Return 404 before rendering any assessment data by default. Only authenticated workspace review may use HUNTER_DIAGNOSTIC_REVIEW outside hosted environments. Keep HUNTER_DIAGNOSTIC_APPROVED unset. That flag would release the assessment publicly and requires separate owner approval. No request, confirmation or database ID authorizes assessment access.
+
+Use the existing diagnostic category in lead_submissions with a distinct program and source. The existing primary key and created_at identify and date requests. No schema change or production migration. Preserve the exclusion of controlled lead 33 in hunter-inquiry-report.sql. Test only with synthetic data and an isolated database. Do not merge or publish without release approval.
