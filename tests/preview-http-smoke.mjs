@@ -75,3 +75,13 @@ for (const scheme of ["sms", "mailto"]) {
 }
 assert.doesNotMatch(panel, /href="\/hunter\/diagnostic"/)
 console.log("PASS: Hunter diagnostic request options")
+
+assert.match(panel, /sms:\+13474795020\?/)
+assert.match(panel, /mailto:Tariq@ahmedprep\.com\?/)
+assert.match(panel, /press Send in your app/)
+assert.doesNotMatch(html, /id="masterclass-title"|hunter_masterclass/)
+assert.doesNotMatch(html, /href="\/hunter\/diagnostic"/)
+const assessment = await request("/hunter/diagnostic")
+assert.equal(assessment.status, 404)
+assert.doesNotMatch(await assessment.text(), /type="radio"|Check my answers|"choices":/)
+console.log("PASS: Hunter assessment and Masterclass RSVP remain closed")
