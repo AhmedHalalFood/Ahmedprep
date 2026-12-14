@@ -93,27 +93,17 @@ export default async function HunterPage() {
             </TrackedLink>
           </div>
           <div className="flex flex-wrap gap-x-5 text-sm font-bold">
-            <details className="min-w-0">
-              <summary className="min-h-11 cursor-pointer py-3 underline underline-offset-4">
-                Request a Free Hunter Diagnostic
-              </summary>
-              <div className="mb-3 max-w-md rounded-lg border border-white/25 bg-white/5 p-4">
-                <p className="font-normal">Choose text or email, then press Send in your app. If no app opens, send this message to either contact below.</p>
-                <p className="my-2">“{diagnosticMessage}”</p>
-                <TrackedLink href={BUSINESS.smsHref + "?body=" + diagnosticBody}
-                  event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_hero", cta: "text" }}
-                  className="flex min-h-11 items-center underline underline-offset-4">
-                  Text {BUSINESS.phoneDisplay}
-                </TrackedLink>
-                <TrackedLink href={`mailto:${BUSINESS.email}?subject=Free%20Hunter%20Diagnostic&body=${diagnosticBody}`}
-                  event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_hero", cta: "email" }}
-                  className="flex min-h-11 items-center break-all underline underline-offset-4">
-                  Email {BUSINESS.email}
-                </TrackedLink>
-              </div>
-            </details>
+            <TrackedLink href="/hunter/diagnostic" event={EVENTS.diagnosticCtaClick}
+              eventProps={{ location: "hunter_hero" }} className="button button-gold min-h-11">
+              Request a Free Hunter Diagnostic
+            </TrackedLink>
+            <TrackedLink href={`mailto:${BUSINESS.email}?subject=Free%20Hunter%20Diagnostic&body=${diagnosticBody}`}
+              event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_hero", cta: "email" }}
+              className="inline-flex min-h-11 items-center underline underline-offset-4">
+              Email {BUSINESS.email}
+            </TrackedLink>
             {diagnosticVisible && (
-              <TrackedLink href="/hunter/diagnostic" event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_quiz" }}
+              <TrackedLink href="/hunter/diagnostic/assessment" event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_quiz" }}
                 className="inline-flex min-h-11 items-center underline underline-offset-4">
                 Take the short preliminary Hunter diagnostic
               </TrackedLink>
