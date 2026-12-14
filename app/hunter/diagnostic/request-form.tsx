@@ -73,10 +73,16 @@ export function RequestForm() {
               )
             })}
           </div>
-          <label className="my-5 flex items-start gap-3 text-sm leading-6">
-            <input type="checkbox" required name="consent" className="mt-1 size-5 shrink-0 accent-[#A6192E]" />
-            <span><strong>Parent consent and privacy acknowledgment. </strong>{consent}</span>
-          </label>
+          <div className="my-5 flex items-start gap-3 text-sm leading-6">
+            <input id="parent-consent" type="checkbox" required name="consent" className="mt-1 size-5 shrink-0 accent-[#A6192E]" />
+            <div>
+              <label htmlFor="parent-consent"><strong>Parent consent and privacy acknowledgment. </strong>{consent}</label>{" "}
+              <a href="/hunter/diagnostic/privacy" target="_blank" rel="noopener noreferrer"
+                className="font-bold text-[#A6192E] underline underline-offset-2">
+                Privacy Policy<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            </div>
+          </div>
           {error && <div ref={notice} tabIndex={-1} role="alert" className="mb-4 font-bold text-[#A6192E]">{error}</div>}
           <button type="submit" disabled={busy} className="min-h-12 w-full rounded-lg bg-[#A6192E] px-4 py-3 font-bold text-white hover:underline disabled:opacity-70">
             {busy ? "Sending…" : "Request Free Hunter Diagnostic"}

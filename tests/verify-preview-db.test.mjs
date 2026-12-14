@@ -158,3 +158,18 @@ test("other preview branches pass unless they reach Production", () => {
   assert.match(prod.line, /reason=production-endpoint/)
   assertNoSecrets(prod.line)
 })
+
+test("Hunter request preview requires the authorized Neon target and rejects connection overrides", () => {
+  const check = (DATABASE_URL) => {
+    const outcome = evaluate(pinnedEnv({ VERCEL_GIT_COMMIT_REF: "codex/hunter-request-center", DATABASE_URL }))
+    assertNoSecrets(outcome.line)
+    return outcome.exitCode
+  }
+  assert.equal(check(url(EXPECTED_ENDPOINT)), 0)
+  assert.equal(check(undefined), 1)
+  assert.equal(check(url(PRODUCTION_ENDPOINT)), 1)
+  assert.equal(check(url("ep-other-123")), 1)
+  assert.equal(check(url(EXPECTED_ENDPOINT, { query: "&options=anything" })), 1)
+  assert.equal(check(url(EXPECTED_ENDPOINT, { query: "&host=other" })), 1)
+  assert.equal(check(url(EXPECTED_ENDPOINT).replace("neon.tech", "example.org")), 1)
+})

@@ -1,3 +1,4 @@
+import { SOURCES } from "@/lib/official-sources"
 import Link from "next/link"
 import { BUSINESS } from "@/lib/business"
 import { absoluteUrl } from "@/lib/seo"
@@ -15,7 +16,7 @@ export default function RequestCenter() {
     <div className="bg-warm pb-12">
       <section className="border-b-4 border-gold bg-navy text-white">
         <div className="container py-8 md:py-12">
-          <Link href="/hunter" className="text-sm font-bold text-gold underline underline-offset-4">Hunter Prep</Link>
+          <Link href="/hunter" className="inline-flex min-h-11 items-center font-bold text-gold underline underline-offset-4">Back to Hunter Prep</Link>
           <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl">Free Hunter Diagnostic Assessment</h1>
           <p className="mt-3 text-lg font-bold text-gold">Diagnose. Teach. Practice. Correct. Master.</p>
           <p className="mt-2 max-w-2xl">Request an assessment to help identify your child’s strengths and areas for practice. It’s complimentary. No payment is required, and your request does not confirm enrollment.</p>
@@ -28,6 +29,12 @@ export default function RequestCenter() {
               Private preview. Use fictional details only. Emails will not reach families or staff.
             </p>
           )}
+          <section aria-labelledby="eligibility" className="mb-4 rounded-xl border border-line bg-white p-4 text-navy md:px-7">
+            <h2 id="eligibility" className="text-lg font-bold">Who can apply to Hunter?</h2>
+            <p className="mt-1 text-sm leading-6">Current sixth graders applying for seventh-grade entry must meet{" "}
+              <a href={SOURCES["hunter-eligibility-2027"].url} className="font-bold underline underline-offset-2">Hunter’s residency, schooling and testing requirements</a>.
+              Younger students can use this diagnostic to prepare for a future exam. Families must apply to Hunter separately.</p>
+          </section>
           <RequestForm />
         </div>
         <aside className="min-w-0 rounded-xl border border-line bg-white p-5 md:p-7">
