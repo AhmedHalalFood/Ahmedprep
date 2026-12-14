@@ -12,6 +12,8 @@ import { activeTermIds } from "@/lib/program-retirement"
 
 export function MobileCtaBar({ showIntensive }: { showIntensive: boolean }) {
   const pathname = usePathname()
+  const isHunter = pathname === "/hunter"
+  const showEnrollment = isHunter || activeTermIds().length > 0
   const [formVisible, setFormVisible] = useState(false)
 
   // The inquiry form has its own real submit button. Hide the competing sticky
@@ -46,7 +48,7 @@ export function MobileCtaBar({ showIntensive }: { showIntensive: boolean }) {
         <MessageSquare size={15} aria-hidden="true" />
         Text
       </TrackedLink>
-      {showEnrollmentShortcut && (showIntensive ? (
+      {showEnrollmentShortcut && (!isHunter && showIntensive ? (
         <ReserveSeatDialog
           location="mobile_bar"
           trigger={
@@ -57,12 +59,12 @@ export function MobileCtaBar({ showIntensive }: { showIntensive: boolean }) {
         />
       ) : (
         <TrackedLink
-          href={activeTermIds().length ? ENROLLMENT_2027.requestHref : "/free-diagnostic"}
+          href={isHunter ? "/hunter#enroll" : showEnrollment ? ENROLLMENT_2027.requestHref : "/free-diagnostic"}
           event={EVENTS.programCtaClick}
           eventProps={{ location: "mobile_bar", cta: "request_enrollment_info" }}
           className="mobile-cta-primary"
         >
-          {activeTermIds().length ? "Request Enrollment" : "Free Diagnostic"} <ArrowRight size={15} aria-hidden="true" />
+          {showEnrollment ? "Request Enrollment" : "Free Diagnostic"} <ArrowRight size={15} aria-hidden="true" />
         </TrackedLink>
       ))}
     </nav>

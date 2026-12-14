@@ -1,3 +1,5 @@
+import { diagnosticAccess } from "./diagnostic/access"
+import { SOURCES } from "@/lib/official-sources"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { HUNTER_CHALLENGE_PATH } from "@/lib/hunter-weekly-challenge"
@@ -21,6 +23,14 @@ import {
   isHunterEnrollmentOpen,
   usd,
 } from "@/lib/hunter-inquiry"
+
+const diagnosticMessage = "Please send me the free Hunter diagnostic. Thank you!"
+const diagnosticBody = encodeURIComponent(diagnosticMessage)
+
+// Set both server variables only after owner approval. RSVPs go to the business SMS line.
+const masterclassSchedule = process.env.HUNTER_MASTERCLASS_APPROVED === "true"
+  ? process.env.HUNTER_MASTERCLASS_SCHEDULE?.trim()
+  : undefined
 
 const ALL = HUNTER_MOCK_EXAMS.length
 const P = HUNTER_PRICES
@@ -47,6 +57,7 @@ const pricing = [
 
 export default async function HunterPage() {
   await connection()
+  const diagnosticVisible = diagnosticAccess() !== "hidden"
   const challengeAvailable = getPublishedHunterEditions().length > 0
   const phase1Open = isHunterEnrollmentOpen()
   const openExamDates = availableMockExams().map((e) => e.date)
@@ -65,9 +76,50 @@ export default async function HunterPage() {
           <h1 id="hunter-title" className="mt-2 text-[1.75rem] font-bold leading-tight tracking-tight text-white md:text-[2.25rem]">
             Hunter Entrance Exam Preparation
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-white/85 md:text-base">
-            Advanced Reading, no-calculator Math and timed Writing. Entrance exam: {HUNTER_OFFICIAL_EXAM}.
-          </p>
+          {phase1Open && (
+            <p className="mt-2 font-bold text-gold">Winter Intensive · Dec 26–31, 2026 · {usd(P.phase1)}</p>
+          )}
+          <div className="mt-3 flex flex-wrap items-center gap-2">
+            {(phase1Open || openExamDates.length > 0) && (
+              <TrackedLink href="#enroll" event={EVENTS.hunterEnrollClick} eventProps={{ location: "hunter_hero", cta: "enroll" }} className="button button-gold min-h-11">
+                Request Hunter Enrollment <ArrowUpRight size={16} aria-hidden="true" />
+              </TrackedLink>
+            )}
+            <TrackedLink href={BUSINESS.phoneHref} event={EVENTS.phoneClick} eventProps={{ location: "hunter_hero" }} className="button button-outline min-h-11">
+              Call {BUSINESS.phoneDisplay}
+            </TrackedLink>
+            <TrackedLink href={BUSINESS.smsHref} event={EVENTS.textClick} eventProps={{ location: "hunter_hero" }} className="button button-outline min-h-11">
+              Text us <MessageSquare size={16} aria-hidden="true" />
+            </TrackedLink>
+          </div>
+          <div className="flex flex-wrap gap-x-5 text-sm font-bold">
+            <details className="min-w-0">
+              <summary className="min-h-11 cursor-pointer py-3 underline underline-offset-4">
+                Request a Free Hunter Diagnostic
+              </summary>
+              <div className="mb-3 max-w-md rounded-lg border border-white/25 bg-white/5 p-4">
+                <p className="font-normal">Choose text or email, then press Send in your app. If no app opens, send this message to either contact below.</p>
+                <p className="my-2">“{diagnosticMessage}”</p>
+                <TrackedLink href={BUSINESS.smsHref + "?body=" + diagnosticBody}
+                  event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_hero", cta: "text" }}
+                  className="flex min-h-11 items-center underline underline-offset-4">
+                  Text {BUSINESS.phoneDisplay}
+                </TrackedLink>
+                <TrackedLink href={`mailto:${BUSINESS.email}?subject=Free%20Hunter%20Diagnostic&body=${diagnosticBody}`}
+                  event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_hero", cta: "email" }}
+                  className="flex min-h-11 items-center break-all underline underline-offset-4">
+                  Email {BUSINESS.email}
+                </TrackedLink>
+              </div>
+            </details>
+            {diagnosticVisible && (
+              <TrackedLink href="/hunter/diagnostic" event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_quiz" }}
+                className="inline-flex min-h-11 items-center underline underline-offset-4">
+                Take the short preliminary Hunter diagnostic
+              </TrackedLink>
+            )}
+            <Link href={HUNTER_CHALLENGE_PATH} className="inline-flex min-h-11 items-center underline underline-offset-4">Free Weekly Hunter Challenge</Link>
+          </div>
           <div className="mt-4 grid items-stretch gap-3 md:grid-cols-2">
             <article className="flex min-w-0 flex-col rounded-lg border border-white/25 bg-white/5 p-4">
               <p className="text-xs font-bold uppercase tracking-wide text-gold">Phase 1{!phase1Open && " · Closed"}</p>
@@ -75,6 +127,7 @@ export default async function HunterPage() {
               <p className="mt-1 text-2xl font-bold tabular-nums text-white">{usd(P.phase1)}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/85">Dec 26–31, 2026 · 10 AM–1 PM ET daily</p>
               <p className="pb-3 text-sm leading-relaxed text-white/85">18 hours of live online instruction</p>
+              <p className="pb-3 text-sm">Advanced reading comprehension, no-calculator math and timed writing.</p>
               <div className="mt-auto border-t border-white/20 pt-3">
                 <HunterSyllabusButtons tone="navy" location="hunter_phase1_card" />
               </div>
@@ -99,18 +152,20 @@ export default async function HunterPage() {
               <p className="text-sm leading-relaxed text-white/85">Includes a three-hour test and one-hour live review.</p>
             </article>
           </div>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <TrackedLink href="#enroll" event={EVENTS.hunterEnrollClick} eventProps={{ location: "hunter_hero", cta: "enroll" }} className="button button-gold min-h-11">
-              Request Hunter Enrollment <ArrowUpRight size={16} aria-hidden="true" />
-            </TrackedLink>
-            <TrackedLink href={BUSINESS.smsHref} event={EVENTS.textClick} eventProps={{ location: "hunter_hero" }} className="button button-outline min-h-11">
-              Text AhmedPrep <MessageSquare size={16} aria-hidden="true" />
-            </TrackedLink>
-            <a href="#hunter-challenge" className="button button-outline min-h-11">Free Hunter Challenge <ArrowUpRight size={16} aria-hidden="true" /></a>
-          </div>
           <p className="mt-4 border-t border-white/20 pt-3 text-sm font-semibold text-gold">Diagnose. Teach. Practice. Correct. Master.</p>
         </div>
       </section>
+
+      {masterclassSchedule && (
+        <section aria-labelledby="masterclass-title" className="container py-5">
+          <h2 id="masterclass-title" className="text-xl font-bold text-navy">Free Hunter masterclass</h2>
+          <p className="my-2">{masterclassSchedule}</p>
+          <TrackedLink href={BUSINESS.smsHref + "?body=" + encodeURIComponent("I’d like to RSVP for the free Hunter masterclass.")}
+            event={EVENTS.textClick} eventProps={{ location: "hunter_masterclass" }} className="button button-gold min-h-11">
+            RSVP by text
+          </TrackedLink>
+        </section>
+      )}
 
       <section id="hunter-challenge" aria-labelledby="hunter-challenge-title" className="scroll-mt-4 border-b border-line bg-cream py-5">
         <div className="container flex flex-col items-start gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -140,6 +195,15 @@ export default async function HunterPage() {
             ))}
           </div>
         </div>
+      </section>
+
+      <section aria-labelledby="hunter-admissions" className="container pb-6 text-sm leading-relaxed">
+        <h2 id="hunter-admissions" className="text-xl font-bold text-navy">Hunter admissions for fall 2027</h2>
+        <p className="my-2">School application deadline (extended) · December 18, 2026. Entrance exam · {HUNTER_OFFICIAL_EXAM}.
+          Apply separately through Ravenna. AhmedPrep enrollment does not register your child for the exam.</p>
+        <p>For seventh-grade entry, sixth graders must meet Hunter’s schooling requirements, live full-time in NYC as their primary residence as of September 1, 2026, and meet qualifying test requirements.{" "}
+          <a className="font-bold text-navy underline" href={SOURCES["hunter-eligibility-2027"].url}>Check official score thresholds, alternative pathways and application instructions</a>.
+        </p>
       </section>
 
       <HunterSyllabusSection />

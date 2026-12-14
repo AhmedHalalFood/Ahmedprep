@@ -60,3 +60,28 @@ assert.deepEqual(await invalidSelection.json(), {
 })
 
 console.log("PASS: Preview pages and non-mutating enrollment API checks")
+
+const hunter = await request("/hunter")
+assert.equal(hunter.status, 200)
+const html = await hunter.text()
+const panel = html.match(/<details[^>]*>\s*<summary[^>]*>\s*Request a Free Hunter Diagnostic\s*<\/summary>([\s\S]*?)<\/details>/)?.[1]
+assert.ok(panel, "Hunter requests must show on-page contact options")
+for (const scheme of ["sms", "mailto"]) {
+  const href = panel.match(new RegExp('href="(' + scheme + ':[^"]+)"'))?.[1]
+  assert.ok(href, `Missing ${scheme} request option`)
+  const url = new URL(href.replaceAll("&amp;", "&"))
+  assert.ok(url.pathname)
+  assert.match(url.searchParams.get("body"), /free Hunter diagnostic/i)
+}
+assert.doesNotMatch(panel, /href="\/hunter\/diagnostic"/)
+console.log("PASS: Hunter diagnostic request options")
+
+assert.match(panel, /sms:\+13474795020\?/)
+assert.match(panel, /mailto:Tariq@ahmedprep\.com\?/)
+assert.match(panel, /press Send in your app/)
+assert.doesNotMatch(html, /id="masterclass-title"|hunter_masterclass/)
+assert.doesNotMatch(html, /href="\/hunter\/diagnostic"/)
+const assessment = await request("/hunter/diagnostic")
+assert.equal(assessment.status, 404)
+assert.doesNotMatch(await assessment.text(), /type="radio"|Check my answers|"choices":/)
+console.log("PASS: Hunter assessment and Masterclass RSVP remain closed")
