@@ -60,3 +60,18 @@ assert.deepEqual(await invalidSelection.json(), {
 })
 
 console.log("PASS: Preview pages and non-mutating enrollment API checks")
+
+const hunter = await request("/hunter")
+assert.equal(hunter.status, 200)
+const html = await hunter.text()
+const panel = html.match(/<details[^>]*>\s*<summary[^>]*>\s*Request a Free Hunter Diagnostic\s*<\/summary>([\s\S]*?)<\/details>/)?.[1]
+assert.ok(panel, "Hunter requests must show on-page contact options")
+for (const scheme of ["sms", "mailto"]) {
+  const href = panel.match(new RegExp('href="(' + scheme + ':[^"]+)"'))?.[1]
+  assert.ok(href, `Missing ${scheme} request option`)
+  const url = new URL(href.replaceAll("&amp;", "&"))
+  assert.ok(url.pathname)
+  assert.match(url.searchParams.get("body"), /free Hunter diagnostic/i)
+}
+assert.doesNotMatch(panel, /href="\/hunter\/diagnostic"/)
+console.log("PASS: Hunter diagnostic request options")
