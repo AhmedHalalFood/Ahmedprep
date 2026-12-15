@@ -1,5 +1,6 @@
 "use client"
 
+import { PrivacyLink } from "@/components/forms/privacy-link"
 import { useRef, useState, type FormEvent, type ReactNode } from "react"
 import { CheckCircle2, Loader2 } from "lucide-react"
 import { BUSINESS } from "@/lib/business"
@@ -181,6 +182,7 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
 
   return (
     <form
+      method="post"
       noValidate
       onSubmit={submit}
       aria-labelledby="hunter-form-title"
@@ -373,6 +375,7 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
         </p>
       )}
 
+      <PrivacyLink />
       <button
         type="submit"
         disabled={busy}

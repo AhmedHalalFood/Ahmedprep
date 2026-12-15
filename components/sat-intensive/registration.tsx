@@ -1,5 +1,6 @@
 "use client"
 
+import { PrivacyLink } from "@/components/forms/privacy-link"
 import { useRef, useState, type FormEvent, type ReactNode } from "react"
 import { Loader2, MessageSquare, Phone } from "lucide-react"
 import { ADDRESS_LINE_1, ADDRESS_LINE_2, BUSINESS } from "@/lib/business"
@@ -134,6 +135,7 @@ export function Registration({
             <TuitionCalculator available={available} selected={selected} onSelect={selectDate} error={errors.firstClassDate} />
 
             <form
+              method="post"
               noValidate
               onSubmit={submit}
               aria-labelledby="reg-form-title"
@@ -213,6 +215,7 @@ export function Registration({
                 </p>
               )}
 
+              <PrivacyLink />
               <button
                 type="submit"
                 disabled={busy || !selected}

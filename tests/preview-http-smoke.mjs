@@ -94,3 +94,20 @@ assert.match(policyLink, /rel="noopener noreferrer"/)
 assert.doesNotMatch(form, /<label[^>]*>(?:(?!<\/label>)[\s\S])*href="\/hunter\/diagnostic\/privacy"/)
 assert.match(form, /I have read the Privacy Policy and consent/)
 assert.match(form, /parent or legal guardian/)
+
+const general = await request("/privacy")
+assert.equal(general.status, 200)
+const notice = await general.text()
+assert.match(notice, /AhmedPrep Privacy Policy/)
+assert.match(notice, /href="\/hunter\/diagnostic\/privacy"/)
+assert.match(form, /<footer[^>]*>[\s\S]*?href="\/privacy"/)
+for (const path of ["/hunter", "/enroll-2027", "/contact", "/referral", "/free-diagnostic"]) {
+  const page = await request(path)
+  assert.equal(page.status, 200)
+  const markup = await page.text()
+  const forms = markup.match(/<form\b[^>]*>[\s\S]*?<\/form>/g) ?? []
+  for (const entry of forms) {
+    assert.match(entry, /method="post"/i, path)
+    assert.match(entry, /href="\/privacy" target="_blank" rel="noopener noreferrer"/, path)
+  }
+}

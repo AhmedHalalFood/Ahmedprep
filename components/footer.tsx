@@ -1,3 +1,4 @@
+import { PrivacyLink } from "@/components/forms/privacy-link"
 import Image from "next/image"
 import Link from "next/link"
 import { ChevronRight, Mail, MapPin, Phone, Star } from "lucide-react"
@@ -132,6 +133,7 @@ export function Footer() {
         <div className="border-t border-footer-divider">
           <div className="container flex flex-col gap-1 py-3 text-xs text-subtle md:flex-row md:justify-between md:gap-6">
             <span className="shrink-0">© {new Date().getFullYear()} AhmedPrep. All rights reserved.</span>
+            <PrivacyLink />
             <span className="text-pretty md:text-right">{NOT_AFFILIATED_NOTE}</span>
           </div>
         </div>

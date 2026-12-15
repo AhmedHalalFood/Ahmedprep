@@ -1,5 +1,6 @@
 "use client"
 
+import { PrivacyLink } from "@/components/forms/privacy-link"
 import { useState } from "react"
 import { ArrowRight } from "lucide-react"
 import { Honeypot, RequiredNote, SelectField, SubmitButton, TextAreaField, TextField } from "@/components/forms/fields"
@@ -239,6 +240,7 @@ export function Enrollment2027Form({ preset = {}, selectionShownAbove = false }:
 
   return (
     <form
+      method="post"
       ref={formRef}
       onSubmit={submit}
       noValidate
@@ -406,6 +408,7 @@ export function Enrollment2027Form({ preset = {}, selectionShownAbove = false }:
         </p>
       )}
 
+      <PrivacyLink />
       <SubmitButton submitting={status === "submitting"}>
         {isWaitlist ? ENROLLMENT_ACTIONS.waitlist : ENROLLMENT_ACTIONS.request} <ArrowRight size={17} aria-hidden="true" />
       </SubmitButton>

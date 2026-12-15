@@ -97,7 +97,7 @@ export function evaluate(env) {
       line: "[db-check] env=preview branch=unknown result=FAIL reason=missing-or-invalid-VERCEL_GIT_COMMIT_REF status=UNVERIFIED",
     }
   }
-  const hunter = rawBranch === "codex/hunter-request-center"
+  const hunter = rawBranch === "codex/hunter-request-center" || rawBranch === "codex/site-privacy-notice"
   const pinned = rawBranch === PINNED_BRANCH || hunter
 
   const primary = inspectConnectionString(env.DATABASE_URL)

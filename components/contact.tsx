@@ -1,5 +1,6 @@
 "use client"
 
+import { PrivacyLink } from "@/components/forms/privacy-link"
 import { useEffect, useRef, useState } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { ADDRESS_LINE_1, ADDRESS_LINE_2 } from "@/lib/business"
@@ -164,6 +165,7 @@ export function Contact() {
           </div>
         ) : (
           <form
+            method="post"
             ref={formRef}
             onSubmit={submit}
             noValidate
@@ -228,6 +230,7 @@ export function Contact() {
               </p>
             )}
 
+            <PrivacyLink />
             <button
               type="submit"
               disabled={status === "submitting"}

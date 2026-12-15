@@ -173,3 +173,10 @@ test("Hunter request preview requires the authorized Neon target and rejects con
   assert.equal(check(url(EXPECTED_ENDPOINT, { query: "&host=other" })), 1)
   assert.equal(check(url(EXPECTED_ENDPOINT).replace("neon.tech", "example.org")), 1)
 })
+
+test("the site privacy preview has the same isolation guard as Hunter", () => {
+  const check = DATABASE_URL => evaluate(pinnedEnv({ VERCEL_GIT_COMMIT_REF: "codex/site-privacy-notice", DATABASE_URL }))
+  assert.equal(check(url(EXPECTED_ENDPOINT)).exitCode, 0)
+  assert.equal(check(undefined).exitCode, 1)
+  assert.equal(check(url(PRODUCTION_ENDPOINT)).exitCode, 1)
+})
