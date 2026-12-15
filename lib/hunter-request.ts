@@ -1,5 +1,5 @@
 export const received = "Thank you for requesting your free Hunter diagnostic assessment. AhmedPrep will contact you with assessment access instructions and the next steps."
-export const consent = "I am the student’s parent or guardian. I consent to AhmedPrep storing this information and contacting me about this request. I understand that submitting this form does not enroll my child or grant assessment access."
+export const consent = "I confirm that I am the student’s parent or legal guardian. I have read the Privacy Policy and consent to AhmedPrep collecting, storing and using the submitted information to process this diagnostic request and contact me about the assessment. I understand that the assessment is complimentary and that submitting this request does not confirm enrollment or automatically grant assessment access."
 export const grades = ["Kindergarten", ...Array.from({ length: 12 }, (_, i) => `Grade ${i + 1}`)]
 export const fields = {
   studentName: ["Student’s full name", 100],
