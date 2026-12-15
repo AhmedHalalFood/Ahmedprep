@@ -1,5 +1,6 @@
 "use client"
 
+import { PrivacyLink } from "@/components/forms/privacy-link"
 import { useState } from "react"
 import { ArrowRight } from "lucide-react"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -176,6 +177,7 @@ function ReserveSeatForm({ initialStartDate }: { initialStartDate?: string | nul
 
   return (
     <form
+      method="post"
       ref={formRef}
       onSubmit={submit}
       noValidate
@@ -221,6 +223,7 @@ function ReserveSeatForm({ initialStartDate }: { initialStartDate?: string | nul
         </p>
       )}
 
+      <PrivacyLink />
       <SubmitButton submitting={status === "submitting"}>
         Submit Enrollment Inquiry <ArrowRight size={17} aria-hidden="true" />
       </SubmitButton>

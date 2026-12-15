@@ -1,5 +1,6 @@
 "use client"
 
+import { PrivacyLink } from "@/components/forms/privacy-link"
 import { ArrowUpRight } from "lucide-react"
 import { Honeypot, ProgramRadios, RequiredNote, SubmitButton, TextAreaField, TextField } from "@/components/forms/fields"
 import { useLeadForm } from "@/components/forms/use-lead-form"
@@ -62,6 +63,7 @@ export function ReferralForm() {
 
   return (
     <form
+      method="post"
       ref={formRef}
       onSubmit={submit}
       noValidate
@@ -101,6 +103,7 @@ export function ReferralForm() {
         </p>
       )}
 
+      <PrivacyLink />
       <SubmitButton submitting={status === "submitting"}>
         Send Referral <ArrowUpRight size={17} aria-hidden="true" />
       </SubmitButton>

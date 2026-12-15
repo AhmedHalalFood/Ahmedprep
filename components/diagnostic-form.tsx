@@ -1,5 +1,6 @@
 "use client"
 
+import { PrivacyLink } from "@/components/forms/privacy-link"
 import { useRouter } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
 import { Honeypot, ProgramRadios, RequiredNote, SelectField, SubmitButton, TextAreaField, TextField } from "@/components/forms/fields"
@@ -93,6 +94,7 @@ export function DiagnosticForm({ defaultProgram = "", location }: { defaultProgr
 
   return (
     <form
+      method="post"
       ref={formRef}
       onSubmit={submit}
       noValidate
@@ -131,6 +133,7 @@ export function DiagnosticForm({ defaultProgram = "", location }: { defaultProgr
         </p>
       )}
 
+      <PrivacyLink />
       <SubmitButton submitting={status === "submitting"}>
         Book My Free Diagnostic <ArrowUpRight size={17} aria-hidden="true" />
       </SubmitButton>

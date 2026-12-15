@@ -1,5 +1,6 @@
 "use client"
 
+import { PrivacyLink } from "@/components/forms/privacy-link"
 import { ArrowUpRight, CheckCircle2 } from "lucide-react"
 import { Honeypot, RequiredNote, SelectField, SubmitButton, TextField } from "@/components/forms/fields"
 import { useLeadForm } from "@/components/forms/use-lead-form"
@@ -147,6 +148,7 @@ export function FreeClassRsvpForm({
 
   return (
     <form
+      method="post"
       ref={formRef}
       onSubmit={submit}
       noValidate
@@ -220,6 +222,7 @@ export function FreeClassRsvpForm({
         </p>
       )}
 
+      <PrivacyLink />
       <SubmitButton submitting={status === "submitting"}>
         Reserve My Free Seat <ArrowUpRight size={17} aria-hidden="true" />
       </SubmitButton>
