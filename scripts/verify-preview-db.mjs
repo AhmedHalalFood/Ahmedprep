@@ -97,7 +97,8 @@ export function evaluate(env) {
       line: "[db-check] env=preview branch=unknown result=FAIL reason=missing-or-invalid-VERCEL_GIT_COMMIT_REF status=UNVERIFIED",
     }
   }
-  const pinned = rawBranch === PINNED_BRANCH
+  const hunter = rawBranch === "codex/hunter-request-center"
+  const pinned = rawBranch === PINNED_BRANCH || hunter
 
   const primary = inspectConnectionString(env.DATABASE_URL)
   const fallbacks = [
@@ -126,6 +127,12 @@ export function evaluate(env) {
     fallbacks.some(({ result }) => result.status === "ok" && result.id === PRODUCTION_ENDPOINT)
   if (touchesProduction) reasons.push("production-endpoint")
 
+  if (hunter && primary.status === "ok") {
+    const url = new URL(env.DATABASE_URL)
+    if (!/^ep-quiet-breeze-b8qi4eg2(-pooler)?\.[a-z0-9.-]+\.neon\.tech$/.test(url.hostname) || url.searchParams.has("options")) {
+      reasons.push("unsupported-hunter-connection")
+    }
+  }
   if (pinned) {
     if (primary.status !== "ok") {
       reasons.push(`DATABASE_URL-${primary.status}`)

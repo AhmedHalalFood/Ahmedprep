@@ -12,7 +12,7 @@ import { activeTermIds } from "@/lib/program-retirement"
 
 export function MobileCtaBar({ showIntensive }: { showIntensive: boolean }) {
   const pathname = usePathname()
-  const isHunter = pathname === "/hunter"
+  const isHunter = pathname === "/hunter" || pathname === "/hunter/diagnostic" || pathname === "/hunter/diagnostic/assessment"
   const showEnrollment = isHunter || activeTermIds().length > 0
   const [formVisible, setFormVisible] = useState(false)
 
