@@ -1,10 +1,11 @@
 import { diagnosticAccess } from "./diagnostic/access"
+import heroActions from "./hero-actions.module.css"
 import { SOURCES } from "@/lib/official-sources"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { HUNTER_CHALLENGE_PATH } from "@/lib/hunter-weekly-challenge"
 import { getPublishedHunterEditions } from "@/lib/hunter-weekly-challenge-editions"
-import { ArrowUpRight, BookOpen, MessageSquare, PenLine, Target } from "lucide-react"
+import { ArrowUpRight, BookOpen, Mail, MessageSquare, PenLine, Phone, Target } from "lucide-react"
 import { Breadcrumbs, JsonLd } from "@/components/landing/primitives"
 import { TrackedLink } from "@/components/tracked-link"
 import { EVENTS } from "@/lib/analytics"
@@ -79,36 +80,38 @@ export default async function HunterPage() {
           {phase1Open && (
             <p className="mt-2 font-bold text-gold">Winter Intensive · Dec 26–31, 2026 · {usd(P.phase1)}</p>
           )}
-          <div className="mt-3 flex flex-wrap items-center gap-2">
+          <div className={heroActions.primaryActions}>
             {(phase1Open || openExamDates.length > 0) && (
               <TrackedLink href="#enroll" event={EVENTS.hunterEnrollClick} eventProps={{ location: "hunter_hero", cta: "enroll" }} className="button button-gold min-h-11">
                 Request Hunter Enrollment <ArrowUpRight size={16} aria-hidden="true" />
               </TrackedLink>
             )}
-            <TrackedLink href={BUSINESS.phoneHref} event={EVENTS.phoneClick} eventProps={{ location: "hunter_hero" }} className="button button-outline min-h-11">
-              Call {BUSINESS.phoneDisplay}
-            </TrackedLink>
-            <TrackedLink href={BUSINESS.smsHref} event={EVENTS.textClick} eventProps={{ location: "hunter_hero" }} className="button button-outline min-h-11">
-              Text us <MessageSquare size={16} aria-hidden="true" />
+            <TrackedLink href="/hunter/diagnostic" event={EVENTS.diagnosticCtaClick}
+              eventProps={{ location: "hunter_hero" }} className={`button min-h-11 ${heroActions.secondary}`}>
+              Request a Free Hunter Diagnostic
             </TrackedLink>
           </div>
-          <div className="flex flex-wrap gap-x-5 text-sm font-bold">
-            <TrackedLink href="/hunter/diagnostic" event={EVENTS.diagnosticCtaClick}
-              eventProps={{ location: "hunter_hero" }} className="button button-gold min-h-11">
-              Request a Free Hunter Diagnostic
+          <div className={heroActions.contactActions}>
+            <TrackedLink href={BUSINESS.phoneHref} event={EVENTS.phoneClick} eventProps={{ location: "hunter_hero" }} className={heroActions.contactLink}>
+              <Phone size={16} aria-hidden="true" /> Call {BUSINESS.phoneDisplay}
+            </TrackedLink>
+            <TrackedLink href={BUSINESS.smsHref} event={EVENTS.textClick} eventProps={{ location: "hunter_hero" }} className={heroActions.contactLink}>
+              <MessageSquare size={16} aria-hidden="true" /> Text us
             </TrackedLink>
             <TrackedLink href={`mailto:${BUSINESS.email}?subject=Free%20Hunter%20Diagnostic&body=${diagnosticBody}`}
               event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_hero", cta: "email" }}
-              className="inline-flex min-h-11 items-center underline underline-offset-4">
-              Email {BUSINESS.email}
+              className={heroActions.contactLink}>
+              <Mail size={16} aria-hidden="true" /> Email {BUSINESS.email}
             </TrackedLink>
+          </div>
+          <div className={heroActions.resourceActions}>
+            <Link href={HUNTER_CHALLENGE_PATH} className={heroActions.resourceLink}>Free Weekly Hunter Challenge</Link>
             {diagnosticVisible && (
               <TrackedLink href="/hunter/diagnostic/assessment" event={EVENTS.diagnosticCtaClick} eventProps={{ location: "hunter_quiz" }}
-                className="inline-flex min-h-11 items-center underline underline-offset-4">
+                className={heroActions.resourceLink}>
                 Take the short preliminary Hunter diagnostic
               </TrackedLink>
             )}
-            <Link href={HUNTER_CHALLENGE_PATH} className="inline-flex min-h-11 items-center underline underline-offset-4">Free Weekly Hunter Challenge</Link>
           </div>
           <div className="mt-4 grid items-stretch gap-3 md:grid-cols-2">
             <article className="flex min-w-0 flex-col rounded-lg border border-white/25 bg-white/5 p-4">

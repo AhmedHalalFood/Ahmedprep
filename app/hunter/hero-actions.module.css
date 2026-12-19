@@ -1,0 +1,82 @@
+.primaryActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.primaryActions :global(.button) {
+  min-height: 48px;
+  max-width: 100%;
+  text-align: center;
+}
+
+.primaryActions .secondary {
+  background: transparent;
+  border-color: #fff;
+  color: #fff;
+}
+
+.primaryActions .secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.contactActions,
+.resourceActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 24px;
+  row-gap: 0;
+}
+
+.contactActions {
+  margin-top: 8px;
+}
+
+.contactLink,
+.resourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  max-width: 100%;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+
+.contactLink,
+.contactLink:hover {
+  color: #fff;
+}
+
+.contactLink svg {
+  flex-shrink: 0;
+}
+
+.resourceLink,
+.resourceLink:hover {
+  color: var(--gold);
+}
+
+.primaryActions a:focus-visible,
+.contactLink:focus-visible,
+.resourceLink:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .primaryActions {
+    flex-direction: column;
+  }
+
+  .primaryActions :global(.button) {
+    width: 100%;
+  }
+}
