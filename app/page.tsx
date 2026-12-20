@@ -1,4 +1,3 @@
-import { HUNTER_PRICES, isHunterEnrollmentOpen, usd } from "@/lib/hunter-inquiry"
 import type { Metadata } from "next"
 import { connection } from "next/server"
 import { isTermActive } from "@/lib/program-retirement"
@@ -37,19 +36,6 @@ export default async function Home() {
   const showIntensive = await intensiveSitewidePromoActive()
   return (
     <>
-      {isHunterEnrollmentOpen() && (
-        <aside aria-label="Hunter Winter Intensive" className="bg-navy text-white">
-          <div className="container flex flex-wrap items-center justify-between gap-3 py-4">
-            <div>
-              <h2 className="text-xl font-bold text-white">Hunter Winter Intensive</h2>
-              <p className="text-sm">Dec 26–31, 2026 · 18 hours live online · {usd(HUNTER_PRICES.phase1)}</p>
-            </div>
-            <TrackedLink href="/hunter" event={EVENTS.hunterPromoClick} eventProps={{ location: "home_announcement" }} className="button button-gold min-h-11">
-              View details &amp; enroll <ArrowUpRight size={16} aria-hidden="true" />
-            </TrackedLink>
-          </div>
-        </aside>
-      )}
       {isTermActive("winter") && <Winter2027Promo />}
 
       <HunterPromo />
