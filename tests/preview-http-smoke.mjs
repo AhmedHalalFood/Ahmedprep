@@ -36,6 +36,15 @@ for (const [path, expected] of [
   assert.equal(res.status, 200, `Preview page ${path} unavailable`)
   const html = await res.text()
   assert.ok(html.includes(expected), `Expected page content missing for ${path}`)
+  if (path === "/") {
+    // Keep the Winter hero first and the complete Hunter promotion directly below it.
+    const hunterPromos = [...html.matchAll(/<aside\b[^>]*aria-label="Hunter College High School Final Intensive"/g)]
+    assert.equal(hunterPromos.length, 1, "Expected exactly one dedicated Hunter homepage promotion")
+    assert.doesNotMatch(html, /<aside\b[^>]*aria-label="Hunter Winter Intensive"/, "Duplicate top announcement must stay removed")
+    const winterHero = html.indexOf('aria-labelledby="winter-2027-promo-title"')
+    if (winterHero !== -1) assert.ok(winterHero < hunterPromos[0].index, "Winter hero must precede Hunter")
+    assert.match(html, /Explore Hunter Prep/)
+  }
 }
 
 // Neither test can reach saveAndDeliverLead(), Neon, or Resend.
