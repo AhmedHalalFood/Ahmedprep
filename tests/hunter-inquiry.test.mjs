@@ -15,6 +15,8 @@ import {
   hunterPayload,
   hunterQuote,
   isHunterEnrollmentOpen,
+  remainingHunterSessions,
+  hunterPhase1Tuition,
   isHunterInquiryOpen,
   isMockExamOpen,
   validateHunterInquiry,
@@ -40,18 +42,18 @@ const DEC_8 = new Date("2026-12-08T15:00:00Z")
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8")
 
 test("approved tuition: $695 Phase 1, $100 verified Phase 1 mock, $249 standalone mock; eight dates Jan 2–24", () => {
-  assert.deepEqual({ ...HUNTER_PRICES }, { phase1: 695, mockWithPhase1: 100, mockStandalone: 249 })
+  assert.deepEqual({ ...HUNTER_PRICES }, { phase1: 695, mockWithPhase1: 100, mockStandalone: 249, mockBundle: 199, mockBundleMinimum: 3 })
   assert.deepEqual(ALL_DATES, ["2027-01-02", "2027-01-03", "2027-01-09", "2027-01-10", "2027-01-16", "2027-01-17", "2027-01-23", "2027-01-24"])
   const sources = ["../lib/hunter-inquiry.ts", "../app/hunter/page.tsx", "../components/landing/hunter-promo.tsx", "../components/landing/hunter-enrollment-form.tsx"]
   for (const src of sources) assert.doesNotMatch(read(src), /\$795|Phase 2[^\n]*\$6\d\d/, src)
 })
 
 test("server quote covers every combination and is provisional whenever $100 is quoted", () => {
-  const q = (phase1, mockExams, phase1Status = "") => hunterQuote({ phase1: phase1 ? "true" : "", mockExams, phase1Status })
+  const q = (phase1, mockExams, phase1Status = "") => hunterQuote({ phase1: phase1 ? "true" : "", mockExams, phase1Status }, DEC_8)
   assert.deepEqual([q(true, []).total, q(true, []).requiresVerification], [695, false])
   assert.deepEqual([q(true, ALL_DATES).total, q(true, ALL_DATES).examRate, q(true, ALL_DATES).requiresVerification], [1495, 100, true])
-  assert.equal(q(true, ALL_DATES).standaloneFallbackTotal, 695 + 249 * 8)
-  assert.deepEqual([q(false, ALL_DATES, "standalone").total, q(false, ALL_DATES, "standalone").requiresVerification], [1992, false])
+  assert.equal(q(true, ALL_DATES).standaloneFallbackTotal, 695 + 199 * 8)
+  assert.deepEqual([q(false, ALL_DATES, "standalone").total, q(false, ALL_DATES, "standalone").requiresVerification], [1592, false])
   assert.deepEqual([q(false, ALL_DATES, "existing").total, q(false, ALL_DATES, "existing").requiresVerification], [800, true])
   assert.equal(q(false, ALL_DATES.slice(0, 2), "existing").rateBasis, "phase1-existing")
   assert.equal(q(false, ["2027-01-02"], "standalone").total, 249)
@@ -61,9 +63,9 @@ test("server quote covers every combination and is provisional whenever $100 is 
 
 test("client-sent amounts are ignored: route stores only the server-computed quote", () => {
   const route = read("../app/api/hunter-inquiry/route.ts")
-  assert.match(route, /payload: hunterPayload\(input\)/)
+  assert.match(route, /payload: hunterPayload\(input, now\)/)
   assert.doesNotMatch(route, /body\.(total|price|quote|examRate)/)
-  const p = hunterPayload({ ...valid, mockExams: ["2027-01-09", "2027-01-02"] })
+  const p = hunterPayload({ ...valid, mockExams: ["2027-01-09", "2027-01-02"] }, DEC_8)
   assert.equal(p.mockExams, "2027-01-02,2027-01-09")
   assert.equal(p.quoteTotal, "895")
   assert.equal(p.quoteStatus, "provisional-pending-verification")
@@ -80,14 +82,14 @@ test("program and Phase 1 status selection rules", () => {
   assert.ok(validateHunterInquiry({ ...valid, mockExams: ["2027-01-02", "2027-01-02"] }, DEC_8).mockExams, "duplicate date")
 })
 
-test("each mock exam closes at 12:00 AM Eastern on its date; Phase 1 closes Dec 26", () => {
+test("each mock exam closes at 12:00 AM Eastern on its date; Phase 1 stays open through its final session", () => {
   assert.equal(isMockExamOpen("2027-01-02", new Date("2027-01-02T04:59:59Z")), true) // 11:59:59 PM ET Jan 1
   assert.equal(isMockExamOpen("2027-01-02", new Date("2027-01-02T05:00:00Z")), false)
   assert.equal(availableMockExams(new Date("2027-01-10T12:00:00Z")).length, 4)
   const jan3 = new Date("2027-01-03T12:00:00Z")
   assert.ok(validateHunterInquiry({ ...valid, phase1: "", mockExams: ["2027-01-02"], phase1Status: "standalone" }, jan3).mockExams)
   assert.deepEqual(validateHunterInquiry({ ...valid, phase1: "", mockExams: ["2027-01-09"], phase1Status: "existing" }, jan3), {})
-  assert.ok(validateHunterInquiry(valid, jan3).phase1, "Phase 1 closed after Dec 26")
+  assert.ok(validateHunterInquiry(valid, jan3).phase1, "Phase 1 closed after Dec 31")
   assert.equal(isHunterInquiryOpen(new Date("2027-01-24T04:59:59Z")), true)
   assert.equal(isHunterInquiryOpen(new Date("2027-01-24T05:00:00Z")), false)
 })
@@ -122,10 +124,12 @@ test("acknowledgment is required", () => {
   assert.ok(validateHunterInquiry({ ...valid, acknowledged: "false" }).acknowledged)
 })
 
-test("enrollment closes at midnight Eastern on December 26, 2026", () => {
+test("Phase 1 rolling enrollment closes at the final session start", () => {
   assert.equal(isHunterEnrollmentOpen(new Date("2026-12-08T15:00:00Z")), true)
   assert.equal(isHunterEnrollmentOpen(new Date("2026-12-26T04:59:59Z")), true) // 11:59:59 PM ET Dec 25
-  assert.equal(isHunterEnrollmentOpen(new Date("2026-12-26T05:00:00Z")), false) // 12:00 AM ET Dec 26
+  assert.equal(isHunterEnrollmentOpen(new Date("2026-12-26T05:00:00Z")), true)
+  assert.equal(isHunterEnrollmentOpen(new Date("2026-12-31T14:59:59Z")), true)
+  assert.equal(isHunterEnrollmentOpen(new Date("2026-12-31T15:00:00Z")), false)
   assert.equal(isHunterEnrollmentOpen(new Date("2027-01-15T12:00:00Z")), false)
   assert.match(read("../app/api/hunter-inquiry/route.ts"), /if \(!isHunterInquiryOpen\(now\)\)[\s\S]*fail\(410[\s\S]*validateHunterInquiry\(input, now\)/)
 })
@@ -153,11 +157,11 @@ test("route reuses the contact lead pipeline with Hunter identifiers and leaves 
 })
 
 test("admin rows include every field, selections, quote basis, verification action and status", () => {
-  const rowsText = (input) => hunterAdminRows(input).map(([k, v]) => `${k}: ${v}`).join("\n")
+  const rowsText = (input) => hunterAdminRows(input, DEC_8).map(([k, v]) => `${k}: ${v}`).join("\n")
   const text = rowsText({ ...valid, comments: "Question here", mockExams: ["2027-01-02", "2027-01-24"] })
   for (const needle of ["Sample Student", "Grade 6", "Sample Parent", "parent@example.com", "(347) 555-0100", "Question here",
-    "December 26–31, 2026", "$695", "Saturday, January 2, 2027", "Sunday, January 24, 2027", "2 × $100", "Provisional quote: $895",
-    "If Phase 1 is not verified: $1,193", "must verify confirmed, fully paid Phase 1 enrollment", "Inquiry only", "no discount authorized"]) {
+    "2026-12-26", "$695", "Saturday, January 2, 2027", "Sunday, January 24, 2027", "2 × $100", "Provisional quote: $895",
+    "If Phase 1 is not verified: $1,193", "must verify confirmed, fully paid original $695 Phase 1 enrollment", "Inquiry only", "no discount authorized"]) {
     assert.ok(text.includes(needle), needle)
   }
   const existing = rowsText({ ...valid, phase1: "", mockExams: ["2027-01-09"], phase1Status: "existing" })
@@ -170,13 +174,13 @@ test("admin rows include every field, selections, quote basis, verification acti
 })
 
 test("parent acknowledgment is personalized, provisional, and never confirms a seat or discount", () => {
-  const c = buildHunterConfirmation({ ...valid, mockExams: ALL_DATES })
+  const c = buildHunterConfirmation({ ...valid, mockExams: ALL_DATES }, DEC_8)
   assert.equal(c.subject, "AhmedPrep | Hunter Enrollment Inquiry Received")
   assert.equal(c.branding, "hunter")
   const body = c.paragraphs.join("\n")
-  for (const needle of ["Dear Sample Parent", "Sample Student", "December 26–31, 2026", "10 AM–1 PM Eastern", "$695",
+  for (const needle of ["Dear Sample Parent", "Sample Student", "2026-12-26", "10 AM–1 PM Eastern", "$695",
     "8 × $100 = $800", "Saturday, January 2, 2027", "available by 9 AM Eastern", "start no later than 1 PM Eastern", "allow the full three hours for completion", "GradeCam will not allow you to stop the clock", "one sitting", "Submit your completed test by 4 PM Eastern", "7–8 PM Eastern", "Provisional tuition quote: $1,495",
-    "conditional until AhmedPrep confirms fully paid Phase 1 enrollment", "$249 per examination applies ($2,687)",
+    "conditional until AhmedPrep confirms fully paid original $695 Phase 1 enrollment", "$199 per examination applies ($2,287)",
     "provisional until approved by AhmedPrep", "does not reserve or confirm a seat",
     "Warm regards,\nTariq Ahmed\nFounder & Instructor, AhmedPrep\n(347) 479-5020"]) {
     assert.ok(body.includes(needle), needle)
@@ -207,8 +211,8 @@ async function runDelivery({ env = "production", failAt = 0, persisted = true } 
       heading: "New Hunter Enrollment Inquiry",
       subject: "New Hunter Enrollment Inquiry",
       replyTo: valid.parentEmail,
-      rows: hunterAdminRows(valid),
-      confirmation: buildHunterConfirmation(valid),
+      rows: hunterAdminRows(valid, DEC_8),
+      confirmation: buildHunterConfirmation(valid, DEC_8),
       persisted: persisted ? { label: "lead_submissions #1" } : undefined,
       onDelivery: async (e) => { events.push(e) },
     })
@@ -307,4 +311,24 @@ test("the sticky shortcut targets the Hunter form on the Hunter landing and diag
   assert.ok(bar.includes('pathname === "/hunter/diagnostic"'))
   assert.match(bar, /href=\{isHunter \? "\/hunter#enroll" : showEnrollment \? ENROLLMENT_2027.requestHref : "\/free-diagnostic"\}/)
   assert.match(read("../components/landing/hunter-enrollment-form.tsx"), /<section id="enroll"/)
+})
+
+
+test("rolling tuition, time boundaries and standalone volume incentive", () => {
+  assert.deepEqual([6, 5, 4, 3, 2, 1, 0].map(hunterPhase1Tuition), [695, 579, 463, 348, 232, 116, 0])
+  const before = new Date("2026-12-26T14:59:59Z")
+  const after = new Date("2026-12-26T15:00:00Z")
+  assert.equal(remainingHunterSessions(before).length, 6)
+  assert.equal(remainingHunterSessions(after).length, 5)
+  assert.deepEqual(validateHunterInquiry(valid, after), {})
+  const late = hunterQuote({ ...valid, mockExams: ALL_DATES.slice(0, 3) }, after)
+  assert.deepEqual([late.phase1Tuition, late.examRate, late.total, late.requiresVerification], [579, 199, 1176, false])
+  const solo = (n, status = "standalone") => hunterQuote({ ...valid, phase1: "", phase1Status: status, mockExams: ALL_DATES.slice(0, n) }, after)
+  assert.equal(solo(2).total, 498)
+  assert.equal(solo(3).total, 597)
+  assert.equal(solo(3, "existing").total, 300)
+  assert.equal(solo(3, "existing").standaloneFallbackTotal, 597)
+  assert.equal(hunterPayload({ ...valid, mockExams: ALL_DATES.slice(0, 3) }, after).quoteTotal, "1176")
+  assert.match(buildHunterConfirmation({ ...valid, mockExams: ALL_DATES.slice(0, 3) }, after).paragraphs.join("\n"), /5 remaining sessions/)
+  assert.match(hunterAdminRows({ ...valid, mockExams: ALL_DATES.slice(0, 3) }, after).map((r) => r.join(": ")).join("\n"), /Provisional quote: \$1,176/)
 })
