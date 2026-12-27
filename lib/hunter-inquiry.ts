@@ -14,7 +14,7 @@ export const HUNTER_SUBJECTS = "Reading comprehension, no-calculator Mathematics
 export const HUNTER_OFFICIAL_EXAM = "January 27, 2027"
 
 /** Approved tuition (owner correction). Every quote is computed from these on the server. */
-export const HUNTER_PRICES = { phase1: 695, mockWithPhase1: 100, mockStandalone: 249 } as const
+export const HUNTER_PRICES = { phase1: 695, mockWithPhase1: 100, mockStandalone: 249, mockBundle: 199, mockBundleMinimum: 3 } as const
 
 export const HUNTER_PHASE2_NAME = "AhmedPrep Hunter Phase 2 Mock Examinations"
 export const HUNTER_MOCK_DAY = {
@@ -50,9 +50,16 @@ export const HUNTER_STATUS =
 export const HUNTER_ACKNOWLEDGMENT =
   "I understand that this inquiry does not reserve a seat, confirm enrollment or authorize a discount, and that any quoted tuition is provisional until approved by AhmedPrep."
 
-/** Phase 1 inquiries close at 12:00 AM Eastern on December 26, 2026 (same cutoff as the homepage badge). */
-export const HUNTER_CLOSES_ON = "2026-12-26"
-export const isHunterEnrollmentOpen = (now: Date = new Date()) => nyCalendarDate(now) < HUNTER_CLOSES_ON
+/** A Phase 1 session may be requested until its 10 AM Eastern start (15:00 UTC in December).
+ * Late enrollment covers only remaining full sessions. */
+export const HUNTER_PHASE1_DATES = ["2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"] as const
+export const remainingHunterSessions = (now: Date = new Date()) =>
+  HUNTER_PHASE1_DATES.filter((date) => now.getTime() < Date.parse(date + "T15:00:00Z"))
+export const hunterPhase1Tuition = (count: number) =>
+  Math.round(HUNTER_PRICES.phase1 * count / HUNTER_PHASE1_DATES.length)
+export const hunterStandaloneRate = (count: number) =>
+  count >= HUNTER_PRICES.mockBundleMinimum ? HUNTER_PRICES.mockBundle : HUNTER_PRICES.mockStandalone
+export const isHunterEnrollmentOpen = (now: Date = new Date()) => remainingHunterSessions(now).length > 0
 
 /** Each mock examination closes at 12:00 AM Eastern at the beginning of its examination date. */
 export const isMockExamOpen = (date: string, now: Date = new Date()) => nyCalendarDate(now) < date
@@ -90,7 +97,7 @@ export function validateHunterInquiry(input: HunterInquiryInput, now: Date = new
   const known = new Set<string>(HUNTER_MOCK_EXAMS.map((e) => e.date))
 
   if (!wantsPhase1 && input.mockExams.length === 0) errors.phase1 = "Select Phase 1, at least one mock examination, or both."
-  else if (wantsPhase1 && !isHunterEnrollmentOpen(now)) errors.phase1 = "Phase 1 registration closed on December 26, 2026."
+  else if (wantsPhase1 && !isHunterEnrollmentOpen(now)) errors.phase1 = "Phase 1 registration has closed; no upcoming sessions remain."
 
   if (input.mockExams.length > HUNTER_MOCK_EXAMS.length || new Set(input.mockExams).size !== input.mockExams.length) {
     errors.mockExams = "Select each mock examination date only once."
@@ -117,10 +124,12 @@ export function validateHunterInquiry(input: HunterInquiryInput, now: Date = new
   return errors
 }
 
-export type HunterRateBasis = "none" | "phase1-same-form" | "phase1-existing" | "standalone"
+export type HunterRateBasis = "none" | "phase1-same-form" | "phase1-existing" | "standalone" | "standalone-bundle"
 export type HunterQuote = {
   phase1: boolean
   phase1Tuition: number
+  phase1Sessions: number
+  phase1Dates: string[]
   examCount: number
   examRate: number
   rateBasis: HunterRateBasis
@@ -128,29 +137,37 @@ export type HunterQuote = {
   total: number
   /** True whenever the $100 Phase 1 rate is quoted: it is conditional until AhmedPrep verifies Phase 1 enrollment. */
   requiresVerification: boolean
-  /** Total if Phase 1 eligibility is not verified (mock exams at the standalone rate). */
+  /** Total if Phase 1 eligibility is not verified (mock exams at the applicable standalone rate). */
   standaloneFallbackTotal: number
+  standaloneRate: number
 }
 
 /** Authoritative pricing. The server ignores any client-supplied amounts and recomputes from selections. */
-export function hunterQuote(input: Pick<HunterInquiryInput, "phase1" | "mockExams" | "phase1Status">): HunterQuote {
+export function hunterQuote(input: Pick<HunterInquiryInput, "phase1" | "mockExams" | "phase1Status">, now: Date = new Date()): HunterQuote {
   const phase1 = input.phase1 === "true"
+  const phase1Dates = phase1 ? remainingHunterSessions(now) : []
+  const phase1Sessions = phase1Dates.length
   const examCount = input.mockExams.length
+  const standaloneRate = hunterStandaloneRate(examCount)
+  const standaloneBasis = examCount >= HUNTER_PRICES.mockBundleMinimum ? "standalone-bundle" : "standalone"
   const rateBasis: HunterRateBasis =
-    examCount === 0 ? "none" : phase1 ? "phase1-same-form" : input.phase1Status === "existing" ? "phase1-existing" : "standalone"
-  const examRate = rateBasis === "none" ? 0 : rateBasis === "standalone" ? HUNTER_PRICES.mockStandalone : HUNTER_PRICES.mockWithPhase1
-  const phase1Tuition = phase1 ? HUNTER_PRICES.phase1 : 0
+    examCount === 0 ? "none" : phase1 && phase1Sessions === HUNTER_PHASE1_DATES.length ? "phase1-same-form" : !phase1 && input.phase1Status === "existing" ? "phase1-existing" : standaloneBasis
+  const examRate = rateBasis === "none" ? 0 : rateBasis === "standalone" || rateBasis === "standalone-bundle" ? standaloneRate : HUNTER_PRICES.mockWithPhase1
+  const phase1Tuition = hunterPhase1Tuition(phase1Sessions)
   const mockTotal = examRate * examCount
   return {
     phase1,
     phase1Tuition,
+    phase1Sessions,
+    phase1Dates,
     examCount,
     examRate,
     rateBasis,
     mockTotal,
     total: phase1Tuition + mockTotal,
     requiresVerification: rateBasis === "phase1-same-form" || rateBasis === "phase1-existing",
-    standaloneFallbackTotal: phase1Tuition + HUNTER_PRICES.mockStandalone * examCount,
+    standaloneFallbackTotal: phase1Tuition + standaloneRate * examCount,
+    standaloneRate,
   }
 }
 
@@ -158,9 +175,10 @@ export const usd = (n: number) => `$${n.toLocaleString("en-US")}`
 
 const RATE_BASIS_TEXT: Record<HunterRateBasis, string> = {
   none: "No mock examinations selected",
-  "phase1-same-form": `${usd(HUNTER_PRICES.mockWithPhase1)} per examination, provisional: Phase 1 requested on this form. Conditional on confirmed, fully paid Phase 1 enrollment.`,
-  "phase1-existing": `${usd(HUNTER_PRICES.mockWithPhase1)} per examination, provisional: family states existing Phase 1 enrollment. Not verified; requires confirmation of fully paid Phase 1 enrollment.`,
+  "phase1-same-form": `${usd(HUNTER_PRICES.mockWithPhase1)} per examination, provisional: Phase 1 requested on this form. Conditional on confirmed, fully paid original $695 Phase 1 enrollment.`,
+  "phase1-existing": `${usd(HUNTER_PRICES.mockWithPhase1)} per examination, provisional: family states existing Phase 1 enrollment. Not verified; requires confirmation of fully paid original $695 Phase 1 enrollment.`,
   standalone: `${usd(HUNTER_PRICES.mockStandalone)} per examination (standalone)`,
+  "standalone-bundle": `${usd(HUNTER_PRICES.mockBundle)} per examination (three or more standalone exams requested together)`,
 }
 export const hunterRateBasisText = (basis: HunterRateBasis) => RATE_BASIS_TEXT[basis]
 
@@ -171,8 +189,8 @@ export const mockExamLabels = (dates: string[]) =>
  * Database payload: selections plus the server-computed quote, flattened to strings because the shared
  * lead_submissions pipeline (payload jsonb + idempotency key) stores Record<string, string>.
  */
-export function hunterPayload(input: HunterInquiryInput): Record<string, string> {
-  const q = hunterQuote(input)
+export function hunterPayload(input: HunterInquiryInput, now: Date = new Date()): Record<string, string> {
+  const q = hunterQuote(input, now)
   return {
     source: HUNTER_SOURCE,
     program: HUNTER_PROGRAM,
@@ -188,6 +206,8 @@ export function hunterPayload(input: HunterInquiryInput): Record<string, string>
     phase1Status: q.phase1 ? "same-form" : input.phase1Status,
     quoteCurrency: "USD",
     quotePhase1Tuition: String(q.phase1Tuition),
+    quotePhase1Sessions: String(q.phase1Sessions),
+    quotePhase1Dates: q.phase1Dates.join(","),
     quoteExamCount: String(q.examCount),
     quoteExamRate: String(q.examRate),
     quoteRateBasis: q.rateBasis,
@@ -198,8 +218,8 @@ export function hunterPayload(input: HunterInquiryInput): Record<string, string>
   }
 }
 
-export function hunterAdminRows(input: HunterInquiryInput): [string, string][] {
-  const q = hunterQuote(input)
+export function hunterAdminRows(input: HunterInquiryInput, now: Date = new Date()): [string, string][] {
+  const q = hunterQuote(input, now)
   const exams = mockExamLabels(input.mockExams)
   const rows: [string, string][] = [
     ["Student name", input.studentName],
@@ -209,7 +229,7 @@ export function hunterAdminRows(input: HunterInquiryInput): [string, string][] {
     ["Parent phone", input.parentPhone],
     ["Questions or comments", input.comments || "None"],
     ["Acknowledgment", "Confirmed: an inquiry does not reserve a seat, confirm enrollment or authorize a discount"],
-    ["Phase 1 Winter Break Final Intensive", q.phase1 ? `Requested · ${usd(HUNTER_PRICES.phase1)} · ${HUNTER_DATES} · ${HUNTER_TIME}` : "Not requested"],
+    ["Phase 1 Winter Break Final Intensive", q.phase1 ? `Requested · ${usd(q.phase1Tuition)} · ${q.phase1Sessions} remaining sessions (${q.phase1Dates.join(", ")}) · ${HUNTER_TIME}` : "Not requested"],
     ["Phase 2 mock examinations", exams.length ? `${exams.length} selected:\n${exams.join("\n")}` : "None selected"],
   ]
   if (q.examCount) {
@@ -222,8 +242,8 @@ export function hunterAdminRows(input: HunterInquiryInput): [string, string][] {
   rows.push(["Provisional quote", usd(q.total)])
   if (q.requiresVerification) {
     rows.push(
-      ["If Phase 1 is not verified", `${usd(q.standaloneFallbackTotal)} (mock examinations at ${usd(HUNTER_PRICES.mockStandalone)} each)`],
-      ["Action required", "Tariq Ahmed must verify confirmed, fully paid Phase 1 enrollment before approving the $100 rate."],
+      ["If Phase 1 is not verified", `${usd(q.standaloneFallbackTotal)} (mock examinations at ${usd(q.standaloneRate)} each)`],
+      ["Action required", "Tariq Ahmed must verify confirmed, fully paid original $695 Phase 1 enrollment before approving the $100 rate."],
     )
   }
   rows.push(["Status", HUNTER_STATUS])
@@ -231,13 +251,13 @@ export function hunterAdminRows(input: HunterInquiryInput): [string, string][] {
 }
 
 /** Parent acknowledgment, using the approved institutional letterhead with Hunter-specific wording and footer. */
-export function buildHunterConfirmation(input: HunterInquiryInput): Confirmation {
-  const q = hunterQuote(input)
+export function buildHunterConfirmation(input: HunterInquiryInput, now: Date = new Date()): Confirmation {
+  const q = hunterQuote(input, now)
   const exams = mockExamLabels(input.mockExams)
   const lines: string[] = []
   if (q.phase1) {
     lines.push(
-      `Phase 1 · Winter Break Final Intensive: ${usd(HUNTER_PRICES.phase1)}\n${HUNTER_DATES} · ${HUNTER_TIME}\n${HUNTER_FORMAT} · ${HUNTER_HOURS}\n${HUNTER_SUBJECTS}`,
+      `Phase 1 · Winter Break Final Intensive: ${usd(q.phase1Tuition)}\n${q.phase1Sessions} remaining sessions (${q.phase1Dates.join(", ")}) · ${HUNTER_TIME}\n${HUNTER_FORMAT} · ${q.phase1Sessions * 3} instructional hours\n${HUNTER_SUBJECTS}`,
     )
   }
   if (q.examCount) {
@@ -249,7 +269,7 @@ export function buildHunterConfirmation(input: HunterInquiryInput): Confirmation
 
   const conditions = [
     q.requiresVerification
-      ? `The ${usd(HUNTER_PRICES.mockWithPhase1)} mock examination rate is for verified Phase 1 students and is conditional until AhmedPrep confirms fully paid Phase 1 enrollment. If Phase 1 enrollment cannot be verified, the standalone rate of ${usd(HUNTER_PRICES.mockStandalone)} per examination applies (${usd(q.standaloneFallbackTotal)}).`
+      ? `The ${usd(HUNTER_PRICES.mockWithPhase1)} mock examination rate is for verified Phase 1 students and is conditional until AhmedPrep confirms fully paid original $695 Phase 1 enrollment. If Phase 1 enrollment cannot be verified, the standalone rate of ${usd(q.standaloneRate)} per examination applies (${usd(q.standaloneFallbackTotal)}).`
       : "",
     "This quote is provisional until approved by AhmedPrep. Your inquiry does not reserve or confirm a seat, and no payment is due until we speak.",
   ].filter(Boolean)
