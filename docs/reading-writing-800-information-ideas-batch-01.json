@@ -1,0 +1,562 @@
+{
+  "title": "AhmedPrep Reading & Writing 800: Information and Ideas, Batch 01",
+  "status": "draft; unpublished; academic approval pending",
+  "sourceChecked": "2026-12-26",
+  "officialSource": "https://satsuite.collegeboard.org/k12-educators/about/alignment/reading",
+  "domain": "Information and Ideas",
+  "note": "All passages and research scenarios are original; fictional studies and numerical tables are illustrative, not reported research. This is a development-only source. Do not expose answer data publicly before approved practice feedback. No official score or difficulty calibration is claimed.",
+  "reviewScheduleDays": [
+    1,
+    3,
+    7,
+    14
+  ],
+  "lessons": [
+    {
+      "id": "I01",
+      "skill": "Central Ideas and Details",
+      "title": "Identify the central claim",
+      "concept": "An accurate central idea accounts for the passage's main development and preserves its qualifiers.",
+      "clue": "Ask what the author wants the reader to understand after the evidence and contrast.",
+      "mnemonic": "CAP: Claim, Argument, Precision.",
+      "trap": "A true detail may still be too narrow; an attractive generalization may exceed the evidence.",
+      "retrieval": "What is the difference between a topic and a claim?",
+      "items": [
+        {
+          "level": "worked",
+          "context": "humanities",
+          "passage": "A museum director initially believed that displaying an object's precise date and geographic origin would help visitors understand its significance. In a trial exhibition, however, visitors spent longer discussing objects accompanied by brief accounts of the decisions their makers faced. The director retained the factual labels but added the accounts, reasoning that context and chronology address different aspects of understanding.",
+          "stem": "Which choice best states the central idea?",
+          "choices": [
+            "The director replaced factual labels with stories about makers.",
+            "The trial suggested that accounts of makers' decisions could complement factual labels.",
+            "Visitors preferred objects whose origins were difficult to establish.",
+            "Precise dating is generally irrelevant to museum visitors."
+          ],
+          "correctIndex": 1,
+          "rationales": [
+            "The director retained the factual labels.",
+            "The decision to combine the two directly captures the trial and its implication.",
+            "No preference based on uncertainty of origin is stated.",
+            "The text treats chronology as useful, not irrelevant."
+          ],
+          "clue": "Watch the shift from the initial belief to the revised practice.",
+          "trap": "Do not mistake the trial observation for a universal conclusion.",
+          "id": "RW-I01-W",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "worked"
+        },
+        {
+          "level": "medium",
+          "context": "literature",
+          "passage": "Mara kept a notebook of the sounds she heard from the courtyard below her window. For several weeks she labeled each sound by its source: a bicycle bell, a door hinge, a kettle. One morning she began arranging the sounds by the time of day instead. She discovered a recurring rhythm she had missed when each noise had seemed like an isolated event.",
+          "stem": "Which choice best states the main idea?",
+          "choices": [
+            "Mara changes how she organizes observations and notices a pattern.",
+            "Mara discovers that the courtyard produces fewer sounds in the morning.",
+            "Mara decides that identifying a sound's source is impossible.",
+            "Mara begins keeping a notebook because she wants to compose music."
+          ],
+          "correctIndex": 0,
+          "rationales": [
+            "The new organizing principle reveals the recurring rhythm.",
+            "No comparison of the total number of sounds is given.",
+            "She had successfully identified sources earlier.",
+            "Her motive is not stated."
+          ],
+          "clue": "Identify the action and what it reveals.",
+          "trap": "Avoid adding an unstated motive.",
+          "id": "RW-I01-P1",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        },
+        {
+          "level": "hard",
+          "context": "history/social studies",
+          "passage": "In an illustrative study of archived town meeting records, researchers found that disputes over street lighting declined after neighbourhood committees began submitting joint budgets. They cautioned that the records could partly reflect a change in how complaints were reported rather than a change in residents' attitudes. Still, the authors argued that the budget process altered which disputes appeared in the formal record, regardless of whether private disagreements diminished.",
+          "stem": "Which choice best states the central idea?",
+          "choices": [
+            "The committees eliminated disagreement about how streets should be lit.",
+            "Formal meeting records became less reliable because residents stopped making complaints.",
+            "The budget process changed the visibility of lighting disputes in formal records, but its effect on private disagreement is uncertain.",
+            "Researchers determined that the budget process had no effect on residents' attitudes."
+          ],
+          "correctIndex": 2,
+          "rationales": [
+            "Private agreement is not established.",
+            "The passage does not claim that reliability declined or that complaints ceased.",
+            "This preserves both the documented change and the uncertainty.",
+            "The effect on attitudes is unknown, not proven absent."
+          ],
+          "clue": "Keep the author’s concession and supported conclusion together.",
+          "trap": "A change in records is not necessarily a change in behaviour.",
+          "id": "RW-I01-P2",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        },
+        {
+          "level": "advanced",
+          "context": "science",
+          "passage": "In an illustrative ecology experiment, researchers grew seedlings beneath screens that reduced light while keeping temperature and water supply constant. Seedlings beneath darker screens produced thinner leaves, yet seedlings with the thinnest leaves did not consistently accumulate the greatest mass. Although leaf thickness reflects a response to light availability, the researchers concluded that it cannot by itself indicate how effectively a seedling uses the limited energy available to it.",
+          "stem": "Which choice best states the main idea?",
+          "choices": [
+            "The researchers found that limited light prevents seedlings from developing leaves.",
+            "The researchers established that thicker leaves always produce greater seedling mass.",
+            "The experiment demonstrated that light availability has no effect on leaf structure.",
+            "Leaf thickness responded to light availability, but the relationship was insufficient to establish overall energy-use effectiveness."
+          ],
+          "correctIndex": 3,
+          "rationales": [
+            "The seedlings produced leaves under the screens.",
+            "No monotonic relationship between thickness and mass was established.",
+            "Leaf thickness did change with light.",
+            "It integrates the observed response and the stated limitation."
+          ],
+          "clue": "Separate a biological response from what that response can establish.",
+          "trap": "Do not equate a measurable proxy with the target outcome.",
+          "id": "RW-I01-P3",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        }
+      ]
+    },
+    {
+      "id": "I04",
+      "skill": "Command of Evidence (Textual)",
+      "title": "Match evidence to the precise claim",
+      "concept": "The strongest evidence supports the exact relationship in the claim, not simply the same subject.",
+      "clue": "Name the claim's variables or relationship. Look for evidence distinguishing it from a competing explanation.",
+      "mnemonic": "MATCH: Make A Target; Check the How.",
+      "trap": "Shared vocabulary or a nearby fact may provide no direct support.",
+      "retrieval": "What must an evidence choice establish that a merely relevant choice does not?",
+      "items": [
+        {
+          "level": "worked",
+          "context": "history/social studies",
+          "passage": "In an illustrative study of a public reading room, a historian hypothesizes that an increase in afternoon attendance resulted primarily from a change in weekday opening hours rather than a sudden increase in the number of books. The room kept daily attendance logs and maintained an acquisition register throughout the period.",
+          "stem": "Which finding, if true, would most directly support the hypothesis?",
+          "choices": [
+            "More books were purchased two years before the change in opening hours.",
+            "Some patrons reported preferring afternoon visits to morning visits.",
+            "Afternoon attendance increased after the hours changed, while the size of the collection remained nearly constant.",
+            "The reading room's first acquisition register documented donations from local residents."
+          ],
+          "correctIndex": 2,
+          "rationales": [
+            "This does not isolate the proposed cause of the attendance increase.",
+            "Preference alone does not link the change in hours to the increase.",
+            "The timing and stable collection directly favor the hours explanation over the specified alternative.",
+            "The source of earlier acquisitions is irrelevant to the comparison."
+          ],
+          "clue": "The claim compares two potential explanations; seek evidence for one while weakening the other.",
+          "trap": "Do not pick a finding merely because it names the reading room.",
+          "id": "RW-I04-W",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "worked"
+        },
+        {
+          "level": "medium",
+          "context": "humanities",
+          "passage": "A designer proposes that visitors can navigate an unfamiliar building more efficiently when signs describe upcoming destinations rather than merely naming the hallway in which each sign stands. To test the proposal, volunteers unfamiliar with the building complete the same route using one of two sign systems.",
+          "stem": "Which finding, if true, would most directly support the designer's proposal?",
+          "choices": [
+            "Volunteers using destination signs reached the endpoint more quickly than those using hallway-name signs.",
+            "Volunteers preferred large lettering to small lettering on both types of sign.",
+            "Both groups passed the same number of doorways during the route.",
+            "Visitors who already knew the building reported rarely reading signs."
+          ],
+          "correctIndex": 0,
+          "rationales": [
+            "It compares the two systems on the proposed efficiency outcome.",
+            "Letter size is not the tested sign content.",
+            "Equal doorways do not indicate relative completion efficiency.",
+            "Experienced users are outside the proposed unfamiliar-user comparison."
+          ],
+          "clue": "Match the measured outcome to the claim: navigation efficiency.",
+          "trap": "Preference is not the same as efficiency.",
+          "id": "RW-I04-P1",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        },
+        {
+          "level": "hard",
+          "context": "science",
+          "passage": "In an illustrative laboratory trial, researchers hypothesize that a thin protective coating reduces metal corrosion chiefly by limiting the metal's contact with liquid water, rather than by changing the metal's chemical composition. They compare coated and uncoated strips under controlled conditions.",
+          "stem": "Which finding, if true, would most directly support the researchers' hypothesis?",
+          "choices": [
+            "Coated strips have a slightly different colour from uncoated strips before exposure.",
+            "Both types of strip corrode more quickly at higher temperatures.",
+            "The coating reduces corrosion in both dry air and water to the same extent.",
+            "coated strips retain their original measured composition, and protection largely disappears when small openings are created in the coating during water exposure."
+          ],
+          "correctIndex": 3,
+          "rationales": [
+            "Colour does not establish the proposed barrier mechanism.",
+            "Temperature dependence does not distinguish the mechanisms.",
+            "Equal benefits under dry and wet exposure would not directly favor a water-contact mechanism.",
+            "The intact composition and loss of protection when the barrier is breached support the proposed mechanism."
+          ],
+          "clue": "Look for a finding that changes the mechanism while controlling the competing explanation.",
+          "trap": "A result consistent with both explanations is weaker.",
+          "id": "RW-I04-P2",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        },
+        {
+          "level": "advanced",
+          "context": "literature",
+          "passage": "In an original fictional passage, Lionel spends weeks restoring an old clock. He tells his sister that his grandfather would have insisted on replacing every damaged part. Yet when he finds a scratched gear, he polishes it and returns it to its place, explaining that a replacement would tell him less about the clock's history. A reader claims that Lionel's restoration approach values traces of the clock's past more than the replacement approach he attributes to his grandfather.",
+          "stem": "Which detail most directly supports the reader's claim?",
+          "choices": [
+            "Lionel spends weeks working on the clock.",
+            "Lionel retains the scratched gear because replacing it would obscure part of the clock's history.",
+            "Lionel discusses his grandfather with his sister.",
+            "Lionel finds that one of the clock's gears has a scratch."
+          ],
+          "correctIndex": 1,
+          "rationales": [
+            "Duration does not establish his priorities.",
+            "The decision and stated reason directly show the value assigned to historical traces.",
+            "The family reference alone does not establish the change.",
+            "The scratch is merely the circumstance that prompts his decision."
+          ],
+          "clue": "Choose the decision plus the reason, not the object or activity alone.",
+          "trap": "Do not confuse the damage that prompts a decision with evidence of the value behind it.",
+          "id": "RW-I04-P3",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        }
+      ]
+    },
+    {
+      "id": "I07",
+      "skill": "Command of Evidence (Quantitative)",
+      "title": "Read the units and denominator",
+      "concept": "Compare like quantities and use the correct group total before converting counts to rates.",
+      "clue": "Identify the measure, unit, population, and direction of comparison before looking at choices.",
+      "mnemonic": "UNIT: Units, Numerator, Intended group, Total.",
+      "trap": "Absolute counts and relative proportions can produce different rankings.",
+      "retrieval": "Why might the group with the largest number of successes have a lower success rate?",
+      "items": [
+        {
+          "level": "worked",
+          "context": "science",
+          "passage": "In an illustrative seed trial, researchers monitored three batches of seeds under identical lighting. They predicted that batch B would have the highest germination percentage even if another batch produced more germinated seeds. The trial recorded the number of seeds planted and the number that germinated in each batch.",
+          "stem": "Which choice best uses data from the table to support the prediction?",
+          "choices": [
+            "Batch A produced 48 germinated seeds and batch B produced 36.",
+            "Batch C had fewer seeds planted than batch A.",
+            "Batch B produced more germinated seeds than batch C, so it must have the highest germination rate.",
+            "Batch B had a germination rate of 90%, compared with 80% for A and 75% for C."
+          ],
+          "correctIndex": 3,
+          "rationales": [
+            "Raw counts alone do not establish the percentage ranking.",
+            "Planting totals alone do not establish germination rates.",
+            "B and C differ in planting totals; counts cannot establish their rates.",
+            "Dividing successes by seeds planted yields the stated rates."
+          ],
+          "clue": "Calculate each rate using its own batch denominator.",
+          "trap": "Do not rank proportions by raw counts.",
+          "table": {
+            "caption": "Illustrative seed germination",
+            "headers": [
+              "Batch",
+              "Planted (seeds)",
+              "Germinated (seeds)"
+            ],
+            "rows": [
+              [
+                "A",
+                60,
+                48
+              ],
+              [
+                "B",
+                40,
+                36
+              ],
+              [
+                "C",
+                32,
+                24
+              ]
+            ]
+          },
+          "id": "RW-I07-W",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "worked"
+        },
+        {
+          "level": "medium",
+          "context": "history/social studies",
+          "passage": "In an illustrative library survey, researchers recorded responses to a question about interest in evening workshops. The researchers argued that Branch B had a higher proportion of interested respondents than Branch A, even though Branch A had the larger number of interested respondents. The branches had different survey sample sizes.",
+          "stem": "Which choice best supports the researchers' argument?",
+          "choices": [
+            "Branch A had 45 interested respondents and Branch B had 40.",
+            "Branch B had 40 interested respondents out of 50 surveyed, while Branch A had 45 out of 75.",
+            "Branch A surveyed 25 more respondents than Branch B.",
+            "Branch A and Branch B together had 85 interested respondents."
+          ],
+          "correctIndex": 1,
+          "rationales": [
+            "These counts establish the raw-count comparison only.",
+            "B's rate is 80%, compared with A's 60%, even though B has fewer interested respondents.",
+            "Sample size alone does not establish a preference rate.",
+            "The aggregate obscures the branch comparison."
+          ],
+          "clue": "Compare interested divided by surveyed for each branch.",
+          "trap": "Do not use the combined denominator for an individual branch.",
+          "table": {
+            "caption": "Illustrative library survey",
+            "headers": [
+              "Branch",
+              "Surveyed (people)",
+              "Interested (people)"
+            ],
+            "rows": [
+              [
+                "A",
+                75,
+                45
+              ],
+              [
+                "B",
+                50,
+                40
+              ]
+            ]
+          },
+          "id": "RW-I07-P1",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        },
+        {
+          "level": "hard",
+          "context": "science",
+          "passage": "An illustrative materials study exposed two sample types to two levels of humidity. Researchers suggested that Sample X was more sensitive to the humidity change than Sample Y in relative terms, even though both sample types experienced the same absolute increase in mass. The measurements in the table are group means.",
+          "stem": "Which choice best supports the researchers' suggestion?",
+          "choices": [
+            "Both types gained 6 grams, but X gained 30% of its initial mass whereas Y gained 15%.",
+            "Both types gained 6 grams, so their relative increases were equal.",
+            "Y ended with a greater mean mass than X, so Y was more sensitive.",
+            "X began 20 grams lighter than Y, so X lost mass at high humidity."
+          ],
+          "correctIndex": 0,
+          "rationales": [
+            "The increases are 6/20 and 6/40, respectively.",
+            "Equal absolute increases can differ in relative magnitude.",
+            "Final mass alone is not sensitivity to humidity.",
+            "Both observed masses increased."
+          ],
+          "clue": "Percentage increase uses the initial value as denominator.",
+          "trap": "Do not divide by the ending mass.",
+          "table": {
+            "caption": "Illustrative mass measurements",
+            "headers": [
+              "Sample",
+              "Low humidity (g)",
+              "High humidity (g)"
+            ],
+            "rows": [
+              [
+                "X",
+                20,
+                26
+              ],
+              [
+                "Y",
+                40,
+                46
+              ]
+            ]
+          },
+          "id": "RW-I07-P2",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        },
+        {
+          "level": "advanced",
+          "context": "science",
+          "passage": "In an illustrative field study, researchers compared a plant's survival under two irrigation schedules at two sites. They claimed that Schedule B had a higher survival rate at each site, even though combining the sites made Schedule A appear more effective. Site 1 had a more favorable growing environment than Site 2.",
+          "stem": "Which choice best uses data from the table to support the claim?",
+          "choices": [
+            "Schedule A had a higher combined survival rate, so it also had a higher rate at both individual sites.",
+            "Schedule B had more survivors at Site 2 than Schedule A, which alone establishes the claim.",
+            "Schedule B had survival rates of 90% and 40% at the two sites versus A's 80% and 30%; pooled rates are 45% for B and 75% for A.",
+            "Both schedules had the same survival rate after accounting for the number planted at each site."
+          ],
+          "correctIndex": 2,
+          "rationales": [
+            "The aggregate ranking reverses the site-specific rankings.",
+            "Site 2 alone does not establish both within-site comparisons or the reversal.",
+            "The within-site and pooled calculations are all correct and demonstrate the reversal.",
+            "Rates differ at each site."
+          ],
+          "clue": "Compute within-site rates first, then pooled survivors divided by pooled planted.",
+          "trap": "A combined rate can be influenced by unequal allocation across sites.",
+          "table": {
+            "caption": "Illustrative survival data",
+            "headers": [
+              "Site",
+              "A planted",
+              "A survived",
+              "B planted",
+              "B survived"
+            ],
+            "rows": [
+              [
+                "Site 1",
+                90,
+                72,
+                10,
+                9
+              ],
+              [
+                "Site 2",
+                10,
+                3,
+                90,
+                36
+              ]
+            ]
+          },
+          "id": "RW-I07-P3",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        }
+      ]
+    },
+    {
+      "id": "I09",
+      "skill": "Inferences",
+      "title": "Draw the narrowest warranted conclusion",
+      "concept": "An inference must follow from the supplied evidence. It can extend the argument logically while avoiding claims that require additional evidence.",
+      "clue": "Identify what is established, then choose the conclusion requiring the fewest unsupported assumptions.",
+      "mnemonic": "SAFE: Stay Anchored, Follow Evidence.",
+      "trap": "An answer can be plausible in real life and still be unsupported by the passage.",
+      "retrieval": "What extra assumption does a tempting inference require?",
+      "items": [
+        {
+          "level": "worked",
+          "context": "science",
+          "passage": "In an illustrative experiment, workers assigned to inspect photographs first received either a checklist of possible defects or no checklist. Both groups examined the same images. The checklist group identified more actual defects but also reported more defects in images that contained none. The researchers noted that a higher identification count need not indicate a better ability to distinguish defective images from intact ones.",
+          "stem": "Which choice most logically completes the researchers' reasoning?",
+          "choices": [
+            "The checklist may have encouraged workers to report suspected defects more readily, regardless of whether defects were present.",
+            "The checklist made workers less able to see any features in the images.",
+            "Every worker who used the checklist correctly identified every defective image.",
+            "The no-checklist group deliberately overlooked obvious defects."
+          ],
+          "correctIndex": 0,
+          "rationales": [
+            "The simultaneous increases in true and false reports support this possibility.",
+            "Both groups could still report features; the text does not show impairment of all visual detection.",
+            "No perfect individual performance is established.",
+            "Motives among workers are not reported."
+          ],
+          "clue": "A single change in reporting tendency can explain both results.",
+          "trap": "Do not infer a psychological motive beyond the data.",
+          "id": "RW-I09-W",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "worked"
+        },
+        {
+          "level": "medium",
+          "context": "literature",
+          "passage": "Nina accepted an invitation to play the piano at a community gathering. During rehearsal, she repeatedly chose a piece that her childhood teacher had taught her, although she had recently mastered a more demanding composition. When another musician asked about her choice, Nina replied that she wanted the audience to recognize the tune and sing along.",
+          "stem": "Which inference about Nina is best supported?",
+          "choices": [
+            "She believes the demanding composition is impossible to play.",
+            "She has forgotten all the music she learned recently.",
+            "She hopes to use the performance to encourage audience participation.",
+            "She intends to stop playing unfamiliar music permanently."
+          ],
+          "correctIndex": 2,
+          "rationales": [
+            "She had already mastered the more demanding composition.",
+            "Mastery of a newer piece contradicts the claim of forgetting.",
+            "Her stated desire for recognition and singing supports this inference.",
+            "No permanent intention is expressed."
+          ],
+          "clue": "Use the explicit reason to infer the immediate goal.",
+          "trap": "A specific performance choice does not establish a lifelong preference.",
+          "id": "RW-I09-P1",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        },
+        {
+          "level": "hard",
+          "context": "humanities",
+          "passage": "In an illustrative analysis of manuscripts, scholars found that a copyist corrected spelling inconsistencies in lists of names but left comparable inconsistencies in passages of dialogue. The scholars noted that the surviving drafts lacked marginal comments explaining the copyist's decisions. Nevertheless, the uneven pattern of corrections was consistent across multiple manuscripts produced during the same period.",
+          "stem": "Which inference is best supported?",
+          "choices": [
+            "The copyist could not recognize spelling inconsistencies in dialogue.",
+            "The copyist's correction practice appears to have depended on the kind of text, though the motivation is uncertain.",
+            "The copyist deliberately preserved dialogue inconsistencies to represent regional accents.",
+            "The lists of names were written by a different person than the dialogue."
+          ],
+          "correctIndex": 1,
+          "rationales": [
+            "Recognition ability is not established and selective correction has other explanations.",
+            "The repeated uneven pattern supports the distinction, while missing notes leave the reason open.",
+            "Regional accent preservation is a plausible but unestablished motive.",
+            "No difference in authorship is reported."
+          ],
+          "clue": "Distinguish a repeated pattern from its unknown cause.",
+          "trap": "Avoid treating one plausible explanation as historical fact.",
+          "id": "RW-I09-P2",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        },
+        {
+          "level": "advanced",
+          "context": "science",
+          "passage": "In an illustrative environmental study, researchers measured insect activity before and after installing wind barriers near identical flowering plots. Activity rose near the barriers on windy days but remained similar on calm days. The researchers had previously found that the barriers modestly changed the amount of shade reaching the flowers, regardless of wind conditions. They therefore cautioned against attributing the activity increase solely to the shade effect.",
+          "stem": "Which inference best follows from the text?",
+          "choices": [
+            "The shade effect could not have influenced insect activity in any circumstance.",
+            "The wind barriers increased insect activity on all days, but by different amounts.",
+            "The barriers' shade effect was greater on windy days than on calm days.",
+            "The dependence of the activity increase on wind conditions suggests that factors other than shade may have contributed."
+          ],
+          "correctIndex": 3,
+          "rationales": [
+            "The researchers ruled against shade as the sole explanation, not any possible contribution.",
+            "No notable increase was observed on calm days.",
+            "The text describes the shade effect regardless of wind; no greater windy-day shade is reported.",
+            "The interaction with wind supplies evidence of an additional possible factor without claiming proof."
+          ],
+          "clue": "Identify the differing condition and avoid claiming more than the contrast supports.",
+          "trap": "Ruling out a sole cause does not rule out that cause's partial contribution.",
+          "id": "RW-I09-P3",
+          "reviewStatus": "pending",
+          "difficultyStatus": "provisional",
+          "kind": "practice"
+        }
+      ]
+    }
+  ],
+  "lessonInventory": {
+    "plannedTechniques": 40,
+    "authoredTechniques": 4,
+    "authoredPracticeItems": 12,
+    "authoredWorkedExamples": 4,
+    "academicallyApprovedItems": 0
+  }
+}
