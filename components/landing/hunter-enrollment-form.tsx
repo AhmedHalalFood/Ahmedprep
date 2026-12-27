@@ -12,6 +12,8 @@ import {
   HUNTER_MOCK_EXAMS,
   HUNTER_PRICES,
   HUNTER_TIME,
+  remainingHunterSessions,
+  hunterPhase1Tuition,
   hunterQuote,
   usd,
   validateHunterInquiry,
@@ -53,7 +55,7 @@ export function HunterEnrollmentForm({ phase1Open, openExamDates }: Availability
           {open && (
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-[#85D6AE] bg-[#DCFCE7] px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-[#11603A]">
               <span className="h-2 w-2 shrink-0 rounded-full bg-[#159957]" aria-hidden="true" />
-              Now Enrolling
+              Rolling Enrollment Open
             </span>
           )}
           <h2 id="hunter-enroll-title" className="text-balance text-2xl font-bold tracking-tight text-navy md:text-3xl">
@@ -80,7 +82,9 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
   const submissionId = useRef<string | null>(null)
   const panelRef = useRef<HTMLDivElement>(null)
 
-  const quote = hunterQuote(fields)
+  const now = new Date()
+  const sessions = remainingHunterSessions(now).length
+  const quote = hunterQuote(fields, now)
   const needsStatus = fields.phase1 !== "true" && fields.mockExams.length > 0
   const allSelected = openExamDates.length > 0 && openExamDates.every((d) => fields.mockExams.includes(d))
 
@@ -218,10 +222,10 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="flex flex-wrap items-baseline justify-between gap-x-3">
               <span className="font-extrabold text-navy">Phase 1 · Winter Break Final Intensive</span>
-              <span className="font-black text-navy">{usd(HUNTER_PRICES.phase1)}</span>
+              <span className="font-black text-navy">{sessions ? usd(hunterPhase1Tuition(sessions)) : usd(HUNTER_PRICES.phase1)}</span>
             </span>
             <span className="text-sm leading-relaxed text-subtle">
-              {phase1Open ? `${HUNTER_DATES} · ${HUNTER_TIME} · Live online · 18 hours` : "Registration closed on December 26, 2026."}
+              {phase1Open ? `${HUNTER_DATES} · ${HUNTER_TIME} · Live online · ${sessions * 3} hours remaining; prorated tuition` : "Phase 1 registration closed."}
             </span>
           </span>
         </label>
@@ -236,7 +240,7 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
             <div className="flex flex-col gap-0.5">
               <p className="font-bold text-navy">Phase 2 · January Hunter Practice Test Academy</p>
               <p className="text-sm leading-relaxed text-subtle">
-                Select your test dates. <a href="#hunter-test-day" className="font-semibold text-navy underline">View test-day schedule and rules.</a>
+                Select your test dates. {openExamDates.length >= HUNTER_PRICES.mockBundleMinimum && <span className="font-semibold text-navy">Standalone: book 3 or more tests together for $199/test. </span>}<a href="#hunter-test-day" className="font-semibold text-navy underline">View test-day schedule and rules.</a>
               </p>
             </div>
             {openExamDates.length > 0 && (
@@ -295,19 +299,19 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
           aria-describedby={errors.phase1Status ? "hunter-phase1Status-error" : undefined}
           className="flex flex-col gap-2"
         >
-          <legend className="mb-2 text-sm font-bold text-navy">Is your student already enrolled in Phase 1?</legend>
+          <legend className="mb-2 text-sm font-bold text-navy">Has your student paid the original $695 Phase 1 tuition?</legend>
           <Radio
             id="hunter-phase1Status"
             checked={fields.phase1Status === "existing"}
             onChange={() => set("phase1Status", "existing")}
-            title={`Yes, already enrolled in Phase 1 (${usd(HUNTER_PRICES.mockWithPhase1)} per examination)`}
-            detail="Requires verification of confirmed, fully paid Phase 1 enrollment by AhmedPrep."
+            title={`Yes, original full Phase 1 tuition paid (${usd(HUNTER_PRICES.mockWithPhase1)} per examination)`}
+            detail="Requires verification of confirmed, fully paid original $695 Phase 1 enrollment by AhmedPrep."
           />
           <Radio
             id="hunter-phase1Status-standalone"
             checked={fields.phase1Status === "standalone"}
             onChange={() => set("phase1Status", "standalone")}
-            title={`No, standalone (${usd(HUNTER_PRICES.mockStandalone)} per examination)`}
+            title={`No, standalone (${usd(HUNTER_PRICES.mockStandalone)}/test${openExamDates.length >= HUNTER_PRICES.mockBundleMinimum ? `; ${usd(HUNTER_PRICES.mockBundle)}/test for 3+` : ""})`}
           />
           {errors.phase1Status && (
             <p id="hunter-phase1Status-error" className="text-sm font-semibold text-error">
@@ -402,7 +406,7 @@ function QuotePanel({ quote }: { quote: ReturnType<typeof hunterQuote> }) {
       ) : (
         <>
           <dl className="flex flex-col gap-1 text-sm text-ink">
-            {quote.phase1 && <QuoteLine label="Phase 1 Final Intensive" value={usd(quote.phase1Tuition)} />}
+            {quote.phase1 && <QuoteLine label={`Phase 1 · ${quote.phase1Sessions} remaining sessions`} value={usd(quote.phase1Tuition)} />}
             {quote.examCount > 0 && (
               <QuoteLine
                 label={`${quote.examCount} mock exam${quote.examCount === 1 ? "" : "s"} × ${usd(quote.examRate)}`}
@@ -416,7 +420,7 @@ function QuotePanel({ quote }: { quote: ReturnType<typeof hunterQuote> }) {
           </div>
           <p className="text-xs leading-relaxed text-subtle">
             {quote.requiresVerification
-              ? `The ${usd(HUNTER_PRICES.mockWithPhase1)} rate is conditional until AhmedPrep verifies fully paid Phase 1 enrollment. Otherwise ${usd(HUNTER_PRICES.mockStandalone)} per examination applies (${usd(quote.standaloneFallbackTotal)}). `
+              ? `The ${usd(HUNTER_PRICES.mockWithPhase1)} rate is conditional until AhmedPrep verifies fully paid original $695 Phase 1 enrollment. Otherwise ${usd(quote.standaloneRate)} per examination applies (${usd(quote.standaloneFallbackTotal)}). `
               : ""}
             Final tuition is confirmed by AhmedPrep. No payment is collected online.
           </p>
