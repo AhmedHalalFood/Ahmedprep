@@ -28,6 +28,13 @@ const body = {
   phase1: true, mockExams: [], phase1Status: "",
   submissionId: "3f1c2b8e-1d2a-4c3b-9a8f-0e1d2c3b4a5f",
 }
+// Freeze the request clock so this regression test also runs after enrollment closes.
+const RealDate = Date
+const fixed = "2026-12-26T20:00:00Z"
+globalThis.Date = class extends RealDate {
+  constructor(...args) { super(...(args.length ? args : [fixed])) }
+  static now() { return RealDate.parse(fixed) }
+}
 const response = await POST(new Request("https://ahmedprep.com/api/hunter-inquiry", {
   method: "POST", headers: { "content-type": "application/json", "x-forwarded-for": "10.9.9.9" }, body: JSON.stringify(body),
 }))
