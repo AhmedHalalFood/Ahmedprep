@@ -22,6 +22,8 @@ import {
   HUNTER_PRICES,
   availableMockExams,
   isHunterEnrollmentOpen,
+  remainingHunterSessions,
+  hunterPhase1Tuition,
   usd,
 } from "@/lib/hunter-inquiry"
 
@@ -44,15 +46,15 @@ export const metadata: Metadata = {
     ...baseOpenGraph,
     url: absoluteUrl("/hunter"),
     title: "Hunter College High School Test Prep NYC | AhmedPrep",
-    description: `Phase 1 Final Intensive, December 26–31 (${usd(P.phase1)}). Phase 2 mock exams January 2–24 with live Zoom review: ${usd(P.mockWithPhase1)} per exam for Phase 1 students, ${usd(P.mockStandalone)} standalone.`,
+    description: `Phase 1 Final Intensive, December 26–31 (original full tuition ${usd(P.phase1)}, prorated for rolling enrollment). Phase 2 mock exams January 2–24 with live Zoom review: ${usd(P.mockWithPhase1)} per exam for verified original Phase 1 students, ${usd(P.mockStandalone)} standalone or ${usd(P.mockBundle)} for three or more upcoming tests booked together.`,
   },
 }
 
 const pricing = [
-  { label: "Phase 1 Winter Break Final Intensive", value: usd(P.phase1) },
+  { label: "Phase 1 Winter Break Final Intensive (original full tuition)", value: usd(P.phase1) },
   { label: "Practice test · Verified Phase 1 student", value: `${usd(P.mockWithPhase1)} each` },
   { label: "Practice test · Standalone student", value: `${usd(P.mockStandalone)} each` },
-  { label: "All eight tests · Verified Phase 1 student", value: usd(P.mockWithPhase1 * ALL) },
+  { label: "All eight tests · Verified original Phase 1 student (full schedule)", value: usd(P.mockWithPhase1 * ALL) },
   { label: "Phase 1 plus all eight mock examinations", value: usd(P.phase1 + P.mockWithPhase1 * ALL), strong: true },
 ]
 
@@ -60,8 +62,12 @@ export default async function HunterPage() {
   await connection()
   const diagnosticVisible = diagnosticAccess() !== "hidden"
   const challengeAvailable = getPublishedHunterEditions().length > 0
-  const phase1Open = isHunterEnrollmentOpen()
-  const openExamDates = availableMockExams().map((e) => e.date)
+  const now = new Date()
+  const phase1Open = isHunterEnrollmentOpen(now)
+  const sessions = remainingHunterSessions(now).length
+  const phase1Price = hunterPhase1Tuition(sessions)
+  const openExamDates = availableMockExams(now).map((e) => e.date)
+  const bundleAvailable = openExamDates.length >= P.mockBundleMinimum
   return (
     <>
       <Breadcrumbs items={[{ label: "Hunter Prep", href: "/hunter" }]} />
@@ -71,14 +77,14 @@ export default async function HunterPage() {
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="eyebrow gold">Hunter College High School Entrance Exam Prep</p>
             {(phase1Open || openExamDates.length > 0) && (
-              <span className="rounded-full bg-[#DCFCE7] px-3 py-1 text-xs font-bold text-[#11603A]">Now enrolling</span>
+              <span className="rounded-full bg-[#DCFCE7] px-3 py-1 text-xs font-bold text-[#11603A]">Rolling enrollment open</span>
             )}
           </div>
           <h1 id="hunter-title" className="mt-2 text-[1.75rem] font-bold leading-tight tracking-tight text-white md:text-[2.25rem]">
             Hunter Entrance Exam Preparation
           </h1>
           {phase1Open && (
-            <p className="mt-2 font-bold text-gold">Winter Intensive · Dec 26–31, 2026 · {usd(P.phase1)}</p>
+            <p className="mt-2 font-bold text-gold">Winter Intensive · Dec 26–31, 2026 · {usd(phase1Price)} for {sessions} remaining sessions</p>
           )}
           <div className={heroActions.primaryActions}>
             {(phase1Open || openExamDates.length > 0) && (
@@ -117,9 +123,9 @@ export default async function HunterPage() {
             <article className="flex min-w-0 flex-col rounded-lg border border-white/25 bg-white/5 p-4">
               <p className="text-xs font-bold uppercase tracking-wide text-gold">Phase 1{!phase1Open && " · Closed"}</p>
               <h2 className="mt-1 text-lg font-bold text-white">Winter Break Intensive</h2>
-              <p className="mt-1 text-2xl font-bold tabular-nums text-white">{usd(P.phase1)}</p>
+              <p className="mt-1 text-2xl font-bold tabular-nums text-white">{usd(phase1Open ? phase1Price : P.phase1)}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/85">Dec 26–31, 2026 · 10 AM–1 PM ET daily</p>
-              <p className="pb-3 text-sm leading-relaxed text-white/85">18 hours of live online instruction</p>
+              <p className="pb-3 text-sm leading-relaxed text-white/85">{phase1Open ? `${sessions * 3} hours of live online instruction remaining · Prorated tuition available` : "18 hours of live online instruction (enrollment closed)"}</p>
               <p className="pb-3 text-sm">Advanced reading comprehension, no-calculator math and timed writing.</p>
               <div className="mt-auto border-t border-white/20 pt-3">
                 <HunterSyllabusButtons tone="navy" location="hunter_phase1_card" />
@@ -139,8 +145,9 @@ export default async function HunterPage() {
                 </div>
               </dl>
               <p className="mt-2 border-t border-white/20 pt-2 text-xs leading-relaxed text-white/85">
-                The {usd(P.mockWithPhase1)} rate requires verified, fully paid Phase 1 enrollment.
+                The {usd(P.mockWithPhase1)} rate requires verified, fully paid original $695 Phase 1 enrollment.
               </p>
+              {bundleAvailable && <p className="mt-2 rounded-md bg-gold px-3 py-2 text-sm font-bold text-navy">Special offer: {usd(P.mockBundle)}/test when booking 3 or more together · Save $50/test</p>}
               <p className="mt-2 text-sm leading-relaxed text-white/85">Jan 2–24, 2027 · Eight weekend practice tests</p>
               <p className="text-sm leading-relaxed text-white/85">Includes a three-hour test and one-hour live review.</p>
             </article>
@@ -217,14 +224,16 @@ export default async function HunterPage() {
                   </div>
                 ))}
               </dl>
-              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border border-gold/40 bg-cream px-4 py-3">
+              {phase1Open && <p className="text-sm font-semibold text-navy">Prorated Phase 1: {usd(phase1Price)} for {sessions} remaining sessions.</p>}
+              {bundleAvailable && <p className="rounded-md bg-cream p-3 text-sm font-bold text-navy">Standalone special: {usd(P.mockBundle)}/test when booking 3 or more upcoming tests together.</p>}
+              {sessions === 6 && openExamDates.length === ALL && <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-lg border border-gold/40 bg-cream px-4 py-3">
                 <div className="flex min-w-0 flex-col gap-1">
                   <p className="text-xs font-bold uppercase tracking-wide text-navy">Complete program</p>
                   <p className="text-sm text-ink">Phase 1 + all eight practice tests</p>
                 </div>
                 <p className="text-2xl font-bold tabular-nums text-navy">{usd(P.phase1 + P.mockWithPhase1 * ALL)}</p>
-              </div>
-              <p className="text-xs leading-relaxed text-subtle">All quotes are provisional. The discounted rate requires AhmedPrep verification of confirmed, fully paid Phase 1 enrollment.</p>
+              </div>}
+              <p className="text-xs leading-relaxed text-subtle">All quotes are provisional. The discounted rate requires AhmedPrep verification of confirmed, fully paid original $695 Phase 1 enrollment.</p>
             </div>
             <div className="flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-white p-4 sm:p-4">
               <header className="flex flex-col gap-1 border-b border-line pb-2">
@@ -281,11 +290,11 @@ export default async function HunterPage() {
             "Live online Hunter entrance exam preparation: a Phase 1 winter break Final Intensive covering Reading, Math and Writing, and Phase 2 full-length mock examinations with same-day live review.",
           provider: { "@type": "EducationalOrganization", name: "AhmedPrep", url: SITE_URL },
           offers: [
-            { "@type": "Offer", name: "Phase 1 Winter Break Final Intensive", price: String(P.phase1), priceCurrency: "USD", url: absoluteUrl("/hunter") },
+            ...(phase1Open ? [{ "@type": "Offer", name: "Phase 1 Winter Break Final Intensive (remaining sessions)", price: String(phase1Price), priceCurrency: "USD", url: absoluteUrl("/hunter") }] : []),
             {
               "@type": "Offer",
               name: "Phase 2 mock examination (verified Phase 1 students)",
-              description: "Per examination. Requires verified, fully paid Phase 1 enrollment.",
+              description: "Per examination. Requires verified, fully paid original $695 Phase 1 enrollment.",
               price: String(P.mockWithPhase1),
               priceCurrency: "USD",
               url: absoluteUrl("/hunter"),
@@ -298,6 +307,7 @@ export default async function HunterPage() {
               priceCurrency: "USD",
               url: absoluteUrl("/hunter"),
             },
+            ...(bundleAvailable ? [{ "@type": "Offer", name: "Phase 2 standalone bundle", description: "Per test when booking three or more upcoming tests together.", price: String(P.mockBundle), priceCurrency: "USD", url: absoluteUrl("/hunter") }] : []),
           ],
         }}
       />
