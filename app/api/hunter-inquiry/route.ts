@@ -62,7 +62,7 @@ export async function POST(request: Request) {
       contactPhone: input.parentPhone,
       studentName: input.studentName,
       program: HUNTER_PROGRAM,
-      payload: hunterPayload(input),
+      payload: hunterPayload(input, now),
     },
     email: {
       scope: "hunter-inquiry",
@@ -70,8 +70,8 @@ export async function POST(request: Request) {
       heading: "New Hunter Enrollment Inquiry",
       subject: "New Hunter Enrollment Inquiry",
       replyTo: input.parentEmail,
-      rows: hunterAdminRows(input),
-      confirmation: buildHunterConfirmation(input),
+      rows: hunterAdminRows(input, now),
+      confirmation: buildHunterConfirmation(input, now),
     },
   })
   if (!response.ok) return response
