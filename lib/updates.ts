@@ -133,7 +133,7 @@ export const UPDATES: Update[] = [
         heading: "After registration",
         paragraphs: [
           "Once registration is done, the focus shifts to preparation. Our [2026 SHSAT dates guide](/resources/2026-shsat-dates-registration-deadline) explains the full fall timeline, and a [free diagnostic](/free-diagnostic) shows where your child stands in Math and ELA right now.",
-          "Families looking for structured help can review our [SHSAT prep program](/shsat), the [final 5-week intensive](/shsat-prep), or join the [free Sunday SHSAT class](/free-sunday-classes).",
+          "Families looking for structured help can review our [SHSAT prep program](/shsat-prep), the [final 5-week intensive](/shsat-prep), or join the [free Sunday SHSAT class](/free-sunday-classes).",
         ],
       },
     ],
@@ -172,7 +172,7 @@ export const UPDATES: Update[] = [
         heading: "Planning the final weeks",
         paragraphs: [
           "Students testing on November 14 have less time than students testing on November 21, so build a study plan around the earliest likely date. Our guide to [how the digital SHSAT works](/resources/digital-shsat-2026) covers the test format, and [how to use SHSAT practice tests](/resources/how-to-use-shsat-practice-tests) explains how to review timed work.",
-          "AhmedPrep's [2026 SHSAT Final 5-Week Intensive](/shsat-prep) is scheduled to finish before the last test date. You can also start with a [free diagnostic](/free-diagnostic) or learn more about our [SHSAT preparation](/shsat).",
+          "AhmedPrep's [2026 SHSAT Final 5-Week Intensive](/shsat-prep) is scheduled to finish before the last test date. You can also start with a [free diagnostic](/free-diagnostic) or learn more about our [SHSAT preparation](/shsat-prep).",
         ],
       },
     ],
@@ -208,7 +208,7 @@ export const UPDATES: Update[] = [
         heading: "Before you register",
         paragraphs: [
           "College Board notes that students who need to borrow a testing device must register and request the device at least 30 days before test day. For the November test, that window is already tight.",
-          "The SAT is taken in the Bluebook app. Our [Digital SAT guide](/resources/digital-sat-guide) explains the adaptive format, and our [Digital SAT prep program](/digital-sat) helps students build a plan for their chosen date. A [free diagnostic](/free-diagnostic) is a good first step if you have not yet picked a date.",
+          "The SAT is taken in the Bluebook app. Our [Digital SAT guide](/resources/digital-sat-guide) explains the adaptive format, and our [Digital SAT prep program](/digital-sat-prep) helps students build a plan for their chosen date. A [free diagnostic](/free-diagnostic) is a good first step if you have not yet picked a date.",
         ],
       },
     ],
@@ -239,7 +239,7 @@ export const UPDATES: Update[] = [
       {
         heading: "What families can do now",
         paragraphs: [
-          "If your child plans to test, register before October 30 and then build the high school application at a steadier pace. Our [SHSAT dates guide](/resources/2026-shsat-dates-registration-deadline) explains the order of steps, and our [SHSAT prep](/shsat) page describes how we support students through the fall.",
+          "If your child plans to test, register before October 30 and then build the high school application at a steadier pace. Our [SHSAT dates guide](/resources/2026-shsat-dates-registration-deadline) explains the order of steps, and our [SHSAT prep](/shsat-prep) page describes how we support students through the fall.",
         ],
       },
     ],
