@@ -51,7 +51,19 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
   const isHunter = update.sourceId === "hunter-eligibility-2027"
   const isSat = update.filter === "digital-sat"
   const programHref = isHunter ? "/hunter" : isSat ? "/digital-sat-prep" : "/shsat-prep"
-  const related = updatesChronological().filter((u) => u.slug !== update.slug).slice(0, 4)
+  const isSpringSatDates = update.slug === "sat-spring-2027-test-dates"
+  const relatedHeading = isSpringSatDates ? "Digital SAT resources" : "More updates"
+  const relatedLinks = isSpringSatDates
+    ? [
+        { href: "/digital-sat-prep", title: "Digital SAT Prep" },
+        { href: "/resources/digital-sat-math-practice", title: "Digital SAT Math Practice" },
+        { href: "/resources/digital-sat-reading-writing", title: "Digital SAT Reading and Writing Practice" },
+        { href: "/free-diagnostic", title: "Book a Free Digital SAT Diagnostic" },
+      ]
+    : updatesChronological()
+        .filter((u) => u.slug !== update.slug)
+        .slice(0, 4)
+        .map((u) => ({ href: `/updates/${u.slug}`, title: u.title }))
 
   return (
     <>
@@ -121,13 +133,13 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
               ))}
             </div>
 
-            <nav aria-label="More updates" className="mt-14 border-t border-line pt-8">
-              <h2 className="text-xs font-extrabold uppercase tracking-wider text-subtle">More updates</h2>
+            <nav aria-label={relatedHeading} className="mt-14 border-t border-line pt-8">
+              <h2 className="text-xs font-extrabold uppercase tracking-wider text-subtle">{relatedHeading}</h2>
               <ul className="mt-4 flex flex-col gap-3">
-                {related.map((u) => (
-                  <li key={u.slug}>
-                    <Link href={`/updates/${u.slug}`} className="font-bold leading-snug text-navy hover:text-brand">
-                      {u.title}
+                {relatedLinks.map(({ href, title }) => (
+                  <li key={href}>
+                    <Link href={href} className="font-bold leading-snug text-navy hover:text-brand">
+                      {title}
                     </Link>
                   </li>
                 ))}
@@ -142,7 +154,7 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
 
           <aside className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start" aria-label="Official dates and next steps">
             {!isHunter && (
-              <OfficialDates groups={update.slug === "sat-spring-2027-test-dates" ? SPRING_2027_SAT_DATES : undefined} />
+              <OfficialDates groups={isSpringSatDates ? SPRING_2027_SAT_DATES : undefined} />
             )}
             <div className="border border-line border-t-4 border-t-gold bg-warm p-6">
               <p className="text-lg font-extrabold text-navy">{isHunter ? "Prepare for the Hunter entrance exam" : "Find out where your student stands"}</p>
