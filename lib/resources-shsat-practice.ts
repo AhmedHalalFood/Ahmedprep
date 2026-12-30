@@ -13,9 +13,9 @@ export const SHSAT_MATH_PRACTICE: Resource = {
   topic: "Math Practice",
   title: "SHSAT Math Practice: Topics, Questions & Worked Solutions",
   cardTitle: "SHSAT Math practice questions with worked solutions",
-  metaTitle: "SHSAT Math Practice Questions, Topics & Pacing",
+  metaTitle: "Free SHSAT Math Practice Questions",
   description:
-    "Original SHSAT Math practice questions with step-by-step explanations, plus the topics tested, question types, pacing for the digital test, and the mistakes that cost points.",
+    "Practice with 10 free SHSAT math questions and step-by-step solutions. Review common mistakes and learn how to pace yourself on the digital SHSAT.",
   cardDescription: "Ten original problems with worked explanations, question types, pacing, and common mistakes.",
   datePublished: "2026-10-09",
   dateModified: PUBLISHED,
