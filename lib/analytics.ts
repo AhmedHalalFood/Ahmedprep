@@ -1,6 +1,6 @@
 import { track } from "@vercel/analytics"
 
-export const GA_MEASUREMENT_ID = "G-1MHTHWWWCV"
+export const GA_MEASUREMENT_ID = "G-1MHTHWWWCW"
 
 /**
  * Conversion event names, sent to GA4 (gtag), the dataLayer, and Vercel Analytics.
