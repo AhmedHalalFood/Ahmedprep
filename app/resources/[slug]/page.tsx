@@ -110,6 +110,16 @@ export default async function ResourcePage({ params, searchParams }: { params: P
     <section key={section.heading} className={mathCenter ? "py-3" : undefined}>
       <SectionTitle className={mathCenter ? "text-base font-extrabold leading-snug text-navy" : "text-2xl font-extrabold tracking-tight text-navy"}>{section.heading}</SectionTitle>
       <BlockContent block={section} compact={mathCenter} />
+      {slug === "shsat-math-practice" && Boolean(section.questions?.length) && (
+        <TrackedLink
+          href={`${programHref}#diagnostic`}
+          event={EVENTS.shsatCtaClick}
+          eventProps={{ location: `resource_${resource.slug}_after_practice` }}
+          className="button button-gold mt-6"
+        >
+          Book a Free SHSAT Diagnostic <ArrowUpRight size={16} aria-hidden="true" />
+        </TrackedLink>
+      )}
       {section.subsections?.map((sub) => (
         <div key={sub.heading} className={mathCenter ? "mt-3" : "mt-6"}>
           <SubsectionTitle className={mathCenter ? "font-bold leading-snug text-navy" : "text-lg font-extrabold text-navy"}>{sub.heading}</SubsectionTitle>
