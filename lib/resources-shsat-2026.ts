@@ -211,7 +211,7 @@ export const SHSAT_2026_GUIDES: Resource[] = [
       {
         heading: "Getting support",
         body: [
-          `At AhmedPrep in Astoria, Queens, our [SHSAT prep program](/shsat) builds content skills and test-day habits together, including timed practice in the digital format. If you are not sure where your child stands, a [free SHSAT diagnostic](/free-diagnostic) is a low-pressure way to find out.`,
+          `At AhmedPrep in Astoria, Queens, our [SHSAT prep program](/shsat-prep) builds content skills and test-day habits together, including timed practice in the digital format. If you are not sure where your child stands, a [free SHSAT diagnostic](/free-diagnostic) is a low-pressure way to find out.`,
         ],
       },
     ],
@@ -416,7 +416,7 @@ export const SHSAT_2026_GUIDES: Resource[] = [
       {
         heading: "Getting expert feedback",
         body: [
-          `Many students benefit from someone else reviewing their tests with them, because patterns are easier to see from the outside. At AhmedPrep in Astoria, Queens, our [SHSAT prep program](/shsat) includes timed practice exams with detailed review, and our [free SHSAT diagnostic](/free-diagnostic) gives families a clear starting point.`,
+          `Many students benefit from someone else reviewing their tests with them, because patterns are easier to see from the outside. At AhmedPrep in Astoria, Queens, our [SHSAT prep program](/shsat-prep) includes timed practice exams with detailed review, and our [free SHSAT diagnostic](/free-diagnostic) gives families a clear starting point.`,
           `If you are preparing for the 2026 test, see our guide to [SHSAT Math topics](/resources/shsat-math-topics) for a review checklist. Between full-length tests, targeted sets like our [SHSAT Math practice questions](/resources/shsat-math-practice) and [SHSAT ELA practice](/resources/shsat-ela-practice) help close the gaps each test reveals.`,
         ],
       },
@@ -514,7 +514,7 @@ export const SHSAT_2026_GUIDES: Resource[] = [
       {
         heading: "SHSAT prep in Astoria",
         body: [
-          `AhmedPrep offers [SHSAT prep in Astoria](/shsat) for students across Queens and NYC. Families who want to see our teaching before committing can attend the [free Sunday SHSAT class](/free-sunday-classes), and more guides are available in our [SHSAT resources](/resources#practice-tests).`,
+          `AhmedPrep offers [SHSAT prep in Astoria](/shsat-prep) for students across Queens and NYC. Families who want to see our teaching before committing can attend the [free Sunday SHSAT class](/free-sunday-classes), and more guides are available in our [SHSAT resources](/resources#practice-tests).`,
         ],
       },
     ],

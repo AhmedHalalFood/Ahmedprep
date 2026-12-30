@@ -205,7 +205,7 @@ export const SHSAT_MATH_PRACTICE: Resource = {
       heading: "How to keep practicing SHSAT Math",
       body: [
         "Practice is most effective when it targets the topics where a student actually loses points. A short error log, reviewed weekly, shows those patterns quickly. Pair focused topic practice with periodic full-length tests, and review each test as carefully as you took it. Our guide on [how to use SHSAT practice tests](/resources/how-to-use-shsat-practice-tests) walks through a review routine.",
-        "If you would like an outside view of where your child stands, our [free SHSAT diagnostic](/free-diagnostic) in Astoria identifies the Math and ELA skills that will move the score most. Students can also join the [free Sunday SHSAT class](/free-sunday-classes), where we work through problems like these live. For structured, week-by-week preparation, see our [SHSAT prep program](/shsat).",
+        "If you would like an outside view of where your child stands, our [free SHSAT diagnostic](/free-diagnostic) in Astoria identifies the Math and ELA skills that will move the score most. Students can also join the [free Sunday SHSAT class](/free-sunday-classes), where we work through problems like these live. For structured, week-by-week preparation, see our [SHSAT prep program](/shsat-prep).",
         "Preparing for the other half of the test? Continue with our [SHSAT ELA practice](/resources/shsat-ela-practice) guide.",
       ],
     },
@@ -467,7 +467,7 @@ export const SHSAT_ELA_PRACTICE: Resource = {
       heading: "How to keep practicing SHSAT ELA",
       body: [
         "Short, regular practice works better than occasional long sessions. A few Revising/Editing questions each day keeps grammar rules fresh, while one or two timed passages a week builds reading accuracy and pacing. Keep an error log that records why each answer was wrong, not only that it was wrong, and use [official practice tests](/resources/how-to-use-shsat-practice-tests) as checkpoints.",
-        "If you are not sure which ELA skills are holding your child back, our [free SHSAT diagnostic](/free-diagnostic) in Astoria gives a clear picture. Students can also join our [free Sunday SHSAT class](/free-sunday-classes), which works through reading and grammar questions live, or enroll in our full [SHSAT prep program](/shsat) for structured weekly instruction.",
+        "If you are not sure which ELA skills are holding your child back, our [free SHSAT diagnostic](/free-diagnostic) in Astoria gives a clear picture. Students can also join our [free Sunday SHSAT class](/free-sunday-classes), which works through reading and grammar questions live, or enroll in our full [SHSAT prep program](/shsat-prep) for structured weekly instruction.",
         "Working on the Math section too? Continue with our [SHSAT Math practice questions](/resources/shsat-math-practice).",
       ],
     },
