@@ -7,6 +7,7 @@ import { Breadcrumbs, JsonLd } from "@/components/landing/primitives"
 import { RichText } from "@/components/resources/rich-text"
 import { TrackedLink } from "@/components/tracked-link"
 import { OfficialDates } from "@/components/updates/official-dates"
+import { SPRING_2027_SAT_DATES } from "@/lib/official-dates"
 import { EVENTS } from "@/lib/analytics"
 import { BUSINESS, SITE_URL } from "@/lib/business"
 import { getSource } from "@/lib/official-sources"
@@ -140,7 +141,9 @@ export default async function UpdatePage({ params }: { params: Promise<{ slug: s
           </div>
 
           <aside className="flex flex-col gap-6 lg:sticky lg:top-6 lg:self-start" aria-label="Official dates and next steps">
-            {!isHunter && <OfficialDates />}
+            {!isHunter && (
+              <OfficialDates groups={update.slug === "sat-spring-2027-test-dates" ? SPRING_2027_SAT_DATES : undefined} />
+            )}
             <div className="border border-line border-t-4 border-t-gold bg-warm p-6">
               <p className="text-lg font-extrabold text-navy">{isHunter ? "Prepare for the Hunter entrance exam" : "Find out where your student stands"}</p>
               <p className="mt-2 text-sm leading-relaxed text-subtle">
