@@ -38,3 +38,33 @@ export const OFFICIAL_DATES: OfficialDateGroup[] = [
     ],
   },
 ]
+
+export const SPRING_2027_SAT_DATES: OfficialDateGroup[] = [
+  {
+    title: "March 6, 2027 SAT",
+    sourceId: "college-board-sat-dates",
+    updateSlug: "sat-spring-2027-test-dates",
+    rows: [
+      { label: "Registration deadline", date: "2027-02-19" },
+      { label: "Late registration / changes", date: "2027-02-23" },
+    ],
+  },
+  {
+    title: "May 1, 2027 SAT",
+    sourceId: "college-board-sat-dates",
+    updateSlug: "sat-spring-2027-test-dates",
+    rows: [
+      { label: "Registration deadline", date: "2027-04-16" },
+      { label: "Late registration / changes", date: "2027-04-20" },
+    ],
+  },
+  {
+    title: "June 5, 2027 SAT",
+    sourceId: "college-board-sat-dates",
+    updateSlug: "sat-spring-2027-test-dates",
+    rows: [
+      { label: "Registration deadline", date: "2027-05-21" },
+      { label: "Late registration / changes", date: "2027-05-25" },
+    ],
+  },
+]
