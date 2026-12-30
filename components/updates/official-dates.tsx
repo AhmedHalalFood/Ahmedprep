@@ -1,12 +1,15 @@
 import Link from "next/link"
 import { ExternalLink } from "lucide-react"
-import { OFFICIAL_DATES } from "@/lib/official-dates"
+import { OFFICIAL_DATES, type OfficialDateGroup } from "@/lib/official-dates"
 import { getSource, type SourceId } from "@/lib/official-sources"
 import { formatDate, todayInNewYork } from "@/lib/updates"
 
-export function OfficialDates({ className = "" }: { className?: string }) {
+export function OfficialDates({ className = "", groups = OFFICIAL_DATES }: {
+  className?: string
+  groups?: OfficialDateGroup[]
+}) {
   const today = todayInNewYork()
-  const sourceIds = [...new Set(OFFICIAL_DATES.map((g) => g.sourceId))] as SourceId[]
+  const sourceIds = [...new Set(groups.map((g) => g.sourceId))] as SourceId[]
   const lastVerified = sourceIds.map((id) => getSource(id).lastVerified).sort()[0]
 
   return (
@@ -17,7 +20,7 @@ export function OfficialDates({ className = "" }: { className?: string }) {
       </h2>
 
       <div className="mt-5 flex flex-col gap-5">
-        {OFFICIAL_DATES.map((group) => (
+        {groups.map((group) => (
           <div key={group.title}>
             <h3 className="text-sm font-extrabold">
               <Link href={`/updates/${group.updateSlug}`} className="hover:text-gold">

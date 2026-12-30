@@ -280,7 +280,7 @@ export const UPDATES: Update[] = [
     filter: "digital-sat",
     topic: "Test Dates",
     title: "Spring 2027 SAT Test Dates and Registration Deadlines",
-    metaTitle: "Spring 2027 SAT Dates: March 6, May 1 and June 5",
+    metaTitle: "Spring 2027 SAT Dates & Registration Deadlines",
     description:
       "College Board's spring 2027 SAT dates are March 6, May 1 and June 5, with registration deadlines in February, April and May. Plus anticipated fall 2027 dates.",
     summary:
@@ -311,7 +311,7 @@ export const UPDATES: Update[] = [
       {
         heading: "Choosing a date",
         paragraphs: [
-          "Juniors often pick a spring date to leave room for a second attempt. Our [Digital SAT guide](/resources/digital-sat-guide) explains the test structure, and the [Digital SAT Math](/resources/digital-sat-math-practice) and [Reading and Writing](/resources/digital-sat-reading-writing) guides cover what each section tests. See our [Digital SAT prep program](/digital-sat) for structured support.",
+          "Juniors often pick a spring date to leave room for a second attempt. Our [Digital SAT guide](/resources/digital-sat-guide) explains the test structure, and the [Digital SAT Math](/resources/digital-sat-math-practice) and [Reading and Writing](/resources/digital-sat-reading-writing) guides cover what each section tests. See our [Digital SAT prep program](/digital-sat-prep) for structured support.",
         ],
       },
     ],
