@@ -14,7 +14,7 @@ export const HUNTER_SUBJECTS = "Reading comprehension, no-calculator Mathematics
 export const HUNTER_OFFICIAL_EXAM = "January 27, 2027"
 
 /** Approved tuition (owner correction). Every quote is computed from these on the server. */
-export const HUNTER_PRICES = { phase1: 695, mockWithPhase1: 100, mockStandalone: 249, mockBundle: 199, mockBundleMinimum: 3 } as const
+export const HUNTER_PRICES = { phase1: 695, mockWithPhase1: 100, mockFirst: 199, mockStandalone: 249, mockBundle: 149, mockBundleMinimum: 3 } as const
 
 export const HUNTER_PHASE2_NAME = "AhmedPrep Hunter Phase 2 Mock Examinations"
 export const HUNTER_MOCK_DAY = {
@@ -140,6 +140,8 @@ export type HunterQuote = {
   /** Total if Phase 1 eligibility is not verified (mock exams at the applicable standalone rate). */
   standaloneFallbackTotal: number
   standaloneRate: number
+  firstTestOffer: boolean
+  standaloneSubtotal: number
 }
 
 /** Authoritative pricing. The server ignores any client-supplied amounts and recomputes from selections. */
@@ -154,7 +156,9 @@ export function hunterQuote(input: Pick<HunterInquiryInput, "phase1" | "mockExam
     examCount === 0 ? "none" : phase1 && phase1Sessions === HUNTER_PHASE1_DATES.length ? "phase1-same-form" : !phase1 && input.phase1Status === "existing" ? "phase1-existing" : standaloneBasis
   const examRate = rateBasis === "none" ? 0 : rateBasis === "standalone" || rateBasis === "standalone-bundle" ? standaloneRate : HUNTER_PRICES.mockWithPhase1
   const phase1Tuition = hunterPhase1Tuition(phase1Sessions)
-  const mockTotal = examRate * examCount
+  const firstTestOffer = examCount > 0 && standaloneBasis === "standalone"
+  const standaloneSubtotal = standaloneRate * examCount - (firstTestOffer ? HUNTER_PRICES.mockStandalone - HUNTER_PRICES.mockFirst : 0)
+  const mockTotal = rateBasis === "standalone" || rateBasis === "standalone-bundle" ? standaloneSubtotal : examRate * examCount
   return {
     phase1,
     phase1Tuition,
@@ -166,8 +170,10 @@ export function hunterQuote(input: Pick<HunterInquiryInput, "phase1" | "mockExam
     mockTotal,
     total: phase1Tuition + mockTotal,
     requiresVerification: rateBasis === "phase1-same-form" || rateBasis === "phase1-existing",
-    standaloneFallbackTotal: phase1Tuition + standaloneRate * examCount,
+    standaloneFallbackTotal: phase1Tuition + standaloneSubtotal,
     standaloneRate,
+    firstTestOffer,
+    standaloneSubtotal,
   }
 }
 
@@ -177,7 +183,7 @@ const RATE_BASIS_TEXT: Record<HunterRateBasis, string> = {
   none: "No mock examinations selected",
   "phase1-same-form": `${usd(HUNTER_PRICES.mockWithPhase1)} per examination, provisional: Phase 1 requested on this form. Conditional on confirmed, fully paid original $695 Phase 1 enrollment.`,
   "phase1-existing": `${usd(HUNTER_PRICES.mockWithPhase1)} per examination, provisional: family states existing Phase 1 enrollment. Not verified; requires confirmation of fully paid original $695 Phase 1 enrollment.`,
-  standalone: `${usd(HUNTER_PRICES.mockStandalone)} per examination (standalone)`,
+  standalone: `${usd(HUNTER_PRICES.mockFirst)} first test, subject to eligibility. Additional standalone tests are ${usd(HUNTER_PRICES.mockStandalone)} each.`,
   "standalone-bundle": `${usd(HUNTER_PRICES.mockBundle)} per examination (three or more standalone exams requested together)`,
 }
 export const hunterRateBasisText = (basis: HunterRateBasis) => RATE_BASIS_TEXT[basis]
@@ -209,7 +215,7 @@ export function hunterPayload(input: HunterInquiryInput, now: Date = new Date())
     quotePhase1Sessions: String(q.phase1Sessions),
     quotePhase1Dates: q.phase1Dates.join(","),
     quoteExamCount: String(q.examCount),
-    quoteExamRate: String(q.examRate),
+    quoteExamRate: String(q.rateBasis === "standalone" && q.examCount === 1 ? HUNTER_PRICES.mockFirst : q.examRate),
     quoteRateBasis: q.rateBasis,
     quoteMockTotal: String(q.mockTotal),
     quoteTotal: String(q.total),
@@ -236,13 +242,13 @@ export function hunterAdminRows(input: HunterInquiryInput, now: Date = new Date(
     rows.push(
       ["Phase 1 status (parent-stated)", q.phase1 ? "Requesting Phase 1 on this form" : input.phase1Status === "existing" ? "Says student is already enrolled in Phase 1" : "Standalone"],
       ["Mock examination rate", hunterRateBasisText(q.rateBasis)],
-      ["Mock examination subtotal", `${usd(q.mockTotal)} (${q.examCount} × ${usd(q.examRate)})`],
+      ["Mock examination subtotal", usd(q.mockTotal)],
     )
   }
   rows.push(["Provisional quote", usd(q.total)])
   if (q.requiresVerification) {
     rows.push(
-      ["If Phase 1 is not verified", `${usd(q.standaloneFallbackTotal)} (mock examinations at ${usd(q.standaloneRate)} each)`],
+      ["If Phase 1 is not verified", `${usd(q.standaloneFallbackTotal)} if eligible for the first-test offer, where applicable`],
       ["Action required", "Tariq Ahmed must verify confirmed, fully paid original $695 Phase 1 enrollment before approving the $100 rate."],
     )
   }
@@ -262,15 +268,16 @@ export function buildHunterConfirmation(input: HunterInquiryInput, now: Date = n
   }
   if (q.examCount) {
     lines.push(
-      `Phase 2 · Mock examinations (${q.examCount} × ${usd(q.examRate)} = ${usd(q.mockTotal)}):\n${exams.join("\n")}\n${HUNTER_MOCK_FORMAT}\n${HUNTER_MOCK_REVIEW}, on each examination date.`,
+      `Phase 2 · Mock examinations (${q.examCount} selected, ${usd(q.mockTotal)}):\n${exams.join("\n")}\n${HUNTER_MOCK_FORMAT}\n${HUNTER_MOCK_REVIEW}, on each examination date.`,
     )
   }
   lines.push(`Provisional tuition quote: ${usd(q.total)}`)
 
   const conditions = [
     q.requiresVerification
-      ? `The ${usd(HUNTER_PRICES.mockWithPhase1)} mock examination rate is for verified Phase 1 students and is conditional until AhmedPrep confirms fully paid original $695 Phase 1 enrollment. If Phase 1 enrollment cannot be verified, the standalone rate of ${usd(q.standaloneRate)} per examination applies (${usd(q.standaloneFallbackTotal)}).`
+      ? `The ${usd(HUNTER_PRICES.mockWithPhase1)} mock examination rate is for verified Phase 1 students and is conditional until AhmedPrep confirms fully paid original $695 Phase 1 enrollment. If Phase 1 enrollment cannot be verified, the applicable standalone pricing will be confirmed by AhmedPrep.`
       : "",
+    q.rateBasis === "standalone" ? `The ${usd(HUNTER_PRICES.mockFirst)} first-test offer is available once per student and subject to confirmation. Additional standalone tests are ${usd(HUNTER_PRICES.mockStandalone)} each.` : "",
     "This quote is provisional until approved by AhmedPrep. Your inquiry does not reserve or confirm a seat, and no payment is due until we speak.",
   ].filter(Boolean)
 
