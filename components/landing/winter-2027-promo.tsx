@@ -41,7 +41,7 @@ export function Winter2027Promo() {
   const satOpen = winterCohorts.some((c) => c.program === "Digital SAT")
   if (!winterCohorts.length) return null
   return (
-    <section id="top" aria-labelledby="winter-2027-promo-title" className="overflow-hidden bg-navy bg-[linear-gradient(115deg,#102F4D_0%,#102F4D_48%,#183D5B_100%)] text-cream">
+    <section id="top" aria-labelledby="winter-2027-promo-title" className="overflow-hidden border-b border-[#D6E3EC] bg-[#F2F7FC] bg-[linear-gradient(115deg,#F7FAFE_0%,#EFF5FA_60%,#E5EFF8_100%)] text-navy">
       <div className="container grid items-center gap-5 py-6 md:py-8 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-8">
         <div className="flex min-w-0 flex-col gap-4 py-1">
           <div className="flex flex-col gap-3">
@@ -56,39 +56,39 @@ export function Winter2027Promo() {
               </span>
             </div>
           <div className="space-y-2">
-            <h1 id="winter-2027-promo-title" className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-cream sm:text-4xl lg:text-[2.25rem]">
+            <h1 id="winter-2027-promo-title" className="text-balance text-3xl font-extrabold leading-tight tracking-tight text-navy sm:text-4xl lg:text-[2.25rem]">
               {shsatOpen && satOpen ? "Winter SHSAT & Digital SAT Prep" : shsatOpen ? "Winter SHSAT Prep" : "Winter Digital SAT Prep"}
             </h1>
-            <BrandMotto tone="dark" size="lg" className="py-1" />
-            <p className="text-pretty text-sm leading-relaxed text-cream/85 sm:text-base">
+            <BrandMotto size="lg" className="py-1 text-[#A6192E]!" />
+            <p className="text-pretty text-sm leading-relaxed text-[#294B6B] sm:text-base">
               Mr. Ahmed, our founder, teaches both Winter weekend cohorts himself.
             </p>
-            <p className="text-pretty text-sm leading-relaxed text-cream/85">
+            <p className="text-pretty text-sm leading-relaxed text-[#294B6B]">
               During February–March, qualified weekday instructors are planned to accommodate Ramadan, under his academic guidance.
             </p>
-            <p className="text-sm font-semibold leading-snug text-cream">
+            <p className="text-sm font-semibold leading-snug text-navy">
               Astoria classes in person · Weekday Digital SAT on Zoom
             </p>
           </div>
           </div>
 
-          <ul className="grid min-w-0 grid-cols-3 gap-2 border-y border-white/20 py-3 sm:gap-4">
+          <ul className="grid min-w-0 grid-cols-3 gap-2 border-y border-[#C8D9E7] py-3 sm:gap-4">
             {STATS.map(({ icon: Icon, value, detail }) => (
               <li key={value} className="flex min-w-0 flex-col items-center gap-1 text-center">
-                <Icon size={17} className="shrink-0 text-[#E9BD4B]" aria-hidden="true" />
+                <Icon size={17} className="shrink-0 text-[#245783]" aria-hidden="true" />
                 <div className="min-w-0">
-                  <span className="block break-words text-sm font-extrabold leading-tight text-cream sm:text-base">{value}</span>
-                  <span className="block text-xs leading-snug text-cream/70">{detail}</span>
+                  <span className="block break-words text-sm font-extrabold leading-tight text-navy sm:text-base">{value}</span>
+                  <span className="block text-xs leading-snug text-[#405B72]">{detail}</span>
                 </div>
               </li>
             ))}
           </ul>
 
 
-          <TrackedLink href="/programs-2027" event={EVENTS.programCtaClick} eventProps={{ location: "home_winter_promo", cta: "explore_winter_programs" }} className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-bold text-[#F1D178]! underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">View Winter programs <ArrowRight size={16} aria-hidden="true" /></TrackedLink>
+          <TrackedLink href="/programs-2027" event={EVENTS.programCtaClick} eventProps={{ location: "home_winter_promo", cta: "explore_winter_programs" }} className="inline-flex min-h-11 w-fit items-center gap-2 text-sm font-bold text-[#174D7C]! underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">View Winter programs <ArrowRight size={16} aria-hidden="true" /></TrackedLink>
         </div>
 
-        <div className="relative flex min-w-0 flex-col rounded-2xl border border-[#E4D8BA] bg-[#FCF9F2] px-4 py-4 text-[#102F4D] shadow-lg sm:px-6 sm:py-5">
+        <div className="relative flex min-w-0 flex-col rounded-2xl border border-[#CEDCE8] bg-white px-4 py-4 text-[#102F4D] shadow-md shadow-navy/10 sm:px-6 sm:py-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-base font-extrabold text-navy">{foundingOfferOpen ? "Founding-family price" : "Winter price"}</p>
             {foundingOfferOpen && <span className="rounded-full border border-[#E4D29B] bg-[#F3E3AE] px-3 py-1.5 text-xs font-bold text-[#102F4D]">
