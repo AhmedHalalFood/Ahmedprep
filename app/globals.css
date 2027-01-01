@@ -247,9 +247,9 @@ h3 {
 }
 
 .site-nav-bar {
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: #fff;
+  border-top: 1px solid #E5D9BA;
+  border-bottom: 1px solid #BCCDDC;
+  background: #FAF4E4;
   color: var(--navy);
 }
 
