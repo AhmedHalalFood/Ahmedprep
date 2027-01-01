@@ -240,7 +240,7 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
             <div className="flex flex-col gap-0.5">
               <p className="font-bold text-navy">Phase 2 · January Hunter Practice Test Academy</p>
               <p className="text-sm leading-relaxed text-subtle">
-                Select your test dates. {openExamDates.length >= HUNTER_PRICES.mockBundleMinimum && <span className="font-semibold text-navy">Standalone: book 3 or more tests together for $199/test. </span>}<a href="#hunter-test-day" className="font-semibold text-navy underline">View test-day schedule and rules.</a>
+                Select your test dates. {openExamDates.length >= HUNTER_PRICES.mockBundleMinimum && <span className="font-semibold text-navy">Standalone: book 3 or more tests together for {usd(HUNTER_PRICES.mockBundle)}/test. </span>}<a href="#hunter-test-day" className="font-semibold text-navy underline">View test-day schedule and rules.</a>
               </p>
             </div>
             {openExamDates.length > 0 && (
@@ -304,14 +304,14 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
             id="hunter-phase1Status"
             checked={fields.phase1Status === "existing"}
             onChange={() => set("phase1Status", "existing")}
-            title={`Yes, original full Phase 1 tuition paid (${usd(HUNTER_PRICES.mockWithPhase1)} per examination)`}
+            title="Yes, original full Phase 1 tuition paid"
             detail="Requires verification of confirmed, fully paid original $695 Phase 1 enrollment by AhmedPrep."
           />
           <Radio
             id="hunter-phase1Status-standalone"
             checked={fields.phase1Status === "standalone"}
             onChange={() => set("phase1Status", "standalone")}
-            title={`No, standalone (${usd(HUNTER_PRICES.mockStandalone)}/test${openExamDates.length >= HUNTER_PRICES.mockBundleMinimum ? `; ${usd(HUNTER_PRICES.mockBundle)}/test for 3+` : ""})`}
+            title="No, standalone enrollment"
           />
           {errors.phase1Status && (
             <p id="hunter-phase1Status-error" className="text-sm font-semibold text-error">
@@ -397,6 +397,9 @@ function InquiryForm({ phase1Open, openExamDates }: Availability) {
 }
 
 function QuotePanel({ quote }: { quote: ReturnType<typeof hunterQuote> }) {
+  if (quote.requiresVerification) {
+    return <p className="text-sm text-subtle">AhmedPrep will verify your previous enrollment and confirm tuition privately.</p>
+  }
   const empty = !quote.phase1 && quote.examCount === 0
   return (
     <div aria-live="polite" className="flex flex-col gap-2 rounded-xl border border-gold/55 bg-cream p-4">
@@ -409,7 +412,7 @@ function QuotePanel({ quote }: { quote: ReturnType<typeof hunterQuote> }) {
             {quote.phase1 && <QuoteLine label={`Phase 1 · ${quote.phase1Sessions} remaining sessions`} value={usd(quote.phase1Tuition)} />}
             {quote.examCount > 0 && (
               <QuoteLine
-                label={`${quote.examCount} mock exam${quote.examCount === 1 ? "" : "s"} × ${usd(quote.examRate)}`}
+                label={`${quote.examCount} mock exam${quote.examCount === 1 ? "" : "s"}`}
                 value={usd(quote.mockTotal)}
               />
             )}
@@ -419,9 +422,7 @@ function QuotePanel({ quote }: { quote: ReturnType<typeof hunterQuote> }) {
             <span className="text-2xl font-black text-navy">{usd(quote.total)}</span>
           </div>
           <p className="text-xs leading-relaxed text-subtle">
-            {quote.requiresVerification
-              ? `The ${usd(HUNTER_PRICES.mockWithPhase1)} rate is conditional until AhmedPrep verifies fully paid original $695 Phase 1 enrollment. Otherwise ${usd(quote.standaloneRate)} per examination applies (${usd(quote.standaloneFallbackTotal)}). `
-              : ""}
+            {quote.firstTestOffer && `Includes the ${usd(HUNTER_PRICES.mockFirst)} first-test offer, once per student and subject to eligibility. Additional standalone tests are ${usd(HUNTER_PRICES.mockStandalone)} each. `}
             Final tuition is confirmed by AhmedPrep. No payment is collected online.
           </p>
         </>
