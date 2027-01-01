@@ -15,6 +15,7 @@ import { connection } from "next/server"
 import { HunterEnrollmentForm } from "@/components/landing/hunter-enrollment-form"
 import { HunterSyllabusButtons, HunterSyllabusSection } from "@/components/landing/hunter-syllabus"
 import {
+  HUNTER_MOCK_EXAMS,
   HUNTER_MOCK_DAY,
   HUNTER_MOCK_CLOCK_RULE,
   HUNTER_OFFICIAL_EXAM,
