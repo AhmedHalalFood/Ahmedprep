@@ -118,11 +118,17 @@ export default async function HunterPage() {
           </div>
           <div className="mt-4 grid items-stretch gap-3 md:grid-cols-2">
             <article className="flex min-w-0 flex-col rounded-lg border border-white/25 bg-white/5 p-4">
-              <p className="text-xs font-bold uppercase tracking-wide text-gold">Phase 1{!phase1Open && " · Closed"}</p>
+              {phase1Open ? (
+                <p className="text-xs font-bold uppercase tracking-wide text-gold">Phase 1</p>
+              ) : (
+                <p className="w-fit rounded-full border border-[#F4B8C1] bg-[#FFF1F3] px-3 py-1 text-xs font-bold text-[#A6192E]">
+                  Phase 1 enrollment closed
+                </p>
+              )}
               <h2 className="mt-1 text-lg font-bold text-white">Winter Break Intensive</h2>
               <p className="mt-1 text-2xl font-bold tabular-nums text-white">{usd(phase1Open ? phase1Price : P.phase1)}</p>
               <p className="mt-2 text-sm leading-relaxed text-white/85">Dec 26–31, 2026 · 10 AM–1 PM ET daily</p>
-              <p className="pb-3 text-sm leading-relaxed text-white/85">{phase1Open ? `${sessions * 3} hours of live online instruction remaining · Prorated tuition available` : "18 hours of live online instruction (enrollment closed)"}</p>
+              <p className="pb-3 text-sm leading-relaxed text-white/85">{phase1Open ? `${sessions * 3} hours of live online instruction remaining · Prorated tuition available` : "18 hours of live online instruction"}</p>
               <p className="pb-3 text-sm">Advanced reading comprehension, no-calculator math and timed writing.</p>
               <div className="mt-auto border-t border-white/20 pt-3">
                 <HunterSyllabusButtons tone="navy" location="hunter_phase1_card" />
