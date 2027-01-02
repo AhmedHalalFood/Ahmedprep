@@ -52,7 +52,7 @@ export type AhmedPrepPracticeTest = {
 }
 
 export const AHMEDPREP_PRACTICE_TESTS: AhmedPrepPracticeTest[] = [
-  { number: 1, title: "AhmedPrep Practice Test 1" },
+  { number: 1, title: "AhmedPrep Practice Test 1", startUrl: "/shsat-practice/test-1.html", difficulty: "Medium-Hard", estimatedMinutes: 180, breakdown: { ela: 50, math: 50 } },
   { number: 2, title: "AhmedPrep Practice Test 2" },
   { number: 3, title: "AhmedPrep Practice Test 3" },
   { number: 4, title: "AhmedPrep Practice Test 4" },
