@@ -119,11 +119,10 @@ const score=name=>bank[name].filter((q,i)=>equals(q,state.answers[name][i])).len
 function followUp(){
   if(state.followUpSent)return '<p class="follow-up" role="status">Your parent follow-up request was received.</p>';
   return `<section class="follow-up" aria-labelledby="follow-up-title">
-    <h2 id="follow-up-title">What should your child practice next?</h2>
-    <p>Talk with Mr. Ahmed, founder of AhmedPrep. Share your child’s practice scores if you’d like him to help you interpret them and suggest where to focus in Math or ELA.</p>
-    <p>In AhmedPrep’s small classes of up to 12 students, we teach the skills behind the questions and show students how to recognize and correct recurring mistakes. Use this conversation to see whether that approach fits your child.</p>
-    <details><summary>Request a Free Results Conversation</summary>
-      <p>For parents and guardians. A conversation is optional, with no enrollment commitment.</p>
+    <h2 id="follow-up-title">Free SHSAT results review</h2>
+    <p>Ask Mr. Ahmed what your child should focus on next in Math or ELA.</p>
+    <details><summary>Request a Free Review</summary>
+      <p>For parents and guardians. Sharing scores is optional.</p>
       <form id="parent-follow-up">
         <label>Student’s first and last name <input name="studentName" autocomplete="off" maxlength="120" required></label>
         <label>Parent or guardian’s first and last name <input name="parentName" autocomplete="name" maxlength="120" required></label>
@@ -132,7 +131,7 @@ function followUp(){
         <div hidden><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave this field empty"></div>
         <label><input type="checkbox" name="consent" required> <span>I am the parent or guardian, and I agree that AhmedPrep may contact me by email or phone about my child’s SHSAT practice test.</span></label>
         <label><input type="checkbox" name="shareScores"> <span>Include my child’s ELA and Math practice scores.</span></label>
-        <button type="submit">Request My Free Conversation</button>
+        <button type="submit">Send Request</button>
         <p role="status"></p>
       </form>
     </details>
