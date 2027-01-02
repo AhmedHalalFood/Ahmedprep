@@ -57,7 +57,7 @@ export default async function ResourcePage({ params, searchParams }: { params: P
 
   const isShsat = resource.category === "SHSAT"
   const programHref = isShsat ? "/shsat-prep" : "/digital-sat-prep"
-  const related = RESOURCES.filter((r) => r.category === resource.category && r.slug !== resource.slug).slice(0, 6)
+  const related = RESOURCES.filter((r) => r.category === resource.category && r.slug !== resource.slug && (!isShsat || !["2026-shsat-dates-registration-deadline", "digital-shsat-2026"].includes(r.slug))).slice(0, isShsat ? 4 : 6)
   const updated = resource.dateModified ?? resource.datePublished
   const url = `${SITE_URL}/resources/${resource.slug}`
 
@@ -148,10 +148,17 @@ export default async function ResourcePage({ params, searchParams }: { params: P
       </div>
     </div>
   )
-  const relatedGuides = related.length > 0 && (
+  const relatedGuides = (isShsat || related.length > 0) && (
     <nav aria-label="Related guides" className="border border-line p-6">
       <p className="text-xs font-extrabold uppercase tracking-wider text-subtle">More {resource.category} guides</p>
       <ul className="mt-4 flex flex-col gap-3">
+        {isShsat && (
+          <li>
+            <a href="https://www.schools.nyc.gov/enrollment/enroll-grade-by-grade/specialized-high-schools" className="font-bold leading-snug text-navy hover:text-brand">
+              Current SHSAT registration and admissions updates
+            </a>
+          </li>
+        )}
         {related.map((r) => (
           <li key={r.slug}>
             <Link href={`/resources/${r.slug}`} className="font-bold leading-snug text-navy hover:text-brand">
