@@ -17,9 +17,15 @@ math{font-size:1.08em}
 .follow-up label:has(input[type=checkbox]){grid-template-columns:auto 1fr;align-items:start;gap:.55rem}
 .follow-up input:not([type=checkbox]){padding:.55rem;border:1px solid #8299af;border-radius:.35rem;min-height:44px;font:inherit;color:inherit;width:100%}
 .follow-up [role=status]{margin:0}
-.review-list{padding-inline-start:1.35rem}.review-list>li{padding:.9rem 0;border-top:1px solid #d9e3ec}
-.review-list p{margin:.55rem 0}.review-list summary{padding:.3rem;line-height:1.45}
-.review-tag{display:inline-block;margin-inline-start:.45rem;font-size:.78rem;color:#405b72}
+.review-list{list-style:none;padding:0;margin:.5rem 0 1rem}.review-list>li{margin:0;padding:.2rem 0;border-top:1px solid #d9e3ec}
+.review-list p{margin:.55rem 0}
+.review-list summary{display:grid;grid-template-columns:5.25rem minmax(0,1fr) 1rem;gap:.55rem;align-items:start;min-height:44px;padding:.55rem .2rem;line-height:1.4;list-style:none}
+.review-list summary::-webkit-details-marker{display:none}
+.review-number{font-size:.85rem;font-weight:800;font-variant-numeric:tabular-nums;background:#eef4fa;border-radius:.3rem;text-align:center;padding:.25rem .15rem}
+.review-label{overflow-wrap:anywhere}
+.review-tag{display:block;margin-top:.12rem;font-size:.78rem;font-weight:500;color:#405b72}
+.review-arrow{width:.48rem;height:.48rem;margin:.45rem .2rem 0;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+.review-list details[open]>summary .review-arrow{transform:rotate(45deg)}
 .review-steps{display:grid;gap:.4rem;list-style:none;padding:0;margin:.65rem 0 1rem}
 .review-steps li{margin:0;padding:.45rem .65rem;border-inline-start:3px solid #7895af;background:#eef4fa}
 .review-coach{padding:.6rem .8rem;background:#fff8e6;border-radius:.3rem}
@@ -123,7 +129,7 @@ function reviewItem(q,i,name) {
   const f=value=>formatText(value,math);
   const outcome=answer===undefined||answer===""?"Unanswered":equals(q,answer)?"Correct":"Incorrect";
   const diagram=math?reviewDiagrams[i+1]:null;
-  return '<li><details><summary>'+escapeHtml(q.coach.skill)+' <span class="review-tag">'+outcome+'</span></summary>'+
+  return '<li><details><summary><span class="review-number">'+name+' '+(i+1)+'</span><span class="review-label">'+escapeHtml(q.coach.skill)+'<span class="review-tag">'+outcome+'</span></span><span class="review-arrow" aria-hidden="true"></span></summary>'+
     '<p class="review-question">'+f(q.prompt)+'</p><p><strong>Your answer</strong> '+f(answer||"Unanswered")+'<br><strong>Correct answer</strong> '+f(q.key)+'</p>'+
     (math?'':'<p>'+f(q.why)+'</p>')+
     (diagram?'<figure class="review-figure"><svg viewBox="0 0 350 92" fill="currentColor" role="img" aria-label="'+escapeHtml(diagram[0])+'">'+diagram[1]+'</svg><figcaption>'+escapeHtml(diagram[0])+'</figcaption></figure>':'')+
@@ -134,7 +140,7 @@ function reviewItem(q,i,name) {
 function results(){
   return '<div class="card"><h1 tabindex="-1">'+escapeHtml(state.ended)+'</h1><p class="score">'+(score("ELA")+score("Math"))+' / 100</p><p>ELA '+score("ELA")+' / 50 · Math '+score("Math")+' / 50</p><p>Raw practice results. SHSAT scaled scores and admissions outcomes are outside this simulation.</p>'+
   '<h2>AhmedPrep answer review</h2><p>Open either section, then choose a question to see the reasoning and a test-day tip. Start with items marked Incorrect or Unanswered.</p>'+
-  ["ELA","Math"].map(name=>'<details><summary>'+name+' answer review</summary><ol class="review-list">'+bank[name].map((q,i)=>reviewItem(q,i,name)).join("")+'</ol></details>').join("")+
+  ["ELA","Math"].map(name=>'<details><summary>'+name+' answer review</summary><ol class="review-list" role="list">'+bank[name].map((q,i)=>reviewItem(q,i,name)).join("")+'</ol></details>').join("")+
   followUp()+'<button data-action="reset" class="secondary">Return to start</button></div>';
 }
 function render(){
