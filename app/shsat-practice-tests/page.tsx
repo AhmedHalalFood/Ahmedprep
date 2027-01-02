@@ -83,6 +83,7 @@ function AhmedPrepTestCard({ test }: { test: AhmedPrepPracticeTest }) {
 
   return (
     <li className="flex h-full flex-col gap-3 border border-line bg-white p-5">
+      {published && <p className="w-fit rounded-full bg-[#EEF4FA] px-3 py-1 text-xs font-bold text-navy">Available now</p>}
       <h3 className="text-lg font-extrabold text-navy">{test.title}</h3>
       {published ? (
         <>
@@ -111,7 +112,7 @@ function AhmedPrepTestCard({ test }: { test: AhmedPrepPracticeTest }) {
           <ul className="mt-auto flex flex-col gap-2">
             {links.map((l) => (
               <li key={l.label}>
-                <Link href={l.href} className="text-link">
+                <Link href={l.href} className={l.href === test.startUrl ? "button button-gold min-h-11 justify-center" : "text-link"}>
                   {l.label} <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
               </li>
@@ -314,7 +315,8 @@ export default function ShsatPracticeTestsPage() {
 
       <section aria-labelledby="ahmedprep-tests-title" className="bg-white py-14">
         <div className="container flex flex-col gap-8">
-          <SectionHeading id="ahmedprep-tests-title" eyebrow="Coming soon" title="AhmedPrep Full-Length Practice Tests">
+          <SectionHeading id="ahmedprep-tests-title" eyebrow={anyPublished ? "Free timed practice" : "Coming soon"} title="AhmedPrep Full-Length Practice Tests">
+            {anyPublished && <p>Our first full-length SHSAT practice test is available now. Take it for free and review your answers after the test.</p>}
             {!anyPublished && (
               <p>
                 AhmedPrep original full-length practice tests are being prepared. In the meantime, use the official NYCPS
